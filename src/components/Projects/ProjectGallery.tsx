@@ -2,7 +2,8 @@
 
 import React, { useRef, useState } from "react";
 import Image from "next/image";
-import { ChevronLeft, ChevronRight, MapPin } from "lucide-react";
+import Link from "next/link";
+import { ChevronLeft, ChevronRight, MapPin, ArrowRight } from "lucide-react";
 
 interface ProjectImageItem {
   id: string;
@@ -84,7 +85,14 @@ export default function ProjectGallery() {
             Recent installations in Siliguri &amp; North Bengal
           </h2>
 
-          <div className="flex items-center gap-2 shrink-0">
+          <div className="flex items-center gap-3 shrink-0">
+            <Link
+              href="/gallery"
+              className="hidden sm:inline-flex items-center gap-1.5 text-xs sm:text-sm font-normal text-[#332f2c] border-b border-[#332f2c] pb-0.5 hover:text-[#ff5d55] hover:border-[#ff5d55] transition-colors mr-2"
+            >
+              <span>View gallery</span>
+              <ArrowRight className="w-3.5 h-3.5" />
+            </Link>
             <button
               type="button"
               onClick={() => scrollByAmount("prev")}

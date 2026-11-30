@@ -355,6 +355,22 @@ export default function Navbar({
             </li>
             <li className="relative">
               <Link
+                href="/gallery"
+                className={`transition-colors py-1 hover:underline cursor-pointer ${
+                  pathname === "/gallery"
+                    ? isHeaderSolid
+                      ? "text-[#ff5d55] font-semibold"
+                      : "text-white font-semibold"
+                    : isHeaderSolid
+                      ? "text-gray-800 hover:text-[#ff5d55]"
+                      : "text-white/90 hover:text-white"
+                }`}
+              >
+                Gallery
+              </Link>
+            </li>
+            <li className="relative">
+              <Link
                 href="/about"
                 className={`transition-colors py-1 hover:underline cursor-pointer ${
                   pathname === "/about" || pathname === "/about-us"

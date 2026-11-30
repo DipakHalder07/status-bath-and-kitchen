@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { X, ChevronDown, ChevronRight, Phone, MapPin, Package, Info, Home } from "lucide-react";
+import { X, ChevronDown, ChevronRight, Phone, MapPin, Package, Info, Home, Images } from "lucide-react";
 import { megaMenuItems, siteBrand } from "@/data/statusData";
 
 interface MobileDrawerProps {
@@ -51,7 +51,7 @@ export default function MobileDrawer({
 
         {/* Quick Main Nav */}
         <div className="p-4 border-b border-gray-100 space-y-2.5">
-          <div className="grid grid-cols-4 gap-1.5 text-[11px] font-semibold">
+          <div className="grid grid-cols-3 gap-1.5 text-[11px] font-semibold">
             <Link
               href="/"
               onClick={onClose}
@@ -59,14 +59,6 @@ export default function MobileDrawer({
             >
               <Home className="w-4 h-4 text-[#ff5d55]" />
               <span>Home</span>
-            </Link>
-            <Link
-              href="/about"
-              onClick={onClose}
-              className="flex flex-col items-center justify-center gap-1.5 p-2 rounded-lg bg-stone-50 hover:bg-red-50 hover:text-[#ff5d55] text-gray-800 transition-colors text-center"
-            >
-              <Info className="w-4 h-4 text-[#ff5d55]" />
-              <span>About</span>
             </Link>
             <Link
               href="/products"
@@ -77,6 +69,22 @@ export default function MobileDrawer({
               <span>Solutions</span>
             </Link>
             <Link
+              href="/gallery"
+              onClick={onClose}
+              className="flex flex-col items-center justify-center gap-1.5 p-2 rounded-lg bg-stone-50 hover:bg-red-50 hover:text-[#ff5d55] text-gray-800 transition-colors text-center"
+            >
+              <Images className="w-4 h-4 text-[#ff5d55]" />
+              <span>Gallery</span>
+            </Link>
+            <Link
+              href="/about"
+              onClick={onClose}
+              className="flex flex-col items-center justify-center gap-1.5 p-2 rounded-lg bg-stone-50 hover:bg-red-50 hover:text-[#ff5d55] text-gray-800 transition-colors text-center"
+            >
+              <Info className="w-4 h-4 text-[#ff5d55]" />
+              <span>About</span>
+            </Link>
+            <Link
               href="/contact"
               onClick={onClose}
               className="flex flex-col items-center justify-center gap-1.5 p-2 rounded-lg bg-stone-50 hover:bg-red-50 hover:text-[#ff5d55] text-gray-800 transition-colors text-center"
@@ -84,6 +92,16 @@ export default function MobileDrawer({
               <Phone className="w-4 h-4 text-[#ff5d55]" />
               <span>Contact</span>
             </Link>
+            <a
+              href={siteBrand.googleMapsUrl || "https://maps.app.goo.gl/dZLK9Ftxr3X9ogdX7"}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={onClose}
+              className="flex flex-col items-center justify-center gap-1.5 p-2 rounded-lg bg-stone-50 hover:bg-red-50 hover:text-[#ff5d55] text-gray-800 transition-colors text-center"
+            >
+              <MapPin className="w-4 h-4 text-[#ff5d55]" />
+              <span>Store Map</span>
+            </a>
           </div>
 
           <Link
