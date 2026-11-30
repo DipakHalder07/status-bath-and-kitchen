@@ -65,7 +65,8 @@ export default function BlogListClient() {
               <li>
                 <span className="text-[#dcd7d0]">/</span>
               </li>
-              <li className="font-medium text-[#4a4541]">Design Ideas &amp; Blog</li>
+              <li className="font-medium text-[#4a4541]">Design Ideas &amp; Blog </li>
+              {/* dipak */}
             </ol>
           </nav>
         </div>
@@ -105,11 +106,10 @@ export default function BlogListClient() {
                   <button
                     key={cat}
                     onClick={() => setSelectedCategory(cat)}
-                    className={`relative px-5 sm:px-7 py-3 text-[13px] font-medium whitespace-nowrap transition-colors cursor-pointer ${
-                      isActive
-                        ? "bg-[#f5f0ea] text-[#4a4541] font-semibold"
-                        : "bg-white text-[#76716d] hover:bg-[#faf8f5] hover:text-[#4a4541]"
-                    }`}
+                    className={`relative px-5 sm:px-7 py-3 text-[13px] font-medium whitespace-nowrap transition-colors cursor-pointer ${isActive
+                      ? "bg-[#f5f0ea] text-[#4a4541] font-semibold"
+                      : "bg-white text-[#76716d] hover:bg-[#faf8f5] hover:text-[#4a4541]"
+                      }`}
                   >
                     <span>{cat}</span>
                     {isActive && (
