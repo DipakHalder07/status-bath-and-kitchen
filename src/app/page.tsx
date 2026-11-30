@@ -16,23 +16,16 @@ import Footer from "@/components/Footer/Footer";
 import ConsultationModal from "@/components/Modals/ConsultationModal";
 import Toast from "@/components/UI/Toast";
 import LogoLoader from "@/components/UI/LogoLoader";
-import { useCart } from "@/context/CartContext";
 
 export default function Home() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [categorySelection, setCategorySelection] = useState<{ name: string; key: number } | null>(null);
-  const { showToast } = useCart();
 
   // Opens the matching tab in "How can we help you?" and scrolls to it
   const handleCategorySelect = (categoryName: string) => {
     setCategorySelection({ name: categoryName, key: Date.now() });
     const elem = document.querySelector("#categories");
     if (elem) elem.scrollIntoView({ behavior: "smooth" });
-  };
-
-  const handleSearchSubmit = (query: string) => {
-    showToast(`Showing results for "${query}"`);
-    handleCategorySelect(query);
   };
 
   return (
@@ -43,7 +36,6 @@ export default function Home() {
       {/* 1. Header Navigation (Floating transparent over hero & sticky on scroll) */}
       <Navbar
         onMobileMenuToggle={() => setIsMobileMenuOpen(true)}
-        onSearchSubmit={handleSearchSubmit}
         onCategorySelect={handleCategorySelect}
       />
 

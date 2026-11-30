@@ -193,8 +193,19 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`${outfitFont.variable} h-full antialiased font-sans`}>
+    <html
+      lang="en"
+      className={`${outfitFont.variable} h-full antialiased font-sans`}
+      suppressHydrationWarning
+    >
       <head>
+        {/* Decide before first paint whether the home intro loader plays:
+            only on the first page load of the browser session, and only on "/". */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){var p=location.pathname==="/";try{var s=sessionStorage,k="sbk-intro-seen";if(s.getItem(k))return;s.setItem(k,"1")}catch(e){}if(p)document.documentElement.classList.add("sbk-intro-play")})();`,
+          }}
+        />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdOrg) }}

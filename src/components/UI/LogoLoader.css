@@ -23,6 +23,12 @@
   transition: transform 0.65s cubic-bezier(0.76, 0, 0.24, 1);
 }
 
+/* Hidden unless the pre-paint script in app/layout.tsx chose to play it
+   (first home-page load of the browser session). */
+html:not(.sbk-intro-play) .sbk-intro {
+  display: none;
+}
+
 .sbk-intro.is-leaving {
   transform: translateY(-100%);
   pointer-events: none;

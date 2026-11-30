@@ -1,11 +1,19 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { siteBrand } from "@/data/statusData";
 import "./LogoLoader.css";
 
-// Plays once per full page load; client-side navigation back to home skips it.
-let hasPlayed = false;
+// Plays once per browser session, and only when the visit starts on the home page.
+// The decision is made by an inline script in app/layout.tsx before first paint:
+// it adds this class to <html> only for that first home-page load, so refreshes,
+// later visits to home and client-side navigation never show the loader again.
+export const INTRO_PLAY_CLASS = "sbk-intro-play";
+
+const noopSubscribe = () => () => {};
+const shouldPlaySnapshot = () => document.documentElement.classList.contains(INTRO_PLAY_CLASS);
+// The server always renders the loader; CSS keeps it hidden unless the class is set.
+const serverSnapshot = () => true;
 
 // Logo pieces cut from /images/status-kw-logo-dark.webp (720 × 314):
 // the "S" stroke on its own (box removed) and the wordmark.
@@ -19,7 +27,9 @@ const EXIT_MS = 650;
 const MAX_WAIT_MS = 2500;
 
 export default function LogoLoader() {
-  const [visible, setVisible] = useState(!hasPlayed);
+  const shouldPlay = useSyncExternalStore(noopSubscribe, shouldPlaySnapshot, serverSnapshot);
+  const [done, setDone] = useState(false);
+  const visible = shouldPlay && !done;
   const [loaded, setLoaded] = useState(0);
   const [forceReady, setForceReady] = useState(false);
   const [leaving, setLeaving] = useState(false);
@@ -30,7 +40,6 @@ export default function LogoLoader() {
 
   useEffect(() => {
     if (!visible) return;
-    hasPlayed = true;
 
     const html = document.documentElement;
     const prevOverflow = html.style.overflow;
@@ -51,7 +60,10 @@ export default function LogoLoader() {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const hold = reduce ? 500 : INTRO_MS;
     const leaveTimer = window.setTimeout(() => setLeaving(true), hold);
-    const doneTimer = window.setTimeout(() => setVisible(false), hold + EXIT_MS);
+    const doneTimer = window.setTimeout(() => {
+      document.documentElement.classList.remove(INTRO_PLAY_CLASS);
+      setDone(true);
+    }, hold + EXIT_MS);
     return () => {
       window.clearTimeout(leaveTimer);
       window.clearTimeout(doneTimer);

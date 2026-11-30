@@ -1,9 +1,9 @@
 "use client";
 
-import React, { useState, useRef, useEffect } from "react";
+import React, { useState, useRef, useEffect, useMemo } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import {
   Search,
   Mic,
@@ -13,9 +13,24 @@ import {
   Menu,
   Phone,
   CalendarCheck,
+  ArrowRight,
 } from "lucide-react";
 import { useCart } from "@/context/CartContext";
 import { siteBrand } from "@/data/statusData";
+import { searchSite, SEARCH_TYPE_LABELS, POPULAR_SEARCHES } from "@/lib/search";
+
+// Minimal typing for the browser Web Speech API (not in every TS DOM lib)
+interface SpeechRecognitionLike {
+  lang: string;
+  interimResults: boolean;
+  maxAlternatives: number;
+  onresult: ((event: { results: ArrayLike<ArrayLike<{ transcript: string }>> }) => void) | null;
+  onerror: ((event: { error: string }) => void) | null;
+  onend: (() => void) | null;
+  start: () => void;
+  stop: () => void;
+}
+type SpeechRecognitionCtor = new () => SpeechRecognitionLike;
 
 interface NavbarProps {
   onMobileMenuToggle: () => void;
@@ -33,22 +48,16 @@ export default function Navbar({
   const { showToast, openConsultation } = useCart();
   const [isScrolled, setIsScrolled] = useState(false);
   const isHeaderSolid = forceSolid || isScrolled;
+  const router = useRouter();
   const [searchQuery, setSearchQuery] = useState("");
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [isListening, setIsListening] = useState(false);
+  const [activeIndex, setActiveIndex] = useState(-1);
 
   const searchRef = useRef<HTMLDivElement>(null);
+  const recognitionRef = useRef<SpeechRecognitionLike | null>(null);
 
-  const popularSearches = [
-    "modular kitchens",
-    "waw aluminium windows",
-    "ambiiance upvc windows",
-    "wardrobes",
-    "glass railings",
-    "appliances",
-    "insect blinds",
-    "chimneys",
-  ];
+  const liveResults = useMemo(() => searchSite(searchQuery, 8), [searchQuery]);
 
   // Scroll detection for sticky header & transparent hero overlay
   useEffect(() => {
@@ -75,15 +84,73 @@ export default function Navbar({
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
 
+  // Stop any running voice recognition when the component unmounts
+  useEffect(() => () => recognitionRef.current?.stop(), []);
+
+  const goToSearch = (term: string) => {
+    const q = term.trim();
+    if (!q) return;
+    setIsSearchOpen(false);
+    setActiveIndex(-1);
+    if (onSearchSubmit) {
+      onSearchSubmit(q);
+    } else {
+      router.push(`/search?q=${encodeURIComponent(q)}`);
+    }
+  };
+
+  const goToResult = (href: string) => {
+    setIsSearchOpen(false);
+    setActiveIndex(-1);
+    setSearchQuery("");
+    router.push(href);
+  };
+
   const handleVoiceSearch = () => {
-    setIsListening(true);
-    showToast("Voice search activated. Listening...");
-    setTimeout(() => {
+    if (isListening) {
+      recognitionRef.current?.stop();
+      return;
+    }
+    const w = window as unknown as {
+      SpeechRecognition?: SpeechRecognitionCtor;
+      webkitSpeechRecognition?: SpeechRecognitionCtor;
+    };
+    const Recognition = w.SpeechRecognition || w.webkitSpeechRecognition;
+    if (!Recognition) {
+      showToast("Voice search isn't supported in this browser. Please type your search instead.");
+      return;
+    }
+
+    const recognition = new Recognition();
+    recognition.lang = "en-IN";
+    recognition.interimResults = false;
+    recognition.maxAlternatives = 1;
+    recognition.onresult = (event) => {
+      const transcript = event.results[0]?.[0]?.transcript?.trim() ?? "";
+      if (transcript) {
+        setSearchQuery(transcript);
+        showToast(`Searching for "${transcript}"`);
+        goToSearch(transcript);
+      }
+    };
+    recognition.onerror = (event) => {
+      if (event.error === "not-allowed" || event.error === "service-not-allowed") {
+        showToast("Microphone access was blocked. Allow it in your browser to use voice search.");
+      } else if (event.error === "no-speech") {
+        showToast("Didn't catch that. Please try again.");
+      } else if (event.error !== "aborted") {
+        showToast("Voice search failed. Please type your search instead.");
+      }
+    };
+    recognition.onend = () => {
       setIsListening(false);
-      setSearchQuery("Modular Kitchens");
-      if (onSearchSubmit) onSearchSubmit("Modular Kitchens");
-      showToast('Recognized: "Modular Kitchens"');
-    }, 1800);
+      recognitionRef.current = null;
+    };
+
+    recognitionRef.current = recognition;
+    setIsListening(true);
+    showToast("Listening... say what you're looking for");
+    recognition.start();
   };
 
   const handleCameraSearch = () => {
@@ -92,17 +159,23 @@ export default function Navbar({
 
   const handleSearchFormSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (searchQuery.trim() && onSearchSubmit) {
-      onSearchSubmit(searchQuery.trim());
-      setIsSearchOpen(false);
+    if (activeIndex >= 0 && liveResults[activeIndex]) {
+      goToResult(liveResults[activeIndex].href);
+    } else {
+      goToSearch(searchQuery);
     }
   };
 
-  const handleSelectPopular = (term: string) => {
-    setSearchQuery(term);
-    setIsSearchOpen(false);
-    if (onSearchSubmit) {
-      onSearchSubmit(term);
+  const handleSearchKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
+    if (e.key === "ArrowDown") {
+      e.preventDefault();
+      setActiveIndex((i) => (liveResults.length ? (i + 1) % liveResults.length : -1));
+    } else if (e.key === "ArrowUp") {
+      e.preventDefault();
+      setActiveIndex((i) => (liveResults.length ? (i <= 0 ? liveResults.length - 1 : i - 1) : -1));
+    } else if (e.key === "Escape") {
+      setIsSearchOpen(false);
+      setActiveIndex(-1);
     }
   };
 
@@ -226,9 +299,19 @@ export default function Navbar({
                   <form onSubmit={handleSearchFormSubmit} className="relative w-full">
                     <div className="relative flex items-center">
                       <input
-                        type="text"
+                        type="search"
+                        enterKeyHint="search"
                         value={searchQuery}
-                        onChange={(e) => setSearchQuery(e.target.value)}
+                        onChange={(e) => {
+                          setSearchQuery(e.target.value);
+                          setActiveIndex(-1);
+                        }}
+                        onKeyDown={handleSearchKeyDown}
+                        role="combobox"
+                        aria-expanded={liveResults.length > 0}
+                        aria-controls="navbar-search-results"
+                        aria-activedescendant={activeIndex >= 0 ? `navbar-search-${activeIndex}` : undefined}
+                        aria-label="Search the site"
                         placeholder="What are you looking for? (e.g. Kitchens, Wardrobes, Windows...)"
                         autoFocus
                         className="w-full bg-gray-50 text-gray-900 text-sm pl-10 pr-20 py-2.5 rounded-full border border-gray-200 focus:border-[#ff5d55] focus:bg-white focus:outline-hidden"
@@ -239,7 +322,11 @@ export default function Navbar({
                         {searchQuery && (
                           <button
                             type="button"
-                            onClick={() => setSearchQuery("")}
+                            onClick={() => {
+                              setSearchQuery("");
+                              setActiveIndex(-1);
+                            }}
+                            aria-label="Clear search"
                             className="p-1 text-gray-400 hover:text-gray-600 rounded-full"
                           >
                             <X className="w-3.5 h-3.5" />
@@ -248,7 +335,8 @@ export default function Navbar({
                         <button
                           type="button"
                           onClick={handleVoiceSearch}
-                          title="Voice Search"
+                          title={isListening ? "Stop listening" : "Voice Search"}
+                          aria-label={isListening ? "Stop listening" : "Voice Search"}
                           className={`p-1.5 rounded-full ${
                             isListening
                               ? "text-white bg-[#ff5d55] animate-pulse"
@@ -261,6 +349,7 @@ export default function Navbar({
                           type="button"
                           onClick={handleCameraSearch}
                           title="Visual Image Search"
+                          aria-label="Visual Image Search"
                           className="p-1.5 text-gray-500 hover:text-[#ff5d55] rounded-full"
                         >
                           <Camera className="w-4 h-4" />
@@ -269,23 +358,108 @@ export default function Navbar({
                     </div>
                   </form>
 
-                  {/* Popular search chips */}
-                  <div className="mt-4">
-                    <div className="text-[11px] font-semibold text-gray-400 uppercase tracking-wider mb-2">
-                      Popular Searches
+                  {searchQuery.trim() ? (
+                    /* Live results */
+                    <div className="mt-3">
+                      {liveResults.length > 0 ? (
+                        <>
+                          <ul
+                            id="navbar-search-results"
+                            role="listbox"
+                            className="max-h-[55vh] overflow-y-auto -mx-1"
+                          >
+                            {liveResults.map((r, i) => (
+                              <li
+                                key={r.id}
+                                id={`navbar-search-${i}`}
+                                role="option"
+                                aria-selected={i === activeIndex}
+                              >
+                                <Link
+                                  href={r.href}
+                                  onClick={() => {
+                                    setIsSearchOpen(false);
+                                    setActiveIndex(-1);
+                                    setSearchQuery("");
+                                  }}
+                                  onMouseEnter={() => setActiveIndex(i)}
+                                  className={`flex items-center gap-3 px-2 py-2 rounded-xl transition-colors ${
+                                    i === activeIndex ? "bg-red-50" : "hover:bg-gray-50"
+                                  }`}
+                                >
+                                  <div className="relative w-11 h-11 shrink-0 rounded-lg overflow-hidden bg-gray-100">
+                                    {r.image ? (
+                                      <Image src={r.image} alt="" fill sizes="44px" className="object-cover" />
+                                    ) : (
+                                      <div className="w-full h-full flex items-center justify-center text-gray-400">
+                                        <ArrowRight className="w-4 h-4" />
+                                      </div>
+                                    )}
+                                  </div>
+                                  <div className="min-w-0 flex-1">
+                                    <div className="text-sm font-medium text-gray-900 truncate">{r.title}</div>
+                                    <div className="text-xs text-gray-500 truncate">{r.subtitle}</div>
+                                  </div>
+                                  <span className="hidden sm:inline text-[10px] font-semibold uppercase tracking-wider text-gray-400 shrink-0">
+                                    {SEARCH_TYPE_LABELS[r.type]}
+                                  </span>
+                                </Link>
+                              </li>
+                            ))}
+                          </ul>
+                          <button
+                            type="button"
+                            onClick={() => goToSearch(searchQuery)}
+                            className="mt-2 w-full flex items-center justify-center gap-1.5 text-sm font-medium text-[#ff5d55] hover:bg-red-50 rounded-xl py-2 transition-colors cursor-pointer"
+                          >
+                            See all results for &ldquo;{searchQuery.trim()}&rdquo;
+                            <ArrowRight className="w-4 h-4" />
+                          </button>
+                        </>
+                      ) : (
+                        <div className="py-4 text-center">
+                          <p className="text-sm text-gray-600">
+                            No matches for <strong>&ldquo;{searchQuery.trim()}&rdquo;</strong>
+                          </p>
+                          <p className="text-xs text-gray-400 mt-1">Try a broader word, or pick a popular search below.</p>
+                          <div className="flex flex-wrap justify-center gap-1.5 mt-3">
+                            {POPULAR_SEARCHES.slice(0, 4).map((term) => (
+                              <button
+                                key={term}
+                                type="button"
+                                onClick={() => goToSearch(term)}
+                                className="px-3 py-1 bg-gray-100 hover:bg-red-50 hover:text-[#ff5d55] text-xs text-gray-700 rounded-full transition-colors capitalize cursor-pointer"
+                              >
+                                {term}
+                              </button>
+                            ))}
+                          </div>
+                        </div>
+                      )}
                     </div>
-                    <div className="flex flex-wrap gap-1.5">
-                      {popularSearches.map((term) => (
-                        <button
-                          key={term}
-                          onClick={() => handleSelectPopular(term)}
-                          className="px-3 py-1 bg-gray-100 hover:bg-red-50 hover:text-[#ff5d55] hover:border-red-200 text-xs text-gray-700 rounded-full border border-transparent transition-colors capitalize"
-                        >
-                          {term}
-                        </button>
-                      ))}
+                  ) : (
+                    /* Popular search chips */
+                    <div className="mt-4">
+                      <div className="text-[11px] font-semibold text-gray-400 uppercase tracking-wider mb-2">
+                        Popular Searches
+                      </div>
+                      <div className="flex flex-wrap gap-1.5">
+                        {POPULAR_SEARCHES.map((term) => (
+                          <button
+                            key={term}
+                            type="button"
+                            onClick={() => {
+                              setSearchQuery(term);
+                              goToSearch(term);
+                            }}
+                            className="px-3 py-1 bg-gray-100 hover:bg-red-50 hover:text-[#ff5d55] hover:border-red-200 text-xs text-gray-700 rounded-full border border-transparent transition-colors capitalize cursor-pointer"
+                          >
+                            {term}
+                          </button>
+                        ))}
+                      </div>
                     </div>
-                  </div>
+                  )}
                 </div>
               )}
             </div>
