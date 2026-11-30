@@ -4,46 +4,81 @@ import React, { useState, useEffect } from "react";
 import { ChevronRight, ChevronLeft, Phone } from "lucide-react";
 import { siteBrand } from "@/data/statusData";
 
-const slides = [
+interface HeroCopy {
+  eyebrow: string;
+  headline: string;
+  subtext: string;
+}
+
+interface HeroSlide extends HeroCopy {
+  id: string;
+  desktopImg: string;
+  mobileImg: string;
+  alt: string;
+  objectPosition: string;
+  mobileCopy?: HeroCopy;
+}
+
+const slides: HeroSlide[] = [
   {
     id: "uttorayan-kitchen",
     desktopImg: "/images/hero-uttorayan-original.jpg",
-    mobileImg: "/images/hero-uttorayan-original.jpg",
-    alt: "Custom modular island kitchen installed at Uttarayan, Siliguri by Status Bath and Kitchen",
+    mobileImg: "/images/hero-mobile-1-kitchen.webp",
+    alt: "Custom modular island kitchen installed for Siliguri homes by Status Bath and Kitchen",
     eyebrow: "Uttarayan, Siliguri · Real Home Installation",
     headline: "Real kitchens built for Siliguri homes.",
     subtext: "Custom modular island kitchen and storage crafted at Uttarayan, Siliguri by our in-house team.",
-    objectPosition: "object-[46%_22%] md:object-[50%_25%]",
+    mobileCopy: {
+      eyebrow: "Experience Studio · Modular Kitchens",
+      headline: "Modular kitchens, built for Siliguri homes.",
+      subtext: "Explore fluted islands, built-in appliances & German hardware crafted by our in-house team.",
+    },
+    objectPosition: "object-[50%_38%] md:object-[50%_25%]",
   },
   {
     id: "studio-kitchen",
     desktopImg: "/images/hero-studio-kitchen.webp",
-    mobileImg: "/images/hero-studio-kitchen-mobile.webp",
-    alt: "Showroom modular kitchen with fluted wood island and consultant guiding homeowners",
+    mobileImg: "/images/hero-mobile-2-bath.webp",
+    alt: "Showroom modular kitchen and serene modern bathroom space by Status Bath and Kitchen",
     eyebrow: "Experience Studio · Modular Kitchens",
     headline: "Modular kitchens, engineered to last.",
     subtext: "Explore fluted islands, built-in appliances & German hardware with our Siliguri studio team.",
-    objectPosition: "object-center md:object-[50%_20%]",
+    mobileCopy: {
+      eyebrow: "Bath & Sanitaryware Concepts",
+      headline: "Serene bath spaces, fitted cleanly.",
+      subtext: "Toughened glass enclosures, stone vanities & concealed fixtures planned around your space.",
+    },
+    objectPosition: "object-[50%_35%] md:object-[50%_20%]",
   },
   {
     id: "studio-bath",
     desktopImg: "/images/hero-studio-bath.webp",
-    mobileImg: "/images/hero-studio-bath-mobile.webp",
-    alt: "Modern stone bath vanity with backlit mirror, tub and fluted glass shower enclosure",
+    mobileImg: "/images/hero-mobile-3-windows.webp",
+    alt: "Modern bath concepts and slim black sliding glass balcony doors by Status Bath and Kitchen",
     eyebrow: "Bath & Sanitaryware Concepts",
     headline: "Serene bath spaces, fitted cleanly.",
     subtext: "Toughened glass enclosures, stone vanities & concealed fixtures planned around your space.",
-    objectPosition: "object-center md:object-[50%_20%]",
+    mobileCopy: {
+      eyebrow: "WAW Aluminium & Glass Railings",
+      headline: "Precision windows, installed by our team.",
+      subtext: "Slim black sliding doors & frameless balcony railings fitted across Siliguri & North Bengal.",
+    },
+    objectPosition: "object-[50%_35%] md:object-[50%_20%]",
   },
   {
     id: "studio-windows",
     desktopImg: "/images/hero-studio-windows.webp",
-    mobileImg: "/images/hero-studio-windows-mobile.webp",
-    alt: "In-house glazing technicians fitting slim black aluminium sliding balcony doors and glass railings",
+    mobileImg: "/images/hero-mobile-4-showroom.webp",
+    alt: "Status Bath and Kitchen Siliguri Experience Studio featuring kitchens, wardrobes, and bath displays",
     eyebrow: "WAW Aluminium & Glass Railings",
     headline: "Precision windows, installed by our team.",
     subtext: "Slim black sliding doors & frameless balcony railings fitted across Siliguri & North Bengal.",
-    objectPosition: "object-center md:object-[50%_20%]",
+    mobileCopy: {
+      eyebrow: "Status Bath & Kitchen · Siliguri",
+      headline: "Step inside our Experience Studio.",
+      subtext: "Walk through full-size kitchens, wardrobes & bath displays at Satyam Plaza, Sevoke Road.",
+    },
+    objectPosition: "object-[50%_32%] md:object-[50%_20%]",
   },
   {
     id: "kitchens",
@@ -66,6 +101,24 @@ const slides = [
     objectPosition: "object-[26%_center] md:object-center",
   },
 ];
+
+function ResponsiveSlideText({
+  mobile,
+  desktop,
+}: {
+  mobile?: string;
+  desktop: string;
+}) {
+  if (!mobile || mobile === desktop) {
+    return <>{desktop}</>;
+  }
+  return (
+    <>
+      <span className="md:hidden">{mobile}</span>
+      <span className="hidden md:inline">{desktop}</span>
+    </>
+  );
+}
 
 export default function HeroBanner() {
   const [currentSlide, setCurrentSlide] = useState(0);
@@ -100,12 +153,12 @@ export default function HeroBanner() {
           >
             <picture className="w-full h-full block">
               <source
-                media="(max-width: 768px)"
+                media="(max-width: 767px)"
                 type={slide.mobileImg.endsWith(".webp") ? "image/webp" : undefined}
                 srcSet={slide.mobileImg}
               />
               <source
-                media="(min-width: 769px)"
+                media="(min-width: 768px)"
                 type={slide.desktopImg.endsWith(".webp") ? "image/webp" : undefined}
                 srcSet={slide.desktopImg}
               />
@@ -129,13 +182,22 @@ export default function HeroBanner() {
         <div className="max-w-[1440px] mx-auto px-5 sm:px-10 lg:px-20 flex flex-col md:flex-row md:items-end justify-between gap-4 sm:gap-6">
           <div className="max-w-md lg:max-w-lg space-y-1.5 text-white">
             <span className="text-[11px] sm:text-xs font-medium uppercase tracking-wider !text-white/85 block">
-              {activeSlide.eyebrow}
+              <ResponsiveSlideText
+                mobile={activeSlide.mobileCopy?.eyebrow}
+                desktop={activeSlide.eyebrow}
+              />
             </span>
             <h1 className="text-xl sm:text-3xl lg:text-[36px] font-medium !text-white leading-tight tracking-tight drop-shadow-sm">
-              {activeSlide.headline}
+              <ResponsiveSlideText
+                mobile={activeSlide.mobileCopy?.headline}
+                desktop={activeSlide.headline}
+              />
             </h1>
             <p className="text-xs sm:text-sm !text-white/90 leading-relaxed font-normal max-w-md">
-              {activeSlide.subtext}
+              <ResponsiveSlideText
+                mobile={activeSlide.mobileCopy?.subtext}
+                desktop={activeSlide.subtext}
+              />
             </p>
           </div>
 
@@ -177,8 +239,8 @@ export default function HeroBanner() {
             key={i}
             onClick={() => setCurrentSlide(i)}
             className={`transition-all duration-300 rounded-full ${i === currentSlide
-                ? "w-8 h-1.5 bg-[#ff5247]"
-                : "w-2 h-2 bg-white/70 hover:bg-white"
+              ? "w-8 h-1.5 bg-[#ff5247]"
+              : "w-2 h-2 bg-white/70 hover:bg-white"
               }`}
             aria-label={`Slide ${i + 1}`}
           />
