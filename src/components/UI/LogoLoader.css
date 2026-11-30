@@ -4,7 +4,7 @@
    0.75s → 1.55s  box outline traces around the S
    1.60s → 2.55s  wordmark slides out to the right; the icon glides left
                   so the full logo ends up centred
-   2.95s → 3.60s  white screen lifts away to reveal the page
+   2.95s → 3.60s  solid white screen slides up to reveal the page
    Logo source is 720 × 314: icon = first 206px, wordmark = remaining 514px */
 
 .sbk-intro {
@@ -20,13 +20,11 @@
   align-items: center;
   justify-content: center;
   background: #ffffff;
-  transition: transform 0.65s cubic-bezier(0.76, 0, 0.24, 1),
-    opacity 0.65s ease;
+  transition: transform 0.65s cubic-bezier(0.76, 0, 0.24, 1);
 }
 
 .sbk-intro.is-leaving {
   transform: translateY(-100%);
-  opacity: 0.6;
   pointer-events: none;
 }
 
