@@ -1,0 +1,184 @@
+/* ─── Home page logo loader ───────────────────────────────────────────
+   Timeline (after the logo images have loaded):
+   0.10s → 0.85s  "S" stroke flows in top → bottom (icon centred alone)
+   0.75s → 1.55s  box outline traces around the S
+   1.60s → 2.55s  wordmark slides out to the right; the icon glides left
+                  so the full logo ends up centred
+   2.95s → 3.60s  white screen lifts away to reveal the page
+   Logo source is 720 × 314: icon = first 206px, wordmark = remaining 514px */
+
+.sbk-intro {
+  --sbk-logo-w: min(66vw, 420px);
+  --sbk-logo-h: calc(var(--sbk-logo-w) * 314 / 720);
+  --sbk-icon-w: calc(var(--sbk-logo-w) * 206 / 720);
+  --sbk-text-w: calc(var(--sbk-logo-w) * 514 / 720);
+
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #ffffff;
+  transition: transform 0.65s cubic-bezier(0.76, 0, 0.24, 1),
+    opacity 0.65s ease;
+}
+
+.sbk-intro.is-leaving {
+  transform: translateY(-100%);
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+.sbk-intro-logo {
+  display: flex;
+  align-items: flex-start;
+  height: var(--sbk-logo-h);
+  transition: transform 0.5s ease, opacity 0.4s ease;
+}
+
+.sbk-intro.is-leaving .sbk-intro-logo {
+  transform: translateY(-18px);
+  opacity: 0;
+}
+
+.sbk-intro-logo img {
+  display: block;
+  height: 100%;
+  user-select: none;
+  pointer-events: none;
+}
+
+/* ── Icon ───────────────────────────────────────────────────────────── */
+.sbk-intro-icon {
+  position: relative;
+  flex-shrink: 0;
+  width: var(--sbk-icon-w);
+  height: 100%;
+}
+
+.sbk-intro-s {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  /* Soft-edged mask: moving it up reveals the stroke from the top down */
+  -webkit-mask-image: linear-gradient(to bottom, #000 45%, transparent 55%);
+  mask-image: linear-gradient(to bottom, #000 45%, transparent 55%);
+  -webkit-mask-size: 100% 300%;
+  mask-size: 100% 300%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: 0 100%;
+  mask-position: 0 100%;
+}
+
+.sbk-intro-box {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.sbk-intro-box path {
+  fill: none;
+  stroke: #1c1c1c;
+  stroke-width: 9;
+  stroke-linejoin: miter;
+  stroke-linecap: butt;
+  stroke-dasharray: 1 1;
+  stroke-dashoffset: 1;
+}
+
+/* ── Wordmark ───────────────────────────────────────────────────────── */
+.sbk-intro-text-wrap {
+  display: flex;
+  justify-content: flex-end; /* right-aligned → it slides out, not wipes */
+  width: 0;
+  height: 100%;
+  overflow: hidden;
+}
+
+.sbk-intro-text {
+  flex-shrink: 0;
+  width: var(--sbk-text-w);
+  max-width: none; /* keep full size while the wrapper is still narrow */
+  opacity: 0;
+}
+
+/* ── Animations (start once images are ready) ───────────────────────── */
+.sbk-intro.is-ready .sbk-intro-s {
+  animation: sbkIntroS 0.75s cubic-bezier(0.45, 0, 0.25, 1) 0.1s forwards;
+}
+
+.sbk-intro.is-ready .sbk-intro-box path {
+  animation: sbkIntroBox 0.8s cubic-bezier(0.65, 0, 0.35, 1) 0.75s forwards;
+}
+
+.sbk-intro.is-ready .sbk-intro-text-wrap {
+  animation: sbkIntroTextWrap 0.95s cubic-bezier(0.76, 0, 0.24, 1) 1.6s forwards;
+}
+
+.sbk-intro.is-ready .sbk-intro-text {
+  animation: sbkIntroTextFade 0.6s ease-out 1.7s forwards;
+}
+
+@keyframes sbkIntroS {
+  from {
+    -webkit-mask-position: 0 100%;
+    mask-position: 0 100%;
+  }
+  to {
+    -webkit-mask-position: 0 0;
+    mask-position: 0 0;
+  }
+}
+
+@keyframes sbkIntroBox {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes sbkIntroTextWrap {
+  to {
+    width: var(--sbk-text-w);
+  }
+}
+
+@keyframes sbkIntroTextFade {
+  to {
+    opacity: 1;
+  }
+}
+
+/* ── Reduced motion: show the finished logo, then fade out ──────────── */
+@media (prefers-reduced-motion: reduce) {
+  .sbk-intro,
+  .sbk-intro-logo {
+    transition: opacity 0.3s ease !important;
+  }
+  .sbk-intro.is-leaving {
+    transform: none;
+    opacity: 0;
+  }
+  .sbk-intro .sbk-intro-s,
+  .sbk-intro .sbk-intro-box path,
+  .sbk-intro .sbk-intro-text-wrap,
+  .sbk-intro .sbk-intro-text {
+    animation: none !important;
+  }
+  .sbk-intro-s {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+  .sbk-intro-box path {
+    stroke-dashoffset: 0;
+  }
+  .sbk-intro-text-wrap {
+    width: var(--sbk-text-w);
+  }
+  .sbk-intro-text {
+    opacity: 1;
+  }
+}

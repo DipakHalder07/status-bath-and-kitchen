@@ -15,6 +15,7 @@ import FaqAccordion from "@/components/FAQ/FaqAccordion";
 import Footer from "@/components/Footer/Footer";
 import ConsultationModal from "@/components/Modals/ConsultationModal";
 import Toast from "@/components/UI/Toast";
+import LogoLoader from "@/components/UI/LogoLoader";
 import { useCart } from "@/context/CartContext";
 
 export default function Home() {
@@ -36,6 +37,9 @@ export default function Home() {
 
   return (
     <div className="min-h-screen flex flex-col bg-white text-gray-900 font-sans">
+      {/* 0. Intro logo loader (S icon wipes top→bottom, then text slides right) */}
+      <LogoLoader />
+
       {/* 1. Header Navigation (Floating transparent over hero & sticky on scroll) */}
       <Navbar
         onMobileMenuToggle={() => setIsMobileMenuOpen(true)}
