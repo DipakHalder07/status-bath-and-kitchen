@@ -6,6 +6,16 @@ import { siteBrand } from "@/data/statusData";
 
 const slides = [
   {
+    id: "uttorayan-kitchen",
+    desktopImg: "/images/hero-uttorayan-original.jpg",
+    mobileImg: "/images/hero-uttorayan-original.jpg",
+    alt: "Custom modular island kitchen installed at Uttarayan, Siliguri by Status Bath and Kitchen",
+    eyebrow: "Uttarayan, Siliguri · Real Home Installation",
+    headline: "Real kitchens built for Siliguri homes.",
+    subtext: "Custom modular island kitchen and storage crafted at Uttarayan, Siliguri by our in-house team.",
+    objectPosition: "object-[46%_22%] md:object-[50%_25%]",
+  },
+  {
     id: "kitchens",
     desktopImg: "/images/hero-kitchen-couple.webp",
     mobileImg: "/images/hero-kitchen-couple-mobile.webp",
@@ -55,13 +65,20 @@ export default function HeroBanner() {
         {slides.map((slide, idx) => (
           <div
             key={slide.id + idx}
-            className={`absolute inset-0 w-full h-full transition-opacity duration-700 ease-in-out ${
-              idx === currentSlide ? "opacity-100 z-10" : "opacity-0 z-0 pointer-events-none"
-            }`}
+            className={`absolute inset-0 w-full h-full transition-opacity duration-700 ease-in-out ${idx === currentSlide ? "opacity-100 z-10" : "opacity-0 z-0 pointer-events-none"
+              }`}
           >
             <picture className="w-full h-full block">
-              <source media="(max-width: 768px)" type="image/webp" srcSet={slide.mobileImg} />
-              <source media="(min-width: 769px)" type="image/webp" srcSet={slide.desktopImg} />
+              <source
+                media="(max-width: 768px)"
+                type={slide.mobileImg.endsWith(".webp") ? "image/webp" : undefined}
+                srcSet={slide.mobileImg}
+              />
+              <source
+                media="(min-width: 769px)"
+                type={slide.desktopImg.endsWith(".webp") ? "image/webp" : undefined}
+                srcSet={slide.desktopImg}
+              />
               <img
                 src={slide.desktopImg}
                 alt={slide.alt}
@@ -103,24 +120,24 @@ export default function HeroBanner() {
       </div>
 
       {slides.length > 1 && (
-      <div className="absolute right-4 sm:right-6 top-1/2 -translate-y-1/2 z-20 flex flex-col gap-2">
-        <button
-          type="button"
-          onClick={nextSlide}
-          className="w-8 sm:w-10 h-8 sm:h-10 rounded-full bg-black/20 hover:bg-black/50 text-white flex items-center justify-center transition-colors cursor-pointer"
-          aria-label="Next slide"
-        >
-          <ChevronRight className="w-5 h-5" />
-        </button>
-        <button
-          type="button"
-          onClick={prevSlide}
-          className="w-8 sm:w-10 h-8 sm:h-10 rounded-full bg-black/20 hover:bg-black/50 text-white flex items-center justify-center transition-colors cursor-pointer"
-          aria-label="Previous slide"
-        >
-          <ChevronLeft className="w-5 h-5" />
-        </button>
-      </div>
+        <div className="absolute right-4 sm:right-6 top-1/2 -translate-y-1/2 z-20 flex flex-col gap-2">
+          <button
+            type="button"
+            onClick={nextSlide}
+            className="w-8 sm:w-10 h-8 sm:h-10 rounded-full bg-black/20 hover:bg-black/50 text-white flex items-center justify-center transition-colors cursor-pointer"
+            aria-label="Next slide"
+          >
+            <ChevronRight className="w-5 h-5" />
+          </button>
+          <button
+            type="button"
+            onClick={prevSlide}
+            className="w-8 sm:w-10 h-8 sm:h-10 rounded-full bg-black/20 hover:bg-black/50 text-white flex items-center justify-center transition-colors cursor-pointer"
+            aria-label="Previous slide"
+          >
+            <ChevronLeft className="w-5 h-5" />
+          </button>
+        </div>
       )}
 
       {/* Slide Indicators at bottom center (1 red dash + 3 white dots) */}
@@ -129,11 +146,10 @@ export default function HeroBanner() {
           <button
             key={i}
             onClick={() => setCurrentSlide(i)}
-            className={`transition-all duration-300 rounded-full ${
-              i === currentSlide
+            className={`transition-all duration-300 rounded-full ${i === currentSlide
                 ? "w-8 h-1.5 bg-[#ff5247]"
                 : "w-2 h-2 bg-white/70 hover:bg-white"
-            }`}
+              }`}
             aria-label={`Slide ${i + 1}`}
           />
         ))}

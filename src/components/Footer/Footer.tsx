@@ -88,7 +88,7 @@ export default function Footer({ showBlogCredit }: FooterProps = {}) {
               <li className="flex items-start gap-3">
                 <MapPin className="w-4 h-4 mt-0.5 shrink-0 text-stone-400" />
                 <a
-                  href={siteBrand.googleMapsUrl || "https://share.google/V1jbNPSPYTSSO7Gpq"}
+                  href={siteBrand.googleMapsUrl || "https://maps.app.goo.gl/dZLK9Ftxr3X9ogdX7"}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="hover:text-white transition-colors leading-relaxed"

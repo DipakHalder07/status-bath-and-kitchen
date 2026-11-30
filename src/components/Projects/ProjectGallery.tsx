@@ -2,38 +2,51 @@
 
 import React, { useRef, useState } from "react";
 import Image from "next/image";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { ChevronLeft, ChevronRight, MapPin } from "lucide-react";
 
-const projectImages = [
+interface ProjectImageItem {
+  id: string;
+  image: string;
+  alt: string;
+  location: string;
+}
+
+const projectImages: ProjectImageItem[] = [
   {
     id: "curtain-wall",
     image: "/images/projects/project-05-curtain-wall.webp",
-    alt: "Double-height glass facade and sliding balcony doors installed in Siliguri",
+    alt: "Double-height glass facade and sliding balcony doors installed at Uttarayan, Siliguri",
+    location: "Uttarayan, Siliguri",
   },
   {
     id: "villa-railings",
     image: "/images/projects/project-01-residence-railings.webp",
-    alt: "Contemporary residence fitted with windows and glass balcony railings in Siliguri",
+    alt: "Contemporary residence fitted with windows and glass balcony railings at Uttarayan, Siliguri",
+    location: "Uttarayan, Siliguri",
   },
   {
     id: "pleated-screen",
     image: "/images/projects/project-03-pleated-screen.webp",
-    alt: "Pleated collapsible balcony insect screen installed in Siliguri",
+    alt: "Pleated collapsible balcony insect screen installed at Uttarayan, Siliguri",
+    location: "Uttarayan, Siliguri",
   },
   {
     id: "terrace-glazing",
     image: "/images/projects/project-02-terrace-glazing.webp",
-    alt: "Terrace glass pavilion enclosure and frameless glass balcony railing installation",
+    alt: "Terrace glass pavilion enclosure and frameless glass balcony railing installation at Uttarayan, Siliguri",
+    location: "Uttarayan, Siliguri",
   },
   {
     id: "heritage-windows",
     image: "/images/projects/project-04-heritage-windows.webp",
-    alt: "Custom arched and casement window elevation installed in North Bengal",
+    alt: "Custom arched and casement window elevation installed at Uttarayan, Siliguri",
+    location: "Uttarayan, Siliguri",
   },
   {
     id: "estate-elevation",
     image: "/images/projects/project-06-estate-elevation.webp",
-    alt: "Full residential exterior window installation across multiple floors in North Bengal",
+    alt: "Full residential exterior window installation across multiple floors at Uttarayan, Siliguri",
+    location: "Uttarayan, Siliguri",
   },
 ];
 
@@ -109,6 +122,12 @@ export default function ProjectGallery() {
                 sizes="(max-width: 640px) 72vw, 330px"
                 className="object-cover"
               />
+              {item.location && (
+                <div className="absolute bottom-3 left-3 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-black/55 backdrop-blur-xs text-[11px] font-medium text-white tracking-wide">
+                  <MapPin className="w-3 h-3 shrink-0" />
+                  <span>{item.location}</span>
+                </div>
+              )}
             </div>
           ))}
         </div>

@@ -378,7 +378,7 @@ export default function ContactPage() {
                 </div>
 
                 <a
-                  href={siteBrand.googleMapsUrl || "https://share.google/V1jbNPSPYTSSO7Gpq"}
+                  href={siteBrand.googleMapsUrl || "https://maps.app.goo.gl/dZLK9Ftxr3X9ogdX7"}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="w-full inline-flex items-center justify-center gap-2 py-3 px-4 rounded-[20px_2px_2px_2px] bg-[#4a4541] hover:bg-[#332f2c] text-white text-xs font-semibold transition-colors shadow-xs"

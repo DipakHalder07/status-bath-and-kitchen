@@ -117,9 +117,9 @@ const jsonLdOrg = {
   "description": "Status Bath & Kitchen is a premier bespoke showroom studio for modular kitchens, WAW aluminium windows, Ambiiance uPVC windows, custom wardrobes, glass railings, appliances, and Meshworkz insect blinds.",
   "telephone": "+91 98320 95793",
   "priceRange": "$$",
-  "hasMap": "https://share.google/V1jbNPSPYTSSO7Gpq",
+  "hasMap": "https://maps.app.goo.gl/dZLK9Ftxr3X9ogdX7",
   "sameAs": [
-    "https://share.google/V1jbNPSPYTSSO7Gpq",
+    "https://maps.app.goo.gl/dZLK9Ftxr3X9ogdX7",
     "https://www.instagram.com/statuskitchensiliguri?evlk=NGR0eXJ5a3Vkd2kx",
     "https://www.facebook.com/share/14z2nMRtZpa/?mibextid=wwXIfr"
   ],
