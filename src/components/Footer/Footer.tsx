@@ -7,6 +7,7 @@ import { usePathname } from "next/navigation";
 import { Phone, Mail, MapPin, Clock } from "lucide-react";
 import { siteBrand } from "@/data/statusData";
 import { useCart } from "@/context/CartContext";
+import { Reveal } from "@/components/UI/Reveal";
 
 const socialIcons: { key: keyof typeof siteBrand.social; label: string; path: string }[] = [
   {
@@ -51,24 +52,26 @@ export default function Footer({ showBlogCredit }: FooterProps = {}) {
     <footer id="contact" className="status-footer w-full bg-[#3d3734] text-stone-300 pt-16 pb-12 border-t border-stone-700/50">
       <div className="status-container max-w-[1440px] mx-auto px-5 sm:px-10 lg:px-20 space-y-12">
         {/* Top Header Row: Logo & Tagline */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-8">
-          <div className="relative w-48 sm:w-56 h-12 sm:h-14">
-            <Image
-              src={siteBrand.whiteLogo}
-              alt={siteBrand.name}
-              fill
-              className="object-contain object-left"
-            />
+        <Reveal variant="up">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-8">
+            <div className="relative w-48 sm:w-56 h-12 sm:h-14">
+              <Image
+                src={siteBrand.whiteLogo}
+                alt={siteBrand.name}
+                fill
+                className="object-contain object-left"
+              />
+            </div>
+            <div className="text-xs sm:text-sm text-stone-300 font-medium sm:text-right max-w-md">
+              {siteBrand.tagline}
+            </div>
           </div>
-          <div className="text-xs sm:text-sm text-stone-300 font-medium sm:text-right max-w-md">
-            {siteBrand.tagline}
-          </div>
-        </div>
+        </Reveal>
 
         {/* Main Links & Contact Row */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
           {/* Left Column: Get in touch */}
-          <div className="lg:col-span-4 space-y-4">
+          <Reveal variant="up" delay={60} className="lg:col-span-4 space-y-4">
             <h4 className="text-base font-medium !text-white tracking-wide">
               Get in touch
             </h4>
@@ -111,7 +114,7 @@ export default function Footer({ showBlogCredit }: FooterProps = {}) {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={s.label}
-                    className="w-9 h-9 rounded-sm border border-stone-500/80 flex items-center justify-center text-stone-300 hover:text-white hover:border-white transition-colors"
+                    className="w-9 h-9 rounded-sm border border-stone-500/80 flex items-center justify-center text-stone-300 hover:text-white hover:border-white hover:-translate-y-0.5 hover:bg-white/10 transition-all duration-200"
                   >
                     <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24">
                       <path d={s.path} />
@@ -120,10 +123,10 @@ export default function Footer({ showBlogCredit }: FooterProps = {}) {
                 ))}
               </div>
             )}
-          </div>
+          </Reveal>
 
           {/* Right Columns: Products, Company, Help */}
-          <div className="lg:col-span-8 grid grid-cols-2 sm:grid-cols-3 gap-8 text-xs sm:text-sm">
+          <Reveal variant="up" delay={140} className="lg:col-span-8 grid grid-cols-2 sm:grid-cols-3 gap-8 text-xs sm:text-sm">
             {/* Products */}
             <div className="space-y-3">
               <h4 className="font-medium !text-white text-sm sm:text-base">
@@ -141,7 +144,7 @@ export default function Footer({ showBlogCredit }: FooterProps = {}) {
                   { label: "Insect Blinds", href: "/products?category=Insect+Blinds" },
                 ].map((item) => (
                   <li key={item.label}>
-                    <Link href={item.href} className="hover:text-white transition-colors">
+                    <Link href={item.href} className="inline-block hover:text-white hover:translate-x-1 transition-all duration-200">
                       {item.label}
                     </Link>
                   </li>
@@ -156,22 +159,22 @@ export default function Footer({ showBlogCredit }: FooterProps = {}) {
               </h4>
               <ul className="space-y-2 text-stone-300">
                 <li>
-                  <Link href="/about" className="hover:text-white transition-colors">
+                  <Link href="/about" className="inline-block hover:text-white hover:translate-x-1 transition-all duration-200">
                     About Status
                   </Link>
                 </li>
                 <li>
-                  <Link href="/gallery" className="hover:text-white transition-colors">
+                  <Link href="/gallery" className="inline-block hover:text-white hover:translate-x-1 transition-all duration-200">
                     Project Gallery
                   </Link>
                 </li>
                 <li>
-                  <Link href="/blog" className="hover:text-white transition-colors">
+                  <Link href="/blog" className="inline-block hover:text-white hover:translate-x-1 transition-all duration-200">
                     Design Ideas &amp; Blog
                   </Link>
                 </li>
                 <li>
-                  <Link href="/contact" className="hover:text-white transition-colors">
+                  <Link href="/contact" className="inline-block hover:text-white hover:translate-x-1 transition-all duration-200">
                     Experience Centres
                   </Link>
                 </li>
@@ -187,24 +190,24 @@ export default function Footer({ showBlogCredit }: FooterProps = {}) {
                 <li>
                   <button
                     onClick={() => openConsultation("Design Consultation")}
-                    className="hover:text-white transition-colors text-left cursor-pointer"
+                    className="inline-block hover:text-white hover:translate-x-1 transition-all duration-200 text-left cursor-pointer"
                   >
                     Book a consultation
                   </button>
                 </li>
                 <li>
-                  <Link href="/contact" className="hover:text-white transition-colors">
+                  <Link href="/contact" className="inline-block hover:text-white hover:translate-x-1 transition-all duration-200">
                     Contact Us &amp; Support
                   </Link>
                 </li>
                 <li>
-                  <Link href="/contact#faq" className="hover:text-white transition-colors">
+                  <Link href="/contact#faq" className="inline-block hover:text-white hover:translate-x-1 transition-all duration-200">
                     FAQ&apos;s &amp; Queries
                   </Link>
                 </li>
               </ul>
             </div>
-          </div>
+          </Reveal>
         </div>
 
         {/* Separator */}

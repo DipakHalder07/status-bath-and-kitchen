@@ -14,11 +14,11 @@ import {
 import Navbar from "@/components/Header/Navbar";
 import MobileDrawer from "@/components/Header/MobileDrawer";
 import Footer from "@/components/Footer/Footer";
-import CartDrawer from "@/components/Cart/CartDrawer";
 import ConsultationModal from "@/components/Modals/ConsultationModal";
 import Toast from "@/components/UI/Toast";
 import { useCart } from "@/context/CartContext";
 import { siteBrand } from "@/data/statusData";
+import { Reveal } from "@/components/UI/Reveal";
 
 const contactFaqs = [
   {
@@ -112,7 +112,7 @@ export default function ContactPage() {
           <div className="absolute inset-0 bg-black/10" />
 
           <div className="max-w-[1440px] mx-auto px-5 sm:px-10 lg:px-20 h-full relative">
-            <div className="absolute bottom-6 sm:bottom-10 left-5 sm:left-10 lg:left-20">
+            <div className="absolute bottom-6 sm:bottom-10 left-5 sm:left-10 lg:left-20 sbk-hero-eyebrow">
               <h2 className="bg-[#ff5d55] !text-white font-medium text-2xl sm:text-3xl lg:text-[42px] leading-[46.2px] px-6 sm:px-8 py-3 sm:py-3.5 shadow-md inline-block">
                 Contact Us
               </h2>
@@ -124,7 +124,7 @@ export default function ContactPage() {
         <div className="max-w-[1440px] mx-auto px-5 sm:px-10 lg:px-20">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 xl:gap-16">
             {/* LEFT COLUMN: FORM */}
-            <div className="lg:col-span-8 space-y-6">
+            <Reveal variant="up" className="lg:col-span-8 space-y-6">
               <h2 className="text-2xl sm:text-3xl lg:text-[42px] font-medium text-[#4a4541] leading-[46.2px] tracking-tight">
                 What are you looking for?
               </h2>
@@ -285,11 +285,11 @@ export default function ContactPage() {
                   </form>
                 )}
               </div>
-            </div>
+            </Reveal>
 
             {/* RIGHT COLUMN: DIRECT CONTACT & EXPERIENCE STUDIO */}
-            <div className="lg:col-span-4 space-y-6">
-              <div className="status-card status-card-cream bg-[#fbf7f4] border border-[#dcd7d0] p-6 sm:p-8 space-y-6">
+            <Reveal variant="up" delay={120} className="lg:col-span-4 space-y-6">
+              <div className="status-card status-card-hover status-card-cream bg-[#fbf7f4] border border-[#dcd7d0] p-6 sm:p-8 space-y-6">
                 <h4 className="font-medium text-[#4a4541] text-[18px]">
                   Reach our team directly
                 </h4>
@@ -360,7 +360,7 @@ export default function ContactPage() {
               </div>
 
               {/* Physical Showroom Studio Card */}
-              <div className="status-card status-card-cream bg-[#fbf7f4] border border-[#dcd7d0] p-6 sm:p-8 space-y-4">
+              <div className="status-card status-card-hover status-card-cream bg-[#fbf7f4] border border-[#dcd7d0] p-6 sm:p-8 space-y-4">
                 <div className="flex items-center gap-2">
                   <MapPin className="w-5 h-5 text-[#ff5d55]" />
                   <h4 className="font-medium text-[#4a4541] text-[18px]">
@@ -381,43 +381,48 @@ export default function ContactPage() {
                   href={siteBrand.googleMapsUrl || "https://maps.app.goo.gl/dZLK9Ftxr3X9ogdX7"}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full inline-flex items-center justify-center gap-2 py-3 px-4 rounded-[20px_2px_2px_2px] bg-[#4a4541] hover:bg-[#332f2c] text-white text-xs font-semibold transition-colors shadow-xs"
+                  className="status-btn-dark w-full inline-flex items-center justify-center gap-2 py-3 px-4 rounded-[20px_2px_2px_2px] bg-[#4a4541] hover:bg-[#332f2c] text-white text-xs font-semibold shadow-xs"
                 >
                   <span>Google My Business Profile &amp; Directions</span>
                   <ExternalLink className="w-3.5 h-3.5" />
                 </a>
               </div>
-            </div>
+            </Reveal>
           </div>
 
           {/* 4. HOW CAN WE ASSIST YOU? (FAQ ACCORDION) */}
           <div id="faq" className="mt-20 pt-12 border-t border-[#dcd7d0] scroll-mt-24">
-            <h2 className="text-2xl sm:text-3xl lg:text-[36px] font-medium text-[#4a4541] leading-tight mb-8">
-              How can we assist you?
-            </h2>
+            <Reveal variant="up">
+              <h2 className="text-2xl sm:text-3xl lg:text-[36px] font-medium text-[#4a4541] leading-tight mb-8">
+                How can we assist you?
+              </h2>
+            </Reveal>
 
             <div className="border-t border-[#dcd7d0] divide-y divide-[#dcd7d0] max-w-4xl">
               {contactFaqs.map((faq, idx) => {
                 const isOpen = openFaqIndex === idx;
                 return (
-                  <div key={idx} className="py-4">
+                  <Reveal key={idx} variant="up" delay={Math.min(idx * 45, 225)} className="py-4">
                     <button
                       onClick={() => setOpenFaqIndex(isOpen ? null : idx)}
                       className="w-full flex items-center justify-between text-left text-[16px] font-medium text-[#4a4541] hover:text-[#ff5d55] transition-colors cursor-pointer"
+                      aria-expanded={isOpen}
                     >
                       <span>{faq.q}</span>
                       <ChevronDown
-                        className={`w-4 h-4 text-[#76716d] transition-transform duration-200 shrink-0 ml-4 ${
+                        className={`w-4 h-4 text-[#76716d] transition-transform duration-300 ease-out shrink-0 ml-4 ${
                           isOpen ? "rotate-180 text-[#ff5d55]" : ""
                         }`}
                       />
                     </button>
-                    {isOpen && (
-                      <p className="mt-3 text-[14px] text-[#76716d] leading-relaxed animate-in fade-in duration-150">
-                        {faq.a}
-                      </p>
-                    )}
-                  </div>
+                    <div className="sbk-accordion-panel" data-open={isOpen ? "true" : "false"}>
+                      <div className="sbk-accordion-inner">
+                        <p className="pt-3 text-[14px] text-[#76716d] leading-relaxed">
+                          {faq.a}
+                        </p>
+                      </div>
+                    </div>
+                  </Reveal>
                 );
               })}
             </div>
@@ -426,7 +431,6 @@ export default function ContactPage() {
       </main>
 
       {/* Global Modals & Drawers */}
-      <CartDrawer />
       <ConsultationModal />
       <Toast />
 

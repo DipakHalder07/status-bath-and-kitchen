@@ -3,7 +3,6 @@
 import React, { useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { Heart } from "lucide-react";
 import { Product } from "@/types";
 import { useCart } from "@/context/CartContext";
 
@@ -26,7 +25,7 @@ export default function ProductCarousel({
 }: ProductCarouselProps) {
   const scrollRef = useRef<HTMLDivElement>(null);
   const [scrollProgress, setScrollProgress] = useState(25);
-  const { toggleWishlist, isWishlisted, showToast, openConsultation } = useCart();
+  const { showToast, openConsultation } = useCart();
 
   const handleScroll = () => {
     if (scrollRef.current) {
@@ -64,8 +63,6 @@ export default function ProductCarousel({
           className="flex gap-6 overflow-x-auto no-scrollbar scroll-smooth pb-4"
         >
           {products.map((product) => {
-            const wishlisted = isWishlisted(product.id);
-
             return (
               <Link
                 key={product.id}
@@ -87,25 +84,6 @@ export default function ProductCarousel({
                       {product.badge}
                     </div>
                   )}
-
-                  {/* Wishlist Heart Icon at Bottom-Right of Image Box */}
-                  <button
-                    type="button"
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      toggleWishlist(product.id);
-                    }}
-                    className={`absolute bottom-3 right-3 w-8 h-8 rounded-full flex items-center justify-center transition-all duration-200 ${
-                      wishlisted
-                        ? "text-[#c0262d] bg-white shadow-xs"
-                        : "text-gray-400 hover:text-gray-900 bg-white shadow-2xs hover:bg-white"
-                    }`}
-                    aria-label="Add to Wishlist"
-                  >
-                    <Heart
-                      className={`w-4 h-4 ${wishlisted ? "fill-current" : ""}`}
-                    />
-                  </button>
                 </div>
 
                 {/* Details Section (2 Columns matching live site) */}

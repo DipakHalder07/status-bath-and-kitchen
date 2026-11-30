@@ -9,7 +9,6 @@ import {
   Mic,
   Camera,
   X,
-  Heart,
   MapPin,
   Menu,
   Phone,
@@ -31,7 +30,7 @@ export default function Navbar({
   forceSolid = false,
 }: NavbarProps) {
   const pathname = usePathname();
-  const { openCart, wishlist, showToast, openConsultation } = useCart();
+  const { showToast, openConsultation } = useCart();
   const [isScrolled, setIsScrolled] = useState(false);
   const isHeaderSolid = forceSolid || isScrolled;
   const [searchQuery, setSearchQuery] = useState("");
@@ -211,7 +210,7 @@ export default function Navbar({
             <div className="relative" ref={searchRef}>
               <button
                 onClick={() => setIsSearchOpen(!isSearchOpen)}
-                className={`p-2 rounded-full transition-colors ${
+                className={`p-2 rounded-full transition-all duration-200 hover:scale-105 active:scale-95 cursor-pointer ${
                   isHeaderSolid
                     ? "text-gray-700 hover:text-[#ff5d55] hover:bg-gray-100"
                     : "text-white hover:text-white hover:bg-white/15"
@@ -290,25 +289,6 @@ export default function Navbar({
                 </div>
               )}
             </div>
-
-            {/* Saved Designs Drawer Trigger */}
-            <button
-              onClick={openCart}
-              className={`relative p-2 rounded-full transition-colors cursor-pointer ${
-                isHeaderSolid
-                  ? "text-gray-700 hover:text-[#ff5d55] hover:bg-gray-100"
-                  : "text-white hover:text-white hover:bg-white/15"
-              }`}
-              aria-label="Saved Designs"
-              title="Saved Designs"
-            >
-              <Heart className="w-5 h-5" />
-              {wishlist.length > 0 && (
-                <span className="absolute top-1 right-1 w-4 h-4 bg-[#ff5d55] text-white text-[10px] font-bold rounded-full flex items-center justify-center">
-                  {wishlist.length}
-                </span>
-              )}
-            </button>
           </div>
         </div>
       </div>
@@ -324,7 +304,8 @@ export default function Navbar({
             <li className="relative">
               <Link
                 href="/"
-                className={`transition-colors py-1 hover:underline cursor-pointer ${
+                data-active={pathname === "/" ? "true" : "false"}
+                className={`sbk-nav-link transition-colors py-1 cursor-pointer ${
                   pathname === "/"
                     ? isHeaderSolid
                       ? "text-[#ff5d55] font-semibold"
@@ -340,7 +321,8 @@ export default function Navbar({
             <li className="relative">
               <Link
                 href="/products"
-                className={`transition-colors py-1 hover:underline cursor-pointer ${
+                data-active={pathname === "/products" || pathname === "/all-products" ? "true" : "false"}
+                className={`sbk-nav-link transition-colors py-1 cursor-pointer ${
                   pathname === "/products" || pathname === "/all-products"
                     ? isHeaderSolid
                       ? "text-[#ff5d55] font-semibold"
@@ -356,7 +338,8 @@ export default function Navbar({
             <li className="relative">
               <Link
                 href="/gallery"
-                className={`transition-colors py-1 hover:underline cursor-pointer ${
+                data-active={pathname === "/gallery" ? "true" : "false"}
+                className={`sbk-nav-link transition-colors py-1 cursor-pointer ${
                   pathname === "/gallery"
                     ? isHeaderSolid
                       ? "text-[#ff5d55] font-semibold"
@@ -372,7 +355,8 @@ export default function Navbar({
             <li className="relative">
               <Link
                 href="/about"
-                className={`transition-colors py-1 hover:underline cursor-pointer ${
+                data-active={pathname === "/about" || pathname === "/about-us" ? "true" : "false"}
+                className={`sbk-nav-link transition-colors py-1 cursor-pointer ${
                   pathname === "/about" || pathname === "/about-us"
                     ? isHeaderSolid
                       ? "text-[#ff5d55] font-semibold"

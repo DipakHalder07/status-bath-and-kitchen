@@ -8,10 +8,10 @@ import { Sparkles, ShieldCheck, Store, RotateCcw, ArrowRight } from "lucide-reac
 import Navbar from "@/components/Header/Navbar";
 import MobileDrawer from "@/components/Header/MobileDrawer";
 import Footer from "@/components/Footer/Footer";
-import CartDrawer from "@/components/Cart/CartDrawer";
 import ConsultationModal from "@/components/Modals/ConsultationModal";
 import Toast from "@/components/UI/Toast";
 import { useCart } from "@/context/CartContext";
+import { Reveal } from "@/components/UI/Reveal";
 
 interface ShowcaseCard {
   id: string;
@@ -438,16 +438,18 @@ function ProductsPageContent() {
           </nav>
 
           {/* 2. HEADER TITLE & SUBTITLE */}
-          <div className="text-center max-w-3xl mx-auto my-6 sm:my-8">
-            <h1 className="text-3xl sm:text-5xl lg:text-[54px] font-medium text-[#4a4541] tracking-tight leading-[1.1]">
-              {activeSectionMeta ? activeSectionMeta.title : "Everything for Your Home"}
-            </h1>
-            <p className="mt-3 text-[14px] sm:text-[16px] text-[#76716d] leading-[24px] font-normal max-w-2xl mx-auto">
-              {activeSectionMeta
-                ? activeSectionMeta.subtitle
-                : "Modular kitchens, wardrobes, doors, WAW aluminium & Ambiiance uPVC windows, glass railings, insect blinds, and built-in appliances — planned and fitted in Siliguri."}
-            </p>
-          </div>
+          <Reveal variant="up">
+            <div className="text-center max-w-3xl mx-auto my-6 sm:my-8">
+              <h1 className="text-3xl sm:text-5xl lg:text-[54px] font-medium text-[#4a4541] tracking-tight leading-[1.1]">
+                {activeSectionMeta ? activeSectionMeta.title : "Everything for Your Home"}
+              </h1>
+              <p className="mt-3 text-[14px] sm:text-[16px] text-[#76716d] leading-[24px] font-normal max-w-2xl mx-auto">
+                {activeSectionMeta
+                  ? activeSectionMeta.subtitle
+                  : "Modular kitchens, wardrobes, doors, WAW aluminium & Ambiiance uPVC windows, glass railings, insect blinds, and built-in appliances — planned and fitted in Siliguri."}
+              </p>
+            </div>
+          </Reveal>
 
           {/* 3. CATEGORY TABS */}
           <div className="flex items-center justify-start overflow-x-auto pb-2 mb-10 no-scrollbar -mx-5 px-5 sm:mx-0 sm:px-0">
@@ -461,16 +463,18 @@ function ProductsPageContent() {
                       setSelectedTab(tab);
                       setSearchQuery("");
                     }}
-                    className={`relative px-4 sm:px-6 py-3 text-[13px] font-medium whitespace-nowrap transition-colors cursor-pointer ${
+                    className={`relative px-4 sm:px-6 py-3 text-[13px] font-medium whitespace-nowrap transition-colors duration-200 cursor-pointer ${
                       isActive
                         ? "bg-[#f5f0ea] text-[#4a4541] font-semibold"
                         : "bg-white text-[#76716d] hover:bg-[#faf8f5] hover:text-[#4a4541]"
                     }`}
                   >
                     <span>{tab}</span>
-                    {isActive && (
-                      <div className="absolute bottom-0 left-0 right-0 h-0.5 bg-[#ff5d55]" />
-                    )}
+                    <span
+                      className={`absolute bottom-0 left-0 right-0 h-0.5 bg-[#ff5d55] origin-left transition-transform duration-300 ease-out ${
+                        isActive ? "scale-x-100" : "scale-x-0"
+                      }`}
+                    />
                   </button>
                 );
               })}
@@ -479,7 +483,7 @@ function ProductsPageContent() {
 
           {/* Search Clear Notice (when keyword searched) */}
           {searchQuery && (
-            <div className="mb-8 flex items-center justify-between bg-[#fbf7f4] border border-[#e6e0d8] px-4 py-2.5 rounded-xs text-xs sm:text-sm">
+            <div className="mb-8 flex items-center justify-between bg-[#fbf7f4] border border-[#e6e0d8] px-4 py-2.5 rounded-xs text-xs sm:text-sm animate-in fade-in duration-200">
               <span className="text-[#4a4541]">
                 Showing matching options for <strong>&ldquo;{searchQuery}&rdquo;</strong>
               </span>
@@ -495,7 +499,7 @@ function ProductsPageContent() {
 
           {/* 4. VISUAL PHOTO-CARD GRID (Classic Editorial Layout, No Retail Clutter) */}
           {visibleSections.length === 0 ? (
-            <div className="py-16 text-center">
+            <div className="py-16 text-center animate-in fade-in duration-200">
               <p className="text-base font-medium text-[#4a4541] mb-3">
                 No matching designs found.
               </p>
@@ -504,53 +508,55 @@ function ProductsPageContent() {
                   setSelectedTab(ALL_TAB);
                   setSearchQuery("");
                 }}
-                className="px-6 py-2.5 bg-[#ff5d55] hover:bg-[#e5473f] text-white rounded-[20px_2px_2px_2px] text-xs font-medium transition-colors cursor-pointer"
+                className="status-btn-primary px-6 py-2.5 bg-[#ff5d55] hover:bg-[#e5473f] text-white rounded-[20px_2px_2px_2px] text-xs font-medium cursor-pointer"
               >
                 Show all solutions
               </button>
             </div>
           ) : (
-            <div className="space-y-16">
+            <div key={`${selectedTab}-${searchQuery}`} className="space-y-16">
               {visibleSections.map((section) => (
                 <section key={section.tab} className="space-y-6">
                   {selectedTab === ALL_TAB && (
-                    <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 pb-3 border-b border-[#ece7e1]">
-                      <div>
-                        <h2 className="text-xl sm:text-2xl font-medium text-[#332f2c]">
-                          {section.title}
-                        </h2>
-                        <p className="text-xs sm:text-sm text-[#76716d] mt-0.5">
-                          {section.subtitle}
-                        </p>
+                    <Reveal variant="up">
+                      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 pb-3 border-b border-[#ece7e1]">
+                        <div>
+                          <h2 className="text-xl sm:text-2xl font-medium text-[#332f2c]">
+                            {section.title}
+                          </h2>
+                          <p className="text-xs sm:text-sm text-[#76716d] mt-0.5">
+                            {section.subtitle}
+                          </p>
+                        </div>
+                        <button
+                          type="button"
+                          onClick={() => setSelectedTab(section.tab)}
+                          className="group inline-flex items-center gap-1 text-xs font-medium text-[#ff5d55] hover:underline self-start sm:self-auto cursor-pointer shrink-0"
+                        >
+                          <span>View only {section.title}</span>
+                          <ArrowRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-1" />
+                        </button>
                       </div>
-                      <button
-                        type="button"
-                        onClick={() => setSelectedTab(section.tab)}
-                        className="inline-flex items-center gap-1 text-xs font-medium text-[#ff5d55] hover:underline self-start sm:self-auto cursor-pointer shrink-0"
-                      >
-                        <span>View only {section.title}</span>
-                        <ArrowRight className="w-3.5 h-3.5" />
-                      </button>
-                    </div>
+                    </Reveal>
                   )}
 
-                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-10">
+                  <div className="sbk-stagger grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-10">
                     {section.cards.map((card) => (
                       <div key={card.id} className="group flex flex-col">
                         {/* Clean Full-Bleed Image */}
-                        <div className="relative aspect-4/3 bg-[#f6f4f0] overflow-hidden mb-3.5 rounded-xs">
+                        <div className="relative aspect-4/3 bg-[#f6f4f0] overflow-hidden mb-3.5 rounded-xs shadow-2xs group-hover:shadow-md transition-all duration-300 group-hover:-translate-y-0.5">
                           <Image
                             src={card.image}
                             alt={`${card.title} — ${section.title}`}
                             fill
                             sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                            className="object-cover object-center group-hover:scale-105 transition-transform duration-500"
+                            className="object-cover object-center group-hover:scale-105 transition-transform duration-700 ease-out"
                           />
                         </div>
 
                         {/* Clean Title & One-Line Description */}
                         <div className="flex-1 space-y-1">
-                          <h3 className="font-medium text-[17px] text-[#332f2c] leading-snug">
+                          <h3 className="font-medium text-[17px] text-[#332f2c] leading-snug group-hover:text-[#ff5d55] transition-colors">
                             {card.title}
                           </h3>
                           {card.description && (
@@ -568,7 +574,7 @@ function ProductsPageContent() {
                             className="font-medium text-[#4a4541] hover:text-[#ff5d55] transition-colors inline-flex items-center gap-1.5 cursor-pointer"
                           >
                             <span>Discuss in studio</span>
-                            <ArrowRight className="w-3.5 h-3.5" />
+                            <ArrowRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-1" />
                           </button>
 
                           <Link
@@ -588,7 +594,7 @@ function ProductsPageContent() {
 
           {/* 5. STUDIO EXPERIENCE STRIP */}
           <div className="mt-20 pt-12 border-t border-[#dcd7d0] grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
-            <div className="flex items-start gap-3.5">
+            <Reveal variant="up" delay={0} className="flex items-start gap-3.5">
               <ShieldCheck className="w-6 h-6 text-[#ff5d55] shrink-0 mt-0.5" />
               <div>
                 <h4 className="font-medium text-sm text-[#4a4541]">Backed by Brand Warranties</h4>
@@ -596,8 +602,8 @@ function ProductsPageContent() {
                   Genuine systems from WAW, Ambiiance, Meshworkz, Hafele, Bosch, Siemens &amp; KAFF.
                 </p>
               </div>
-            </div>
-            <div className="flex items-start gap-3.5">
+            </Reveal>
+            <Reveal variant="up" delay={75} className="flex items-start gap-3.5">
               <Store className="w-6 h-6 text-[#ff5d55] shrink-0 mt-0.5" />
               <div>
                 <h4 className="font-medium text-sm text-[#4a4541]">Siliguri Experience Studio</h4>
@@ -605,8 +611,8 @@ function ProductsPageContent() {
                   Touch materials, shutters, profiles, and finishes in person on Sevoke Road.
                 </p>
               </div>
-            </div>
-            <div className="flex items-start gap-3.5">
+            </Reveal>
+            <Reveal variant="up" delay={150} className="flex items-start gap-3.5">
               <Sparkles className="w-6 h-6 text-[#ff5d55] shrink-0 mt-0.5" />
               <div>
                 <h4 className="font-medium text-sm text-[#4a4541]">Measured &amp; Fitted On Site</h4>
@@ -614,8 +620,8 @@ function ProductsPageContent() {
                   Handled end-to-end by our own trained installation specialists across North Bengal.
                 </p>
               </div>
-            </div>
-            <div className="flex items-start gap-3.5">
+            </Reveal>
+            <Reveal variant="up" delay={225} className="flex items-start gap-3.5">
               <RotateCcw className="w-6 h-6 text-[#ff5d55] shrink-0 mt-0.5" />
               <div>
                 <h4 className="font-medium text-sm text-[#4a4541]">After-Sales Care</h4>
@@ -623,12 +629,11 @@ function ProductsPageContent() {
                   Adjustments, servicing, and part support a call or WhatsApp away after handover.
                 </p>
               </div>
-            </div>
+            </Reveal>
           </div>
         </div>
       </main>
 
-      <CartDrawer />
       <ConsultationModal />
       <Toast />
       <Footer />

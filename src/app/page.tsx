@@ -13,7 +13,6 @@ import CareServices from "@/components/Services/CareServices";
 import BrandsSection from "@/components/Brands/BrandsSection";
 import FaqAccordion from "@/components/FAQ/FaqAccordion";
 import Footer from "@/components/Footer/Footer";
-import CartDrawer from "@/components/Cart/CartDrawer";
 import ConsultationModal from "@/components/Modals/ConsultationModal";
 import Toast from "@/components/UI/Toast";
 import { useCart } from "@/context/CartContext";
@@ -92,7 +91,6 @@ export default function Home() {
       <Footer />
 
       {/* 20. Modals & Drawers */}
-      <CartDrawer />
       <ConsultationModal />
       <Toast />
     </div>

@@ -5,7 +5,7 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://statusbathkitchen.c
 export const metadata: Metadata = {
   title: "About Status Bath & Kitchen — Siliguri's Trusted Home Interiors Studio",
   description:
-    "For over 10 years, Status Bath & Kitchen has designed and installed custom modular kitchens, wardrobes, WAW aluminium & Ambiiance uPVC windows, glass railings, and insect blinds across Siliguri and North Bengal.",
+    "For over 20 years, Status Bath & Kitchen has designed and installed custom modular kitchens, wardrobes, WAW aluminium & Ambiiance uPVC windows, glass railings, and insect blinds across Siliguri and North Bengal.",
   alternates: {
     canonical: "/about",
   },
@@ -16,7 +16,7 @@ export const metadata: Metadata = {
     siteName: "Status Bath and Kitchen",
     title: "About Status Bath & Kitchen | Siliguri & North Bengal",
     description:
-      "Over 10 years and 500+ homes completed across Siliguri & North Bengal by one dedicated design-to-installation team.",
+      "Over 20 years and 500+ homes completed across Siliguri & North Bengal by one dedicated design-to-installation team.",
     images: [
       {
         url: "/images/hero-kitchen.jpg",

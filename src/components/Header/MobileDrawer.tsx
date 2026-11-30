@@ -25,7 +25,7 @@ export default function MobileDrawer({
     <div className="fixed inset-0 z-50 lg:hidden">
       {/* Backdrop */}
       <div
-        className="fixed inset-0 bg-black/60 backdrop-blur-xs transition-opacity"
+        className="fixed inset-0 bg-black/60 backdrop-blur-xs animate-in fade-in duration-200"
         onClick={onClose}
       />
 
@@ -133,8 +133,8 @@ export default function MobileDrawer({
                   <span>{cat.title}</span>
                   {cat.subsections.length > 0 ? (
                     <ChevronDown
-                      className={`w-4 h-4 text-gray-400 transition-transform ${
-                        isExpanded ? "rotate-180" : ""
+                      className={`w-4 h-4 text-gray-400 transition-transform duration-300 ${
+                        isExpanded ? "rotate-180 text-[#ff5d55]" : ""
                       }`}
                     />
                   ) : (
@@ -142,32 +142,36 @@ export default function MobileDrawer({
                   )}
                 </button>
 
-                {/* Subsections */}
-                {isExpanded && cat.subsections.length > 0 && (
-                  <div className="pl-3 pr-1 py-2 space-y-3 bg-gray-50/70 rounded-xl mt-1">
-                    {cat.subsections.map((sub, sIdx) => (
-                      <div key={sIdx}>
-                        <div className="text-[11px] font-bold text-gray-500 uppercase tracking-wide mb-1.5">
-                          {sub.name}
-                        </div>
-                        <div className="space-y-1">
-                          {sub.items.map((it, itIdx) => (
-                            <Link
-                              key={itIdx}
-                              href={`/products?category=${encodeURIComponent(it.name)}`}
-                              onClick={() => {
-                                onSelectCategory(it.name);
-                                onClose();
-                              }}
-                              className="w-full text-left text-xs text-gray-700 hover:text-[#ff5d55] py-1.5 px-2 rounded-md hover:bg-white transition-colors flex items-center justify-between"
-                            >
-                              <span>{it.name}</span>
-                              <ChevronRight className="w-3 h-3 text-gray-400" />
-                            </Link>
-                          ))}
-                        </div>
+                {/* Smooth Accordion Subsections */}
+                {cat.subsections.length > 0 && (
+                  <div className="sbk-accordion-panel" data-open={isExpanded ? "true" : "false"}>
+                    <div className="sbk-accordion-inner">
+                      <div className="pl-3 pr-1 py-2 space-y-3 bg-gray-50/70 rounded-xl mt-1">
+                        {cat.subsections.map((sub, sIdx) => (
+                          <div key={sIdx}>
+                            <div className="text-[11px] font-bold text-gray-500 uppercase tracking-wide mb-1.5">
+                              {sub.name}
+                            </div>
+                            <div className="space-y-1">
+                              {sub.items.map((it, itIdx) => (
+                                <Link
+                                  key={itIdx}
+                                  href={`/products?category=${encodeURIComponent(it.name)}`}
+                                  onClick={() => {
+                                    onSelectCategory(it.name);
+                                    onClose();
+                                  }}
+                                  className="w-full text-left text-xs text-gray-700 hover:text-[#ff5d55] py-1.5 px-2 rounded-md hover:bg-white transition-all flex items-center justify-between"
+                                >
+                                  <span>{it.name}</span>
+                                  <ChevronRight className="w-3 h-3 text-gray-400" />
+                                </Link>
+                              ))}
+                            </div>
+                          </div>
+                        ))}
                       </div>
-                    ))}
+                    </div>
                   </div>
                 )}
               </div>

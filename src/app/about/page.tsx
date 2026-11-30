@@ -7,17 +7,18 @@ import { ArrowRight, MapPin, Clock, Check, ExternalLink } from "lucide-react";
 import Navbar from "@/components/Header/Navbar";
 import MobileDrawer from "@/components/Header/MobileDrawer";
 import Footer from "@/components/Footer/Footer";
-import CartDrawer from "@/components/Cart/CartDrawer";
 import ConsultationModal from "@/components/Modals/ConsultationModal";
 import Toast from "@/components/UI/Toast";
 import BrandsSection from "@/components/Brands/BrandsSection";
 import CareServices from "@/components/Services/CareServices";
 import { useCart } from "@/context/CartContext";
 import { siteBrand } from "@/data/statusData";
+import { Reveal } from "@/components/UI/Reveal";
+import { AnimatedCounter } from "@/components/UI/AnimatedCounter";
 
 const highlights = [
-  { value: "10+", label: "Years in Siliguri" },
-  { value: "500+", label: "Homes completed" },
+  { value: "20+", countTo: 20, suffix: "+", label: "Years in Siliguri" },
+  { value: "500+", countTo: 500, suffix: "+", label: "Homes completed" },
   { value: "One team", label: "From design to installation" },
   { value: "Aluminium & uPVC", label: "Window specialists" },
 ];
@@ -99,11 +100,11 @@ export default function AboutPage() {
 
           <div className="max-w-[1440px] mx-auto px-5 sm:px-10 lg:px-20 h-full relative flex items-end pb-8 sm:pb-14">
             <div className="max-w-2xl space-y-2">
-              <span className="text-xs font-medium text-[#ff5d55] uppercase tracking-wider block">
+              <span className="sbk-hero-eyebrow text-xs font-medium text-[#ff5d55] uppercase tracking-wider block">
                 About Status
               </span>
-              <h1 className="text-2xl sm:text-4xl lg:text-[44px] font-medium leading-[1.15] !text-white tracking-tight">
-                Siliguri&apos;s trusted name in modern homes for over 10 years
+              <h1 className="sbk-hero-title text-2xl sm:text-4xl lg:text-[44px] font-medium leading-[1.15] !text-white tracking-tight">
+                Siliguri&apos;s trusted name in modern homes for over 20 years
               </h1>
             </div>
           </div>
@@ -112,7 +113,7 @@ export default function AboutPage() {
         {/* 3. OUR STORY + HIGHLIGHTS STATS */}
         <section className="max-w-[1440px] mx-auto px-5 sm:px-10 lg:px-20 pb-14 sm:pb-20">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-center">
-            <div className="lg:col-span-6 space-y-4">
+            <Reveal variant="up" className="lg:col-span-6 space-y-4">
               <span className="text-xs font-medium text-[#ff5d55] uppercase tracking-wider block">
                 Who we are
               </span>
@@ -121,7 +122,7 @@ export default function AboutPage() {
               </h2>
               <p className="text-sm sm:text-[15px] text-[#76716d] leading-relaxed">
                 Status Bath &amp; Kitchen has been designing and fitting homes in Siliguri for more
-                than a decade. One team handles your modular kitchen, wardrobes, and aluminium and
+                than two decades. One team handles your modular kitchen, wardrobes, and aluminium and
                 uPVC windows.
               </p>
               <p className="text-sm sm:text-[15px] text-[#76716d] leading-relaxed">
@@ -140,36 +141,44 @@ export default function AboutPage() {
                 </button>
                 <Link
                   href="/products"
-                  className="status-btn-outline px-6 py-2.5 text-xs sm:text-sm gap-2"
+                  className="group status-btn-outline px-6 py-2.5 text-xs sm:text-sm gap-2"
                 >
                   <span>Explore collections</span>
-                  <ArrowRight className="w-4 h-4" />
+                  <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
                 </Link>
               </div>
-            </div>
+            </Reveal>
 
-            <div className="lg:col-span-6 relative aspect-[16/10] rounded-md overflow-hidden bg-stone-100 shadow-xs">
+            <Reveal
+              variant="scale"
+              delay={120}
+              className="lg:col-span-6 relative aspect-[16/10] rounded-md overflow-hidden bg-stone-100 shadow-xs group"
+            >
               <Image
                 src="/images/site/look-living.jpg"
                 alt="Architectural living space with slim-frame aluminium windows and sliding glass doors"
                 fill
                 sizes="(max-width: 1024px) 100vw, 50vw"
-                className="object-cover"
+                className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
               />
-            </div>
+            </Reveal>
           </div>
 
           {/* 4-Item Highlights Strip */}
           <div className="mt-12 pt-8 border-t border-[#dcd7d0] grid grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
-            {highlights.map((item) => (
-              <div key={item.label} className="space-y-1">
+            {highlights.map((item, idx) => (
+              <Reveal key={item.label} variant="up" delay={idx * 75} className="space-y-1">
                 <div className="text-2xl sm:text-3xl font-medium text-[#ff5d55] tracking-tight">
-                  {item.value}
+                  {item.countTo !== undefined ? (
+                    <AnimatedCounter target={item.countTo} suffix={item.suffix} />
+                  ) : (
+                    item.value
+                  )}
                 </div>
                 <div className="text-xs sm:text-sm text-[#4a4541] font-medium">
                   {item.label}
                 </div>
-              </div>
+              </Reveal>
             ))}
           </div>
         </section>
@@ -178,21 +187,20 @@ export default function AboutPage() {
         <section className="py-14 sm:py-16 bg-[#fcfaf7] border-y border-stone-200/50">
           <div className="max-w-[1440px] mx-auto px-5 sm:px-10 lg:px-20 space-y-10">
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              {pillars.map((pillar) => (
-                <div
-                  key={pillar.title}
-                  className="p-6 bg-white border border-[#e6e0d8] rounded-md space-y-2"
-                >
-                  <h3 className="text-lg font-medium text-[#332f2c]">{pillar.title}</h3>
-                  <p className="text-xs sm:text-sm text-[#76716d] leading-relaxed">
-                    {pillar.description}
-                  </p>
-                </div>
+              {pillars.map((pillar, idx) => (
+                <Reveal key={pillar.title} variant="up" delay={idx * 90}>
+                  <div className="status-card status-card-hover h-full p-6 bg-white border border-[#e6e0d8] rounded-md space-y-2">
+                    <h3 className="text-lg font-medium text-[#332f2c]">{pillar.title}</h3>
+                    <p className="text-xs sm:text-sm text-[#76716d] leading-relaxed">
+                      {pillar.description}
+                    </p>
+                  </div>
+                </Reveal>
               ))}
             </div>
 
             {/* 7 Complete Home Categories */}
-            <div className="pt-4">
+            <Reveal variant="up" delay={120} className="pt-4">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-4">
                 <h3 className="text-lg sm:text-xl font-medium text-[#332f2c]">
                   Complete solutions under one roof
@@ -206,14 +214,14 @@ export default function AboutPage() {
                   <Link
                     key={area.name}
                     href={area.href}
-                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white border border-[#dcd7d0] hover:border-[#ff5d55] text-xs sm:text-sm text-[#4a4541] hover:text-[#ff5d55] transition-colors"
+                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white border border-[#dcd7d0] hover:border-[#ff5d55] hover:-translate-y-0.5 text-xs sm:text-sm text-[#4a4541] hover:text-[#ff5d55] transition-all duration-200"
                   >
                     <Check className="w-3.5 h-3.5 text-[#ff5d55]" />
                     <span>{area.name}</span>
                   </Link>
                 ))}
               </div>
-            </div>
+            </Reveal>
           </div>
         </section>
 
@@ -226,16 +234,17 @@ export default function AboutPage() {
         {/* 7. SILIGURI EXPERIENCE STUDIO */}
         <section className="py-14 sm:py-20 bg-white">
           <div className="max-w-[1440px] mx-auto px-5 sm:px-10 lg:px-20">
-            <div className="grid grid-cols-1 lg:grid-cols-12 rounded-xl overflow-hidden border border-[#dcd7d0] bg-[#fbf7f4]">
-              <div className="lg:col-span-6 relative min-h-[280px] sm:min-h-[340px]">
-                <Image
-                  src="/images/site/studio.jpg"
-                  alt="Status Bath and Kitchen Experience Studio in Siliguri"
-                  fill
-                  sizes="(max-width: 1024px) 100vw, 50vw"
-                  className="object-cover"
-                />
-              </div>
+            <Reveal variant="scale">
+              <div className="group grid grid-cols-1 lg:grid-cols-12 rounded-xl overflow-hidden border border-[#dcd7d0] bg-[#fbf7f4]">
+                <div className="lg:col-span-6 relative min-h-[280px] sm:min-h-[340px] overflow-hidden">
+                  <Image
+                    src="/images/site/studio.jpg"
+                    alt="Status Bath and Kitchen Experience Studio in Siliguri"
+                    fill
+                    sizes="(max-width: 1024px) 100vw, 50vw"
+                    className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                  />
+                </div>
 
               <div className="lg:col-span-6 p-6 sm:p-10 lg:p-12 flex flex-col justify-center space-y-5">
                 <div className="space-y-2">
@@ -280,13 +289,13 @@ export default function AboutPage() {
                   </Link>
                 </div>
               </div>
-            </div>
+              </div>
+            </Reveal>
           </div>
         </section>
       </main>
 
       {/* Global Modals & Drawers */}
-      <CartDrawer />
       <ConsultationModal />
       <Toast />
 

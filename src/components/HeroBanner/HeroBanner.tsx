@@ -129,7 +129,7 @@ export default function HeroBanner() {
       setCurrentSlide((prev) => (prev + 1) % slides.length);
     }, 6000);
     return () => clearInterval(timer);
-  }, []);
+  }, [currentSlide]);
 
   const nextSlide = () => {
     setCurrentSlide((prev) => (prev + 1) % slides.length);
@@ -148,8 +148,11 @@ export default function HeroBanner() {
         {slides.map((slide, idx) => (
           <div
             key={slide.id + idx}
-            className={`absolute inset-0 w-full h-full transition-opacity duration-700 ease-in-out ${idx === currentSlide ? "opacity-100 z-10" : "opacity-0 z-0 pointer-events-none"
-              }`}
+            className={`absolute inset-0 w-full h-full transition-[opacity,transform] duration-[1100ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${
+              idx === currentSlide
+                ? "opacity-100 scale-100 z-10"
+                : "opacity-0 scale-[1.04] z-0 pointer-events-none"
+            }`}
           >
             <picture className="w-full h-full block">
               <source
@@ -180,20 +183,20 @@ export default function HeroBanner() {
       {/* Bottom Bar: Editorial Text (Left) + Primary CTA (Right) */}
       <div className="absolute inset-x-0 bottom-12 sm:bottom-14 md:bottom-16 z-20">
         <div className="max-w-[1440px] mx-auto px-5 sm:px-10 lg:px-20 flex flex-col md:flex-row md:items-end justify-between gap-4 sm:gap-6">
-          <div className="max-w-md lg:max-w-lg space-y-1.5 text-white">
-            <span className="text-[11px] sm:text-xs font-medium uppercase tracking-wider !text-white/85 block">
+          <div key={activeSlide.id} className="max-w-md lg:max-w-lg space-y-1.5 text-white">
+            <span className="sbk-hero-eyebrow text-[11px] sm:text-xs font-medium uppercase tracking-wider !text-white/85 block">
               <ResponsiveSlideText
                 mobile={activeSlide.mobileCopy?.eyebrow}
                 desktop={activeSlide.eyebrow}
               />
             </span>
-            <h1 className="text-xl sm:text-3xl lg:text-[36px] font-medium !text-white leading-tight tracking-tight drop-shadow-sm">
+            <h1 className="sbk-hero-title text-xl sm:text-3xl lg:text-[36px] font-medium !text-white leading-tight tracking-tight drop-shadow-sm">
               <ResponsiveSlideText
                 mobile={activeSlide.mobileCopy?.headline}
                 desktop={activeSlide.headline}
               />
             </h1>
-            <p className="text-xs sm:text-sm !text-white/90 leading-relaxed font-normal max-w-md">
+            <p className="sbk-hero-subtext text-xs sm:text-sm !text-white/90 leading-relaxed font-normal max-w-md">
               <ResponsiveSlideText
                 mobile={activeSlide.mobileCopy?.subtext}
                 desktop={activeSlide.subtext}
@@ -203,9 +206,9 @@ export default function HeroBanner() {
 
           <a
             href={siteBrand.phoneHref || "tel:+919832095793"}
-            className="self-start md:self-auto inline-flex items-center gap-2.5 px-7 sm:px-10 py-3 sm:py-3.5 bg-[#ff5247] hover:bg-[#e0453b] text-white font-medium text-xs sm:text-sm rounded-full shadow-lg hover:shadow-xl hover:scale-105 active:scale-95 transition-all duration-300 shrink-0"
+            className="group self-start md:self-auto inline-flex items-center gap-2.5 px-7 sm:px-10 py-3 sm:py-3.5 bg-[#ff5247] hover:bg-[#e0453b] text-white font-medium text-xs sm:text-sm rounded-full shadow-lg hover:shadow-xl hover:-translate-y-0.5 active:scale-95 transition-all duration-300 shrink-0"
           >
-            <Phone className="w-4 h-4" />
+            <Phone className="w-4 h-4 transition-transform duration-300 group-hover:-rotate-12" />
             <span>Call {siteBrand.phone}</span>
           </a>
         </div>
@@ -216,7 +219,7 @@ export default function HeroBanner() {
           <button
             type="button"
             onClick={nextSlide}
-            className="w-8 sm:w-10 h-8 sm:h-10 rounded-full bg-black/20 hover:bg-black/50 text-white flex items-center justify-center transition-colors cursor-pointer"
+            className="w-8 sm:w-10 h-8 sm:h-10 rounded-full bg-black/25 hover:bg-black/55 hover:scale-110 active:scale-95 text-white flex items-center justify-center transition-all duration-200 cursor-pointer"
             aria-label="Next slide"
           >
             <ChevronRight className="w-5 h-5" />
@@ -224,7 +227,7 @@ export default function HeroBanner() {
           <button
             type="button"
             onClick={prevSlide}
-            className="w-8 sm:w-10 h-8 sm:h-10 rounded-full bg-black/20 hover:bg-black/50 text-white flex items-center justify-center transition-colors cursor-pointer"
+            className="w-8 sm:w-10 h-8 sm:h-10 rounded-full bg-black/25 hover:bg-black/55 hover:scale-110 active:scale-95 text-white flex items-center justify-center transition-all duration-200 cursor-pointer"
             aria-label="Previous slide"
           >
             <ChevronLeft className="w-5 h-5" />
@@ -232,20 +235,30 @@ export default function HeroBanner() {
         </div>
       )}
 
-      {/* Slide Indicators at bottom center (1 red dash + 3 white dots) */}
-      {slides.length > 1 && <div className="absolute bottom-6 sm:bottom-8 left-1/2 -translate-x-1/2 z-20 flex items-center gap-2">
-        {slides.map((_, i) => (
-          <button
-            key={i}
-            onClick={() => setCurrentSlide(i)}
-            className={`transition-all duration-300 rounded-full ${i === currentSlide
-              ? "w-8 h-1.5 bg-[#ff5247]"
-              : "w-2 h-2 bg-white/70 hover:bg-white"
+      {/* Slide Indicators with live auto-advance progress fill */}
+      {slides.length > 1 && (
+        <div className="absolute bottom-6 sm:bottom-8 left-1/2 -translate-x-1/2 z-20 flex items-center gap-2">
+          {slides.map((_, i) => (
+            <button
+              key={i}
+              onClick={() => setCurrentSlide(i)}
+              className={`relative overflow-hidden transition-all duration-300 rounded-full cursor-pointer ${
+                i === currentSlide
+                  ? "w-9 h-1.5 bg-white/30"
+                  : "w-2 h-2 bg-white/65 hover:bg-white hover:scale-110"
               }`}
-            aria-label={`Slide ${i + 1}`}
-          />
-        ))}
-      </div>}
+              aria-label={`Slide ${i + 1}`}
+            >
+              {i === currentSlide && (
+                <span
+                  key={`progress-${currentSlide}`}
+                  className="sbk-hero-progress absolute inset-0 rounded-full bg-[#ff5247]"
+                />
+              )}
+            </button>
+          ))}
+        </div>
+      )}
     </section>
   );
 }

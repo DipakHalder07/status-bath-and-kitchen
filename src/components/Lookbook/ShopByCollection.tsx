@@ -14,7 +14,7 @@ export default function ShopByCollection() {
   const [isDragging, setIsDragging] = useState(false);
   const [startX, setStartX] = useState(0);
   const [scrollLeftState, setScrollLeftState] = useState(0);
-  const { addToCart, showToast, openConsultation } = useCart();
+  const { openConsultation } = useCart();
 
   // Handle scroll progress
   const updateScrollProgress = useCallback(() => {
@@ -89,23 +89,9 @@ export default function ShopByCollection() {
     setIsDragging(false);
   };
 
-  // Items without a listed price are quoted on enquiry
   const handleItemAction = (item: Hotspot) => {
-    if (item.price > 0) {
-      addToCart({
-        id: item.id,
-        name: item.name,
-        category: "Collection",
-        price: item.price,
-        mrp: item.mrp,
-        discount: "",
-        image: item.image,
-      });
-      showToast(`Saved ${item.name} to your designs!`);
-    } else {
-      setActiveDrawerCol(null);
-      openConsultation(item.name);
-    }
+    setActiveDrawerCol(null);
+    openConsultation(item.name);
   };
 
   return (

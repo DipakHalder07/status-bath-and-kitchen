@@ -4,7 +4,6 @@ import React, { useState, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import {
-  Heart,
   Share2,
   Check,
   ShieldCheck,
@@ -16,19 +15,19 @@ import {
 import Navbar from "@/components/Header/Navbar";
 import MobileDrawer from "@/components/Header/MobileDrawer";
 import Footer from "@/components/Footer/Footer";
-import CartDrawer from "@/components/Cart/CartDrawer";
 import ConsultationModal from "@/components/Modals/ConsultationModal";
 import Toast from "@/components/UI/Toast";
 import { useCart } from "@/context/CartContext";
 import { getRelatedProducts } from "@/data/productsData";
 import { Product } from "@/types";
+import { Reveal } from "@/components/UI/Reveal";
 
 interface ProductDetailClientProps {
   product: Product;
 }
 
 export default function ProductDetailClient({ product }: ProductDetailClientProps) {
-  const { toggleWishlist, isWishlisted, showToast, openConsultation } = useCart();
+  const { showToast, openConsultation } = useCart();
 
   const [activeImageIndex, setActiveImageIndex] = useState(0);
   const [selectedVariant, setSelectedVariant] = useState(0);
@@ -36,7 +35,6 @@ export default function ProductDetailClient({ product }: ProductDetailClientProp
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [showStickyBar, setShowStickyBar] = useState(false);
 
-  const inWishlist = isWishlisted(product.id);
   const gallery = product.gallery && product.gallery.length > 0 ? product.gallery : [product.image];
   const relatedProducts = getRelatedProducts(product.id, 4);
 
@@ -125,12 +123,13 @@ export default function ProductDetailClient({ product }: ProductDetailClientProp
               {/* Main Featured Image Container */}
               <div className="relative aspect-4/3 sm:aspect-5/4 bg-[#f6f4f0] overflow-hidden">
                 <Image
+                  key={activeImageIndex}
                   src={gallery[activeImageIndex]}
                   alt={`${product.name} - View ${activeImageIndex + 1}`}
                   fill
                   priority
                   sizes="(max-width: 1024px) 100vw, 60vw"
-                  className="object-cover object-center transition-all duration-300"
+                  className="object-cover object-center animate-in fade-in duration-250"
                 />
 
                 {/* Top-Left Badge */}
@@ -174,25 +173,13 @@ export default function ProductDetailClient({ product }: ProductDetailClientProp
 
             {/* RIGHT COLUMN: STICKY PRODUCT CONFIGURATION & PURCHASE PANEL */}
             <div className="lg:col-span-5 flex flex-col space-y-6">
-              {/* Top Row: Title, Wishlist & Share */}
+              {/* Top Row: Title & Share */}
               <div>
                 <div className="flex items-start justify-between gap-4">
                   <h1 className="text-[24px] sm:text-[26px] font-medium text-[#4a4541] tracking-normal leading-[1.2]">
                     {product.name}
                   </h1>
                   <div className="flex items-center gap-2 shrink-0 pt-0.5">
-                    <button
-                      onClick={() => toggleWishlist(product.id)}
-                      className={`w-9 h-9 rounded-full border flex items-center justify-center transition-colors cursor-pointer ${
-                        inWishlist
-                          ? "border-red-200 bg-red-50 text-[#ff5d55]"
-                          : "border-[#dcd7d0] text-[#76716d] hover:text-[#4a4541] hover:border-[#4a4541]"
-                      }`}
-                      aria-label="Wishlist"
-                      title="Add to Wishlist"
-                    >
-                      <Heart className={`w-4 h-4 ${inWishlist ? "fill-current" : ""}`} />
-                    </button>
                     <button
                       onClick={handleShare}
                       className="w-9 h-9 rounded-full border border-[#dcd7d0] text-[#76716d] hover:text-[#4a4541] hover:border-[#4a4541] flex items-center justify-center transition-colors cursor-pointer"
@@ -273,20 +260,10 @@ export default function ProductDetailClient({ product }: ProductDetailClientProp
                 <button
                   type="button"
                   onClick={() => openConsultation(`Studio Consultation for ${product.name}`)}
-                  className="flex-1 w-full py-3 px-5 bg-[#ff5d55] hover:bg-[#e5473f] text-white font-medium text-sm tracking-wide shadow-xs transition-all flex items-center justify-center gap-2 cursor-pointer rounded-[20px_2px_2px_2px]"
+                  className="status-btn-primary flex-1 w-full py-3 px-5 bg-[#ff5d55] hover:bg-[#e5473f] text-white font-medium text-sm tracking-wide shadow-xs flex items-center justify-center gap-2 cursor-pointer rounded-[20px_2px_2px_2px]"
                 >
                   <Sparkles className="w-4 h-4" />
                   <span>Book Studio Consultation</span>
-                </button>
-
-                {/* Save Design Toggle */}
-                <button
-                  type="button"
-                  onClick={() => toggleWishlist(product.id)}
-                  className="status-btn-outline w-full sm:w-auto py-3 px-5 border border-[#4a4541] hover:bg-[#4a4541] hover:text-white text-[#4a4541] font-medium text-sm rounded-[20px_2px_2px_2px] transition-colors flex items-center justify-center gap-2 cursor-pointer"
-                >
-                  <Heart className={`w-4 h-4 ${isWishlisted(product.id) ? "fill-[#ff5d55] text-[#ff5d55]" : ""}`} />
-                  <span>{isWishlisted(product.id) ? "Saved" : "Save Design"}</span>
                 </button>
               </div>
 
@@ -497,37 +474,39 @@ export default function ProductDetailClient({ product }: ProductDetailClientProp
               </div>
 
               <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
-                {relatedProducts.map((rel) => (
-                  <div key={rel.id} className="group flex flex-col">
-                    <Link
-                      href={`/products/${rel.id}`}
-                      className="block relative aspect-square bg-[#f6f4f0] overflow-hidden mb-3"
-                    >
-                      <Image
-                        src={rel.image}
-                        alt={rel.name}
-                        fill
-                        sizes="280px"
-                        className="object-cover group-hover:scale-105 transition-transform duration-300"
-                      />
-                      {rel.badge && (
-                        <div className="absolute top-2.5 left-2.5 bg-[#ede7de] text-[#4a4541] text-[10px] uppercase font-medium px-2 py-0.5">
-                          {rel.badge}
-                        </div>
-                      )}
-                    </Link>
-                    <Link
-                      href={`/products/${rel.id}`}
-                      className="font-medium text-xs sm:text-sm text-[#4a4541] hover:underline line-clamp-1"
-                    >
-                      {rel.name}
-                    </Link>
-                    <div className="flex items-center gap-2 mt-1">
-                      <span className="font-medium text-xs text-[#76716d]">
-                        Custom Built • Experience Studio
-                      </span>
+                {relatedProducts.map((rel, idx) => (
+                  <Reveal key={rel.id} variant="up" delay={idx * 75}>
+                    <div className="group flex flex-col">
+                      <Link
+                        href={`/products/${rel.id}`}
+                        className="block relative aspect-square bg-[#f6f4f0] overflow-hidden mb-3 shadow-2xs group-hover:shadow-md transition-all duration-300 group-hover:-translate-y-0.5"
+                      >
+                        <Image
+                          src={rel.image}
+                          alt={rel.name}
+                          fill
+                          sizes="280px"
+                          className="object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
+                        />
+                        {rel.badge && (
+                          <div className="absolute top-2.5 left-2.5 bg-[#ede7de] text-[#4a4541] text-[10px] uppercase font-medium px-2 py-0.5">
+                            {rel.badge}
+                          </div>
+                        )}
+                      </Link>
+                      <Link
+                        href={`/products/${rel.id}`}
+                        className="font-medium text-xs sm:text-sm text-[#4a4541] group-hover:text-[#ff5d55] transition-colors line-clamp-1"
+                      >
+                        {rel.name}
+                      </Link>
+                      <div className="flex items-center gap-2 mt-1">
+                        <span className="font-medium text-xs text-[#76716d]">
+                          Custom Built • Experience Studio
+                        </span>
+                      </div>
                     </div>
-                  </div>
+                  </Reveal>
                 ))}
               </div>
             </div>
@@ -593,7 +572,6 @@ export default function ProductDetailClient({ product }: ProductDetailClientProp
       </div>
 
       {/* Global Modals & Drawers */}
-      <CartDrawer />
       <ConsultationModal />
       <Toast />
 

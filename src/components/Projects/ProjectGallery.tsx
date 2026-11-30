@@ -4,6 +4,7 @@ import React, { useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ChevronLeft, ChevronRight, MapPin, ArrowRight } from "lucide-react";
+import { Reveal } from "@/components/UI/Reveal";
 
 interface ProjectImageItem {
   id: string;
@@ -80,65 +81,69 @@ export default function ProjectGallery() {
     >
       <div className="status-container max-w-[1440px] mx-auto px-5 sm:px-10 lg:px-20">
         {/* Clean Minimal Header + Slider Controls */}
-        <div className="flex items-center justify-between gap-4 mb-6 sm:mb-8">
-          <h2 className="text-xl sm:text-2xl lg:text-[28px] font-medium text-[#332f2c] tracking-tight">
-            Recent installations in Siliguri &amp; North Bengal
-          </h2>
+        <Reveal variant="up">
+          <div className="flex items-center justify-between gap-4 mb-6 sm:mb-8">
+            <h2 className="text-xl sm:text-2xl lg:text-[28px] font-medium text-[#332f2c] tracking-tight">
+              Recent installations in Siliguri &amp; North Bengal
+            </h2>
 
-          <div className="flex items-center gap-3 shrink-0">
-            <Link
-              href="/gallery"
-              className="hidden sm:inline-flex items-center gap-1.5 text-xs sm:text-sm font-normal text-[#332f2c] border-b border-[#332f2c] pb-0.5 hover:text-[#ff5d55] hover:border-[#ff5d55] transition-colors mr-2"
-            >
-              <span>View gallery</span>
-              <ArrowRight className="w-3.5 h-3.5" />
-            </Link>
-            <button
-              type="button"
-              onClick={() => scrollByAmount("prev")}
-              aria-label="Previous installation photos"
-              className="w-9 h-9 rounded-full border border-[#dcd7d0] bg-white text-[#4a4541] hover:border-[#4a4541] flex items-center justify-center transition-colors cursor-pointer"
-            >
-              <ChevronLeft className="w-4 h-4" />
-            </button>
-            <button
-              type="button"
-              onClick={() => scrollByAmount("next")}
-              aria-label="Next installation photos"
-              className="w-9 h-9 rounded-full border border-[#dcd7d0] bg-white text-[#4a4541] hover:border-[#4a4541] flex items-center justify-center transition-colors cursor-pointer"
-            >
-              <ChevronRight className="w-4 h-4" />
-            </button>
+            <div className="flex items-center gap-3 shrink-0">
+              <Link
+                href="/gallery"
+                className="group hidden sm:inline-flex items-center gap-1.5 text-xs sm:text-sm font-normal text-[#332f2c] border-b border-[#332f2c] pb-0.5 hover:text-[#ff5d55] hover:border-[#ff5d55] transition-colors mr-2"
+              >
+                <span>View gallery</span>
+                <ArrowRight className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-1" />
+              </Link>
+              <button
+                type="button"
+                onClick={() => scrollByAmount("prev")}
+                aria-label="Previous installation photos"
+                className="w-9 h-9 rounded-full border border-[#dcd7d0] bg-white text-[#4a4541] hover:border-[#4a4541] hover:scale-105 active:scale-95 flex items-center justify-center transition-all duration-200 cursor-pointer"
+              >
+                <ChevronLeft className="w-4 h-4" />
+              </button>
+              <button
+                type="button"
+                onClick={() => scrollByAmount("next")}
+                aria-label="Next installation photos"
+                className="w-9 h-9 rounded-full border border-[#dcd7d0] bg-white text-[#4a4541] hover:border-[#4a4541] hover:scale-105 active:scale-95 flex items-center justify-center transition-all duration-200 cursor-pointer"
+              >
+                <ChevronRight className="w-4 h-4" />
+              </button>
+            </div>
           </div>
-        </div>
+        </Reveal>
 
         {/* Horizontal Image Slider */}
-        <div
-          ref={scrollRef}
-          onScroll={handleScroll}
-          className="flex gap-4 sm:gap-5 overflow-x-auto no-scrollbar scroll-smooth snap-x snap-mandatory pb-2"
-        >
-          {projectImages.map((item) => (
-            <div
-              key={item.id}
-              className="relative shrink-0 w-[72vw] sm:w-[280px] lg:w-[330px] aspect-[4/5] rounded-md overflow-hidden bg-stone-200 snap-start"
-            >
-              <Image
-                src={item.image}
-                alt={item.alt}
-                fill
-                sizes="(max-width: 640px) 72vw, 330px"
-                className="object-cover"
-              />
-              {item.location && (
-                <div className="absolute bottom-3 left-3 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-black/55 backdrop-blur-xs text-[11px] font-medium text-white tracking-wide">
-                  <MapPin className="w-3 h-3 shrink-0" />
-                  <span>{item.location}</span>
-                </div>
-              )}
-            </div>
-          ))}
-        </div>
+        <Reveal variant="fade" delay={80}>
+          <div
+            ref={scrollRef}
+            onScroll={handleScroll}
+            className="flex gap-4 sm:gap-5 overflow-x-auto no-scrollbar scroll-smooth snap-x snap-mandatory pb-2"
+          >
+            {projectImages.map((item) => (
+              <div
+                key={item.id}
+                className="group relative shrink-0 w-[72vw] sm:w-[280px] lg:w-[330px] aspect-[4/5] rounded-md overflow-hidden bg-stone-200 snap-start shadow-2xs hover:shadow-lg transition-shadow duration-300"
+              >
+                <Image
+                  src={item.image}
+                  alt={item.alt}
+                  fill
+                  sizes="(max-width: 640px) 72vw, 330px"
+                  className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+                />
+                {item.location && (
+                  <div className="absolute bottom-3 left-3 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-black/55 backdrop-blur-xs text-[11px] font-medium text-white tracking-wide transition-transform duration-300 group-hover:-translate-y-0.5">
+                    <MapPin className="w-3 h-3 shrink-0" />
+                    <span>{item.location}</span>
+                  </div>
+                )}
+              </div>
+            ))}
+          </div>
+        </Reveal>
 
         {/* Subtle Progress Track */}
         <div className="mt-5 w-full max-w-[320px] h-0.5 bg-[#dcd7d0] rounded-full overflow-hidden mx-auto">

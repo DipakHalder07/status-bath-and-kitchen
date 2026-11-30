@@ -7,11 +7,11 @@ import { MapPin, ExternalLink, CalendarCheck } from "lucide-react";
 import Navbar from "@/components/Header/Navbar";
 import MobileDrawer from "@/components/Header/MobileDrawer";
 import Footer from "@/components/Footer/Footer";
-import CartDrawer from "@/components/Cart/CartDrawer";
 import ConsultationModal from "@/components/Modals/ConsultationModal";
 import Toast from "@/components/UI/Toast";
 import { useCart } from "@/context/CartContext";
 import { siteBrand } from "@/data/statusData";
+import { Reveal } from "@/components/UI/Reveal";
 
 type GalleryCategory =
   | "All Photos"
@@ -293,7 +293,7 @@ export default function GalleryPage() {
         {/* Header Strip */}
         <section className="w-full bg-[#f5f0ea] py-10 sm:py-14 border-y border-[#e7dfd6]">
           <div className="max-w-[1440px] mx-auto px-5 sm:px-10 lg:px-20 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
-            <div className="max-w-2xl space-y-2.5">
+            <Reveal variant="up" className="max-w-2xl space-y-2.5">
               <span className="text-xs font-medium text-[#ff5d55] uppercase tracking-wider block">
                 Siliguri &amp; North Bengal Installations
               </span>
@@ -304,14 +304,14 @@ export default function GalleryPage() {
                 Real kitchens, showroom displays, shutter finishes, and home installations completed
                 across Siliguri and North Bengal.
               </p>
-            </div>
+            </Reveal>
 
-            <div className="flex flex-wrap items-center gap-3 shrink-0">
+            <Reveal variant="fade" delay={80} className="flex flex-wrap items-center gap-3 shrink-0">
               <a
                 href={mapsUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-md border border-[#4a4541] bg-white hover:bg-[#4a4541] text-[#4a4541] hover:text-white text-xs sm:text-sm font-medium transition-colors"
+                className="status-btn-outline inline-flex items-center gap-2 px-5 py-2.5 rounded-md border border-[#4a4541] bg-white hover:bg-[#4a4541] text-[#4a4541] hover:text-white text-xs sm:text-sm font-medium"
               >
                 <MapPin className="w-4 h-4" />
                 <span>Google Maps Profile</span>
@@ -320,12 +320,12 @@ export default function GalleryPage() {
               <button
                 type="button"
                 onClick={() => openConsultation("Gallery Enquiry")}
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-md bg-[#ff5d55] hover:bg-[#e5473f] text-white text-xs sm:text-sm font-medium shadow-xs transition-colors cursor-pointer"
+                className="status-btn-primary inline-flex items-center gap-2 px-5 py-2.5 rounded-md bg-[#ff5d55] hover:bg-[#e5473f] text-white text-xs sm:text-sm font-medium shadow-xs cursor-pointer"
               >
                 <CalendarCheck className="w-4 h-4" />
                 <span>Book Studio Visit</span>
               </button>
-            </div>
+            </Reveal>
           </div>
         </section>
 
@@ -333,33 +333,38 @@ export default function GalleryPage() {
         <section className="w-full bg-white py-12 sm:py-16">
           <div className="max-w-[1440px] mx-auto px-5 sm:px-10 lg:px-20">
             {/* Photo Filter Tabs */}
-            <div className="flex flex-wrap items-center justify-between gap-4 mb-8 pb-4 border-b border-[#ece7e1]">
-              <div className="flex flex-wrap items-center gap-2">
-                {filterTabs.map((tab) => {
-                  const isActive = activeFilter === tab;
-                  return (
-                    <button
-                      key={tab}
-                      type="button"
-                      onClick={() => setActiveFilter(tab)}
-                      className={`px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition-colors cursor-pointer ${
-                        isActive
-                          ? "bg-[#332f2c] text-white"
-                          : "bg-[#f5f0ea] text-[#4a4541] hover:bg-[#ebe3d8]"
-                      }`}
-                    >
-                      {tab}
-                    </button>
-                  );
-                })}
+            <Reveal variant="fade">
+              <div className="flex flex-wrap items-center justify-between gap-4 mb-8 pb-4 border-b border-[#ece7e1]">
+                <div className="flex flex-wrap items-center gap-2">
+                  {filterTabs.map((tab) => {
+                    const isActive = activeFilter === tab;
+                    return (
+                      <button
+                        key={tab}
+                        type="button"
+                        onClick={() => setActiveFilter(tab)}
+                        className={`px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition-all duration-200 active:scale-95 cursor-pointer ${
+                          isActive
+                            ? "bg-[#332f2c] text-white shadow-xs"
+                            : "bg-[#f5f0ea] text-[#4a4541] hover:bg-[#ebe3d8]"
+                        }`}
+                      >
+                        {tab}
+                      </button>
+                    );
+                  })}
+                </div>
+                <span className="text-xs text-[#76716d]">
+                  {visibleItems.length} photos
+                </span>
               </div>
-              <span className="text-xs text-[#76716d]">
-                {visibleItems.length} photos
-              </span>
-            </div>
+            </Reveal>
 
-            {/* Masonry Layout (natural image heights, 4 cols on xl keeping 390px images crisp) */}
-            <div className="columns-1 sm:columns-2 md:columns-3 xl:columns-4 gap-4 sm:gap-5 space-y-4 sm:space-y-5">
+            {/* Masonry Layout (natural image heights, non-clickable cards, staggered tab reveal) */}
+            <div
+              key={activeFilter}
+              className="sbk-stagger columns-1 sm:columns-2 md:columns-3 xl:columns-4 gap-4 sm:gap-5 space-y-4 sm:space-y-5"
+            >
               {visibleItems.map((item) => (
                 <div
                   key={item.id}
@@ -371,7 +376,7 @@ export default function GalleryPage() {
                     width={item.width}
                     height={item.height}
                     sizes="(max-width: 640px) 100vw, (max-width: 768px) 50vw, (max-width: 1280px) 33vw, 25vw"
-                    className="w-full h-auto block object-cover"
+                    className="w-full h-auto block object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
                   />
 
                   {/* Minimalist caption overlay on hover (non-clickable) */}
@@ -393,7 +398,6 @@ export default function GalleryPage() {
       </main>
 
       <Footer />
-      <CartDrawer />
       <ConsultationModal />
       <Toast />
     </div>

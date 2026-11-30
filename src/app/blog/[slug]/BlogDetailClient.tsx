@@ -21,12 +21,12 @@ import {
 import Navbar from "@/components/Header/Navbar";
 import MobileDrawer from "@/components/Header/MobileDrawer";
 import Footer from "@/components/Footer/Footer";
-import CartDrawer from "@/components/Cart/CartDrawer";
 import ConsultationModal from "@/components/Modals/ConsultationModal";
 import Toast from "@/components/UI/Toast";
 import { useCart } from "@/context/CartContext";
 import { BlogArticleFull, getRelatedArticles } from "@/data/blogData";
 import { allProductsCatalog, Product } from "@/data/productsData";
+import { Reveal } from "@/components/UI/Reveal";
 
 interface BlogDetailClientProps {
   article: BlogArticleFull;
@@ -101,7 +101,7 @@ export default function BlogDetailClient({
         {/* 2. ARTICLE HEADER */}
         <header className="max-w-[960px] mx-auto px-5 sm:px-8 pt-4 pb-8 space-y-5 text-center">
           {/* Category & Read Time */}
-          <div className="flex items-center justify-center gap-2.5 text-xs">
+          <div className="sbk-hero-eyebrow flex items-center justify-center gap-2.5 text-xs">
             <Link
               href={`/blog`}
               className="px-3 py-1 bg-[#f5f0ea] hover:bg-[#ede5dc] text-[#ff5d55] font-semibold uppercase tracking-wider rounded-xs transition-colors"
@@ -116,12 +116,12 @@ export default function BlogDetailClient({
           </div>
 
           {/* Title */}
-          <h1 className="text-2xl sm:text-4xl lg:text-[46px] font-medium text-[#4a4541] tracking-tight leading-[1.2]">
+          <h1 className="sbk-hero-title text-2xl sm:text-4xl lg:text-[46px] font-medium text-[#4a4541] tracking-tight leading-[1.2]">
             {article.title}
           </h1>
 
           {/* Excerpt Lead */}
-          <p className="text-base sm:text-lg text-[#76716d] leading-relaxed max-w-2xl mx-auto font-normal">
+          <p className="sbk-hero-subtext text-base sm:text-lg text-[#76716d] leading-relaxed max-w-2xl mx-auto font-normal">
             {article.excerpt}
           </p>
 
@@ -474,75 +474,76 @@ export default function BlogDetailClient({
 
           {/* 5. EXPLORE MORE ARTICLES (3-Column Grid) */}
           <div className="mt-20 pt-12 border-t border-[#dcd7d0] space-y-8">
-            <div className="flex items-center justify-between">
-              <div>
-                <span className="text-xs font-semibold uppercase tracking-wider text-[#ff5d55] block">
-                  More Inspiration
-                </span>
-                <h3 className="text-2xl sm:text-3xl font-medium text-[#4a4541]">
-                  Related Design Stories
-                </h3>
+            <Reveal variant="up">
+              <div className="flex items-center justify-between">
+                <div>
+                  <span className="text-xs font-semibold uppercase tracking-wider text-[#ff5d55] block">
+                    More Inspiration
+                  </span>
+                  <h3 className="text-2xl sm:text-3xl font-medium text-[#4a4541]">
+                    Related Design Stories
+                  </h3>
+                </div>
+                <Link
+                  href="/blog"
+                  className="text-xs sm:text-sm font-semibold text-[#ff5d55] hover:underline"
+                >
+                  View all articles &rarr;
+                </Link>
               </div>
-              <Link
-                href="/blog"
-                className="text-xs sm:text-sm font-semibold text-[#ff5d55] hover:underline"
-              >
-                View all articles &rarr;
-              </Link>
-            </div>
+            </Reveal>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-              {relatedArticles.map((rel) => (
-                <article
-                  key={rel.slug}
-                  className="border border-[#dcd7d0] bg-white overflow-hidden flex flex-col group transition-all duration-300 hover:shadow-md"
-                >
-                  <Link
-                    href={`/blog/${rel.slug}`}
-                    className="block relative aspect-16/10 overflow-hidden bg-stone-100"
-                  >
-                    <Image
-                      src={rel.image}
-                      alt={rel.title}
-                      fill
-                      sizes="380px"
-                      className="object-cover group-hover:scale-105 transition-transform duration-500"
-                    />
-                    <div className="absolute top-3 left-3 bg-white/95 text-[#4a4541] text-[10px] uppercase font-semibold tracking-wider px-2.5 py-0.5 shadow-xs">
-                      {rel.category}
-                    </div>
-                  </Link>
-
-                  <div className="p-6 flex-1 flex flex-col justify-between space-y-3">
-                    <div className="space-y-2">
-                      <div className="text-[11px] text-[#76716d] flex items-center gap-1">
-                        <Clock className="w-3 h-3" />
-                        <span>{rel.readTime}</span>
+              {relatedArticles.map((rel, idx) => (
+                <Reveal key={rel.slug} variant="up" delay={idx * 85}>
+                  <article className="status-card-hover h-full border border-[#dcd7d0] bg-white overflow-hidden flex flex-col group transition-all duration-300">
+                    <Link
+                      href={`/blog/${rel.slug}`}
+                      className="block relative aspect-16/10 overflow-hidden bg-stone-100"
+                    >
+                      <Image
+                        src={rel.image}
+                        alt={rel.title}
+                        fill
+                        sizes="380px"
+                        className="object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
+                      />
+                      <div className="absolute top-3 left-3 bg-white/95 text-[#4a4541] text-[10px] uppercase font-semibold tracking-wider px-2.5 py-0.5 shadow-xs">
+                        {rel.category}
                       </div>
-                      <Link href={`/blog/${rel.slug}`}>
-                        <h4 className="font-medium text-base text-[#4a4541] leading-snug group-hover:text-[#ff5d55] transition-colors line-clamp-2">
-                          {rel.title}
-                        </h4>
-                      </Link>
-                      <p className="text-xs text-[#76716d] leading-relaxed line-clamp-2">
-                        {rel.excerpt}
-                      </p>
-                    </div>
+                    </Link>
 
-                    <div className="pt-3 border-t border-[#f0ece6] flex items-center justify-between">
-                      <span className="text-xs text-[#4a4541] font-medium">
-                        {rel.author.name}
-                      </span>
-                      <Link
-                        href={`/blog/${rel.slug}`}
-                        className="text-xs font-semibold text-[#ff5d55] hover:underline inline-flex items-center gap-1"
-                      >
-                        <span>Read</span>
-                        <ArrowRight className="w-3.5 h-3.5" />
-                      </Link>
+                    <div className="p-6 flex-1 flex flex-col justify-between space-y-3">
+                      <div className="space-y-2">
+                        <div className="text-[11px] text-[#76716d] flex items-center gap-1">
+                          <Clock className="w-3 h-3" />
+                          <span>{rel.readTime}</span>
+                        </div>
+                        <Link href={`/blog/${rel.slug}`}>
+                          <h4 className="font-medium text-base text-[#4a4541] leading-snug group-hover:text-[#ff5d55] transition-colors line-clamp-2">
+                            {rel.title}
+                          </h4>
+                        </Link>
+                        <p className="text-xs text-[#76716d] leading-relaxed line-clamp-2">
+                          {rel.excerpt}
+                        </p>
+                      </div>
+
+                      <div className="pt-3 border-t border-[#f0ece6] flex items-center justify-between">
+                        <span className="text-xs text-[#4a4541] font-medium">
+                          {rel.author.name}
+                        </span>
+                        <Link
+                          href={`/blog/${rel.slug}`}
+                          className="text-xs font-semibold text-[#ff5d55] hover:underline inline-flex items-center gap-1"
+                        >
+                          <span>Read</span>
+                          <ArrowRight className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-1" />
+                        </Link>
+                      </div>
                     </div>
-                  </div>
-                </article>
+                  </article>
+                </Reveal>
               ))}
             </div>
           </div>
@@ -550,7 +551,6 @@ export default function BlogDetailClient({
       </main>
 
       {/* Global Modals & Drawers */}
-      <CartDrawer />
       <ConsultationModal />
       <Toast />
 

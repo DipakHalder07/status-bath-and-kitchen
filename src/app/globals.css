@@ -16,6 +16,12 @@
   --border-light: #dcd7d0;
   --text-dark: #332f2c;
   --text-muted: #76716d;
+  --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.4, 0.64, 1);
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 html,
@@ -62,7 +68,7 @@ body {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  transition: all 0.2s ease;
+  transition: background-color 0.25s ease, transform 0.3s var(--ease-out-expo), box-shadow 0.3s var(--ease-out-expo);
   cursor: pointer;
 }
 
@@ -70,6 +76,14 @@ body {
 .sbk-btn-primary:hover,
 .btn-brand-primary:hover {
   background-color: #e5473f;
+  transform: translateY(-1.5px);
+  box-shadow: 0 8px 20px -6px rgba(255, 93, 85, 0.45);
+}
+
+.status-btn-primary:active,
+.sbk-btn-primary:active,
+.btn-brand-primary:active {
+  transform: translateY(0) scale(0.98);
 }
 
 .status-btn-outline,
@@ -82,7 +96,7 @@ body {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  transition: all 0.2s ease;
+  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease, transform 0.3s var(--ease-out-expo), box-shadow 0.3s var(--ease-out-expo);
   cursor: pointer;
 }
 
@@ -91,6 +105,14 @@ body {
 .btn-brand-outline:hover {
   background-color: #4a4541;
   color: #ffffff;
+  transform: translateY(-1.5px);
+  box-shadow: 0 6px 16px -6px rgba(51, 47, 44, 0.25);
+}
+
+.status-btn-outline:active,
+.sbk-btn-outline:active,
+.btn-brand-outline:active {
+  transform: translateY(0) scale(0.98);
 }
 
 .status-btn-dark,
@@ -102,13 +124,20 @@ body {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  transition: all 0.2s ease;
+  transition: background-color 0.25s ease, transform 0.3s var(--ease-out-expo), box-shadow 0.3s var(--ease-out-expo);
   cursor: pointer;
 }
 
 .status-btn-dark:hover,
 .sbk-btn-dark:hover {
   background-color: #332f2c;
+  transform: translateY(-1.5px);
+  box-shadow: 0 8px 20px -6px rgba(51, 47, 44, 0.32);
+}
+
+.status-btn-dark:active,
+.sbk-btn-dark:active {
+  transform: translateY(0) scale(0.98);
 }
 
 .status-btn-white,
@@ -120,13 +149,14 @@ body {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  transition: all 0.2s ease;
+  transition: background-color 0.25s ease, transform 0.3s var(--ease-out-expo), box-shadow 0.3s var(--ease-out-expo);
   cursor: pointer;
 }
 
 .status-btn-white:hover,
 .sbk-btn-white:hover {
   background-color: #f5f0ea;
+  transform: translateY(-1.5px);
 }
 
 /* 2. CONTAINERS & LAYOUTS */
@@ -176,7 +206,7 @@ body {
   .sbk-card {
     background-color: #ffffff;
     border: 1px solid #dcd7d0;
-    transition: all 0.25s ease;
+    transition: border-color 0.25s ease, box-shadow 0.35s var(--ease-out-expo), transform 0.35s var(--ease-out-expo);
   }
 
   .status-card-cream,
@@ -194,7 +224,8 @@ body {
   .status-card-hover:hover,
   .sbk-card-hover:hover {
     border-color: #ff5d55;
-    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05);
+    transform: translateY(-4px);
+    box-shadow: 0 14px 30px -10px rgba(51, 47, 44, 0.12);
   }
 }
 
@@ -363,7 +394,7 @@ body {
   scrollbar-width: none;
 }
 
-/* 10. ANIMATIONS */
+/* 10. ANIMATIONS & TRANSITIONS */
 @keyframes hotspotPulse {
   0% {
     box-shadow: 0 0 0 0 rgba(255, 93, 85, 0.7);
@@ -385,4 +416,251 @@ body {
 .sbk-pulse,
 .hotspot-pulse {
   animation: hotspotPulse 2s infinite ease-in-out;
+}
+
+/* Route entrance (opacity-only so fixed header/drawers never detach from viewport) */
+@keyframes sbkPageFade {
+  from {
+    opacity: 0.35;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.sbk-page-enter {
+  animation: sbkPageFade 0.36s var(--ease-out-expo) both;
+}
+
+/* Modal / Drawer / Toast / Dropdown entrance system */
+@keyframes sbkEnter {
+  from {
+    opacity: var(--sbk-enter-opacity, 1);
+    transform: translate3d(var(--sbk-enter-x, 0px), var(--sbk-enter-y, 0px), 0)
+      scale(var(--sbk-enter-scale, 1));
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.animate-in {
+  animation-name: sbkEnter;
+  animation-duration: var(--sbk-duration, 280ms);
+  animation-timing-function: var(--ease-out-expo);
+  animation-fill-mode: both;
+}
+
+.fade-in {
+  --sbk-enter-opacity: 0;
+}
+
+.zoom-in-95 {
+  --sbk-enter-scale: 0.95;
+  --sbk-enter-opacity: 0;
+}
+
+.slide-in-from-left {
+  --sbk-enter-x: -100%;
+}
+
+.slide-in-from-right {
+  --sbk-enter-x: 100%;
+}
+
+.slide-in-from-top-2 {
+  --sbk-enter-y: -8px;
+  --sbk-enter-opacity: 0;
+}
+
+.slide-in-from-bottom-5 {
+  --sbk-enter-y: 20px;
+  --sbk-enter-opacity: 0;
+}
+
+.animate-in.duration-150 {
+  --sbk-duration: 150ms;
+}
+
+.animate-in.duration-200 {
+  --sbk-duration: 200ms;
+}
+
+.animate-in.duration-250 {
+  --sbk-duration: 250ms;
+}
+
+.animate-in.duration-300 {
+  --sbk-duration: 300ms;
+}
+
+/* Scroll-triggered reveal transitions */
+.sbk-reveal {
+  opacity: 0;
+  transition-property: opacity, transform;
+  transition-duration: 0.68s;
+  transition-timing-function: var(--ease-out-expo);
+  transition-delay: var(--reveal-delay, 0ms);
+  will-change: opacity, transform;
+}
+
+.sbk-reveal[data-variant="up"] {
+  transform: translate3d(0, 24px, 0);
+}
+
+.sbk-reveal[data-variant="down"] {
+  transform: translate3d(0, -18px, 0);
+}
+
+.sbk-reveal[data-variant="left"] {
+  transform: translate3d(24px, 0, 0);
+}
+
+.sbk-reveal[data-variant="right"] {
+  transform: translate3d(-24px, 0, 0);
+}
+
+.sbk-reveal[data-variant="scale"] {
+  transform: scale(0.96) translate3d(0, 14px, 0);
+}
+
+.sbk-reveal[data-variant="fade"] {
+  transform: none;
+}
+
+.sbk-reveal[data-visible="true"] {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+  will-change: auto;
+}
+
+/* Tab & Filter grid stagger wave */
+@keyframes sbkRiseIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 16px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.sbk-stagger > * {
+  animation: sbkRiseIn 0.5s var(--ease-out-expo) both;
+}
+
+.sbk-stagger > *:nth-child(1) { animation-delay: 0ms; }
+.sbk-stagger > *:nth-child(2) { animation-delay: 45ms; }
+.sbk-stagger > *:nth-child(3) { animation-delay: 90ms; }
+.sbk-stagger > *:nth-child(4) { animation-delay: 135ms; }
+.sbk-stagger > *:nth-child(5) { animation-delay: 180ms; }
+.sbk-stagger > *:nth-child(6) { animation-delay: 225ms; }
+.sbk-stagger > *:nth-child(7) { animation-delay: 270ms; }
+.sbk-stagger > *:nth-child(8) { animation-delay: 315ms; }
+.sbk-stagger > *:nth-child(n + 9) { animation-delay: 350ms; }
+
+/* Hero staggered slide text & progress fill */
+@keyframes sbkHeroTextIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.sbk-hero-eyebrow {
+  animation: sbkHeroTextIn 0.55s var(--ease-out-expo) 40ms both;
+}
+
+.sbk-hero-title {
+  animation: sbkHeroTextIn 0.65s var(--ease-out-expo) 120ms both;
+}
+
+.sbk-hero-subtext {
+  animation: sbkHeroTextIn 0.7s var(--ease-out-expo) 200ms both;
+}
+
+@keyframes sbkHeroProgress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.sbk-hero-progress {
+  transform-origin: left;
+  animation: sbkHeroProgress 6s linear forwards;
+}
+
+/* Smooth CSS Grid Accordion */
+.sbk-accordion-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition: grid-template-rows 0.34s var(--ease-out-expo), opacity 0.28s ease;
+}
+
+.sbk-accordion-panel[data-open="true"] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.sbk-accordion-inner {
+  overflow: hidden;
+  min-height: 0;
+}
+
+/* Navbar underline sweep */
+.sbk-nav-link {
+  position: relative;
+}
+
+.sbk-nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 1.5px;
+  background-color: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.28s var(--ease-out-expo);
+}
+
+.sbk-nav-link:hover::after,
+.sbk-nav-link[data-active="true"]::after {
+  transform: scaleX(1);
+}
+
+/* Accessibility: respect reduced-motion preference across all transitions & keyframes */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .sbk-reveal,
+  .sbk-stagger > *,
+  .sbk-page-enter,
+  .sbk-hero-eyebrow,
+  .sbk-hero-title,
+  .sbk-hero-subtext,
+  .sbk-hero-progress,
+  .animate-in {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .sbk-accordion-panel {
+    transition: none !important;
+  }
 }
