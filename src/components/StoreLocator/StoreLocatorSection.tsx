@@ -40,11 +40,14 @@ export default function StoreLocatorSection() {
               delay={140}
               className="status-glass-dark status-card relative z-10 w-full max-w-md rounded-xl bg-black/45 backdrop-blur-md border border-white/15 p-6 sm:p-10 text-white shadow-2xl"
             >
+              <span className="text-[11px] sm:text-xs font-medium uppercase tracking-wider text-[#ff5d55] block mb-2">
+                Serving Full Siliguri &amp; North Bengal
+              </span>
               <h2 className="text-xl sm:text-2xl lg:text-[28px] font-medium !text-white tracking-tight">
                 Visit our Experience Studio
               </h2>
               <p className="text-xs sm:text-sm text-white/90 mt-3 sm:mt-4 leading-relaxed font-normal">
-                See our modular kitchens, wardrobes, and aluminium and uPVC windows in person. You can touch the finishes, try the fittings and plan your home with our design team.
+                Explore modular kitchens, wardrobes, and aluminium and uPVC windows at our Sevoke Road studio. Our team visits, measures, and installs across all of Siliguri, Matigara, Bagdogra, Jalpaiguri, Darjeeling, Kalimpong, Kurseong &amp; Cooch Behar.
               </p>
 
               <div className="mt-6 sm:mt-8">

@@ -155,7 +155,7 @@ function ProductsPageContent() {
               <p className="mt-3 text-[14px] sm:text-[16px] text-[#76716d] leading-[24px] font-normal max-w-2xl mx-auto">
                 {activeSectionMeta
                   ? activeSectionMeta.subtitle
-                  : "Modular kitchens, wardrobes, doors, WAW aluminium & Ambiiance uPVC windows, glass railings, insect blinds, and built-in appliances — planned and fitted in Siliguri."}
+                  : "Modular kitchens, wardrobes, doors, WAW aluminium & Ambiiance uPVC windows, glass railings, insect blinds, and built-in appliances — planned and fitted across Siliguri & North Bengal."}
               </p>
             </div>
           </Reveal>
