@@ -68,8 +68,15 @@ export default function CategoryGrid({ selection }: CategoryGridProps) {
   };
 
   return (
-    <section id="categories" className="status-section py-12 sm:py-16 lg:py-[76px] bg-[#f5f0ea] scroll-mt-24 sm:scroll-mt-32">
-      <div className="status-container max-w-[1440px] mx-auto px-5 sm:px-10 lg:px-20">
+    <section
+      id="categories"
+      className="status-section relative overflow-hidden py-12 sm:py-16 lg:py-[76px] sbk-surface-sand border-y border-[#e7dfd5] scroll-mt-24 sm:scroll-mt-32"
+    >
+      {/* Architectural drafting grid & warm ambient studio highlight */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 sbk-pattern-grid" />
+      <div aria-hidden="true" className="pointer-events-none absolute -top-28 left-1/2 -translate-x-1/2 w-[720px] h-[280px] rounded-full bg-white/55 blur-3xl" />
+
+      <div className="status-container relative z-10 max-w-[1440px] mx-auto px-5 sm:px-10 lg:px-20">
         {/* Section Heading + Subtle Carousel Arrows */}
         <Reveal variant="up">
           <div className="flex items-center justify-between gap-4 mb-6 sm:mb-8">

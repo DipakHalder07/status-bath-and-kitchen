@@ -18,9 +18,14 @@ export default function AboutSection() {
   return (
     <section
       id="about-us"
-      className="status-section py-12 sm:py-16 lg:py-[76px] bg-white scroll-mt-24"
+      className="status-section relative overflow-hidden py-12 sm:py-16 lg:py-[76px] sbk-surface-ivory scroll-mt-24"
     >
-      <div className="status-container max-w-[1440px] mx-auto px-5 sm:px-10 lg:px-20">
+      {/* Subtle architectural background texture & warm studio light */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 sbk-pattern-dots opacity-65" />
+      <div aria-hidden="true" className="pointer-events-none absolute -top-24 right-0 w-[460px] h-[460px] rounded-full bg-[#ff5d55]/[0.05] blur-3xl" />
+      <div aria-hidden="true" className="pointer-events-none absolute -bottom-24 -left-16 w-[400px] h-[400px] rounded-full bg-[#e9dccb]/45 blur-3xl" />
+
+      <div className="status-container relative z-10 max-w-[1440px] mx-auto px-5 sm:px-10 lg:px-20">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-center">
           {/* Left: About Copy & CTA */}
           <Reveal variant="up" className="lg:col-span-6 space-y-4">
@@ -65,7 +70,7 @@ export default function AboutSection() {
         </div>
 
         {/* Highlights Stats Strip */}
-        <div className="mt-12 pt-8 border-t border-[#eae3da] grid grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
+        <div className="mt-12 p-6 sm:p-8 rounded-xl bg-white/85 backdrop-blur-xs border border-[#e6ddd2] shadow-[0_8px_28px_-14px_rgba(51,47,44,0.08)] grid grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
           {highlights.map((item, idx) => (
             <Reveal key={item.label} variant="up" delay={idx * 75} className="space-y-1">
               <div className="text-xl sm:text-2xl font-medium text-[#332f2c] tracking-tight">

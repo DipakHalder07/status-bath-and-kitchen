@@ -52,9 +52,13 @@ export default function BrandsSection() {
   return (
     <section
       id="brands"
-      className="status-section py-12 sm:py-16 lg:py-[76px] bg-white scroll-mt-24"
+      className="status-section relative overflow-hidden py-12 sm:py-16 lg:py-[76px] sbk-surface-ivory scroll-mt-24"
     >
-      <div className="status-container max-w-[1440px] mx-auto px-5 sm:px-10 lg:px-20">
+      {/* Subtle architectural dot texture & warm studio ambient glow */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 sbk-pattern-dots opacity-55" />
+      <div aria-hidden="true" className="pointer-events-none absolute -bottom-24 right-10 w-[400px] h-[400px] rounded-full bg-[#ff5d55]/[0.045] blur-3xl" />
+
+      <div className="status-container relative z-10 max-w-[1440px] mx-auto px-5 sm:px-10 lg:px-20">
         {/* Header */}
         <Reveal variant="up">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6 sm:mb-8">

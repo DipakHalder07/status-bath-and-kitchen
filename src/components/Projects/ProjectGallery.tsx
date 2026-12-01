@@ -77,9 +77,13 @@ export default function ProjectGallery() {
   return (
     <section
       id="project-gallery"
-      className="status-section py-12 sm:py-16 lg:py-[76px] bg-white scroll-mt-24"
+      className="status-section relative overflow-hidden py-12 sm:py-16 lg:py-[76px] sbk-surface-ivory scroll-mt-24"
     >
-      <div className="status-container max-w-[1440px] mx-auto px-5 sm:px-10 lg:px-20">
+      {/* Subtle blueprint texture & warm studio light */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 sbk-pattern-grid opacity-75" />
+      <div aria-hidden="true" className="pointer-events-none absolute -top-24 -left-16 w-[400px] h-[400px] rounded-full bg-[#e9dccb]/35 blur-3xl" />
+
+      <div className="status-container relative z-10 max-w-[1440px] mx-auto px-5 sm:px-10 lg:px-20">
         {/* Clean Minimal Header + Slider Controls */}
         <Reveal variant="up">
           <div className="flex items-center justify-between gap-4 mb-6 sm:mb-8">

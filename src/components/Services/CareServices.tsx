@@ -17,18 +17,26 @@ export default function CareServices() {
   const { openConsultation } = useCart();
 
   return (
-    <section id="care-services" className="status-section py-12 sm:py-16 lg:py-[76px] bg-[#f5f0ea]">
-      <div className="status-container max-w-[1440px] mx-auto px-5 sm:px-10 lg:px-20">
+    <section
+      id="care-services"
+      className="status-section relative overflow-hidden py-12 sm:py-16 lg:py-[76px] sbk-surface-espresso text-white"
+    >
+      {/* Architectural dark blueprint grid & warm studio ambient spotlights */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 sbk-pattern-grid-dark" />
+      <div aria-hidden="true" className="pointer-events-none absolute -top-28 -right-16 w-[460px] h-[460px] rounded-full bg-[#ff5d55]/[0.11] blur-3xl" />
+      <div aria-hidden="true" className="pointer-events-none absolute -bottom-28 -left-16 w-[400px] h-[400px] rounded-full bg-[#e3c19d]/[0.07] blur-3xl" />
+
+      <div className="status-container relative z-10 max-w-[1440px] mx-auto px-5 sm:px-10 lg:px-20">
         {/* Header */}
         <Reveal variant="up">
           <div className="flex items-center justify-between mb-6 sm:mb-8 gap-4">
-            <h2 className="text-xl sm:text-2xl lg:text-[28px] font-medium text-[#332f2c] tracking-tight">
+            <h2 className="text-xl sm:text-2xl lg:text-[28px] font-medium !text-white tracking-tight">
               How it works
             </h2>
             <button
               type="button"
               onClick={() => openConsultation("Book a consultation")}
-              className="group inline-flex items-center gap-1.5 text-xs sm:text-sm font-normal text-[#332f2c] border-b border-[#332f2c] pb-0.5 hover:text-[#ff5d55] hover:border-[#ff5d55] transition-colors cursor-pointer shrink-0"
+              className="group inline-flex items-center gap-1.5 text-xs sm:text-sm font-normal !text-white/90 border-b border-white/50 pb-0.5 hover:!text-[#ff5d55] hover:border-[#ff5d55] transition-colors cursor-pointer shrink-0"
             >
               <span>Book a consultation</span>
               <ArrowRight className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-1" />
@@ -43,7 +51,7 @@ export default function CareServices() {
             return (
               <Reveal key={service.id} variant="up" delay={idx * 80} className="h-full">
                 <div
-                  className="status-card status-card-hover h-full bg-white rounded-xl p-6 sm:p-8 border border-[#e6dfd6] hover:border-[#ff5d55]/50 flex flex-col justify-between text-center group cursor-pointer"
+                  className="status-card status-card-hover h-full bg-white/95 backdrop-blur-xs rounded-xl p-6 sm:p-8 border border-white/15 hover:border-[#ff5d55] shadow-[0_20px_42px_-16px_rgba(0,0,0,0.45)] flex flex-col justify-between text-center group cursor-pointer"
                   onClick={() => openConsultation(service.title)}
                 >
                   <div>

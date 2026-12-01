@@ -291,8 +291,11 @@ export default function GalleryPage() {
         </div>
 
         {/* Header Strip */}
-        <section className="w-full bg-[#f5f0ea] py-10 sm:py-14 border-y border-[#e7dfd6]">
-          <div className="max-w-[1440px] mx-auto px-5 sm:px-10 lg:px-20 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+        <section className="relative overflow-hidden w-full sbk-surface-sand py-10 sm:py-14 border-y border-[#e7dfd6]">
+          <div aria-hidden="true" className="pointer-events-none absolute inset-0 sbk-pattern-grid opacity-80" />
+          <div aria-hidden="true" className="pointer-events-none absolute -top-24 right-10 w-[400px] h-[300px] rounded-full bg-[#ff5d55]/[0.05] blur-3xl" />
+
+          <div className="relative z-10 max-w-[1440px] mx-auto px-5 sm:px-10 lg:px-20 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
             <Reveal variant="up" className="max-w-2xl space-y-2.5">
               <span className="text-xs font-medium text-[#ff5d55] uppercase tracking-wider block">
                 Siliguri &amp; North Bengal Installations
