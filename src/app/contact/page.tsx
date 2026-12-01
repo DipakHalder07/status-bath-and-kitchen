@@ -364,12 +364,16 @@ export default function ContactPage() {
                 <div className="flex items-center gap-2">
                   <MapPin className="w-5 h-5 text-[#ff5d55]" />
                   <h4 className="font-medium text-[#4a4541] text-[18px]">
-                    Experience Studio (Siliguri)
+                    Experience Studio (Siliguri &amp; North Bengal)
                   </h4>
                 </div>
 
                 <p className="text-xs text-[#76716d] leading-relaxed">
                   {siteBrand.address}
+                </p>
+
+                <p className="text-xs text-[#4a4541] leading-relaxed font-medium">
+                  Serving Full Siliguri, Matigara, Bagdogra, Jalpaiguri, Darjeeling, Kalimpong, Kurseong &amp; Cooch Behar.
                 </p>
 
                 <div className="text-xs text-[#76716d] flex items-center gap-2 pt-1 border-t border-[#dcd7d0]">

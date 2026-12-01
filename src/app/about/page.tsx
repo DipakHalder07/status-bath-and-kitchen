@@ -17,7 +17,7 @@ import { Reveal } from "@/components/UI/Reveal";
 import { AnimatedCounter } from "@/components/UI/AnimatedCounter";
 
 const highlights = [
-  { value: "20+", countTo: 20, suffix: "+", label: "Years in Siliguri" },
+  { value: "20+", countTo: 20, suffix: "+", label: "Years across Siliguri & North Bengal" },
   { value: "500+", countTo: 500, suffix: "+", label: "Homes completed" },
   { value: "One team", label: "From design to installation" },
   { value: "Aluminium & uPVC", label: "Window specialists" },
@@ -104,7 +104,7 @@ export default function AboutPage() {
                 About Status
               </span>
               <h1 className="sbk-hero-title text-2xl sm:text-4xl lg:text-[44px] font-medium leading-[1.15] !text-white tracking-tight">
-                Siliguri&apos;s trusted name in modern homes for over 20 years
+                Siliguri &amp; North Bengal&apos;s trusted name in modern homes for over 20 years
               </h1>
             </div>
           </div>
@@ -121,9 +121,9 @@ export default function AboutPage() {
                 Crafted for your home, fitted by our own team
               </h2>
               <p className="text-sm sm:text-[15px] text-[#76716d] leading-relaxed">
-                Status Bath &amp; Kitchen has been designing and fitting homes in Siliguri for more
-                than two decades. One team handles your modular kitchen, wardrobes, and aluminium and
-                uPVC windows.
+                Status Bath &amp; Kitchen has been designing and fitting homes across full Siliguri
+                and North Bengal for more than two decades. One team handles your modular kitchen,
+                wardrobes, and aluminium and uPVC windows.
               </p>
               <p className="text-sm sm:text-[15px] text-[#76716d] leading-relaxed">
                 We measure your site, design to your space and lifestyle, and install everything
@@ -252,14 +252,15 @@ export default function AboutPage() {
               <div className="lg:col-span-6 p-6 sm:p-10 lg:p-12 flex flex-col justify-center space-y-5">
                 <div className="space-y-2">
                   <span className="text-xs font-medium text-[#ff5d55] uppercase tracking-wider block">
-                    Siliguri Showroom
+                    Serving Full Siliguri &amp; North Bengal
                   </span>
                   <h2 className="text-2xl sm:text-3xl font-medium text-[#332f2c] tracking-tight">
                     Visit our Experience Studio
                   </h2>
                   <p className="text-xs sm:text-sm text-[#76716d] leading-relaxed">
-                    See our modular kitchens, wardrobes, and aluminium and uPVC windows in person.
-                    Touch the finishes, try the fittings, and plan your home with our design team.
+                    See our modular kitchens, wardrobes, and aluminium and uPVC windows in person at
+                    Sevoke Road. Our team visits, measures, and installs across all of Siliguri,
+                    Matigara, Bagdogra, Jalpaiguri, Darjeeling, Kalimpong, Kurseong &amp; Cooch Behar.
                   </p>
                 </div>
 

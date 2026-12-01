@@ -19,10 +19,10 @@ export const metadata: Metadata = {
       "Real modular kitchens, shutter finishes, partitions, and Experience Studio photos from Siliguri & North Bengal.",
     images: [
       {
-        url: "/images/gmb/gmb-15.webp",
-        width: 390,
-        height: 650,
-        alt: "Status Bath and Kitchen — Siliguri modular kitchen installation",
+        url: "/images/gallery/kitchen-03.webp",
+        width: 1200,
+        height: 800,
+        alt: "Status Bath and Kitchen — Siliguri modular kitchen showroom & home installations",
       },
     ],
   },

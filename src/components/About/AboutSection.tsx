@@ -8,7 +8,7 @@ import { Reveal } from "@/components/UI/Reveal";
 import { AnimatedCounter } from "@/components/UI/AnimatedCounter";
 
 const highlights = [
-  { value: "20+", countTo: 20, suffix: "+", label: "Years in Siliguri" },
+  { value: "20+", countTo: 20, suffix: "+", label: "Years across Siliguri & North Bengal" },
   { value: "500+", countTo: 500, suffix: "+", label: "Homes completed" },
   { value: "One team", label: "From design to installation" },
   { value: "Aluminium & uPVC", label: "Window specialists" },
@@ -33,14 +33,14 @@ export default function AboutSection() {
               About Status
             </span>
             <h2 className="text-xl sm:text-2xl lg:text-[28px] font-medium text-[#332f2c] tracking-tight leading-snug">
-              Siliguri&apos;s trusted name in modern homes for over 20 years
+              Trusted across Siliguri &amp; North Bengal for over 20 years
             </h2>
             <p className="text-xs sm:text-sm text-[#76716d] leading-relaxed max-w-xl font-normal">
-              Status Bath &amp; Kitchen has been designing and fitting homes in Siliguri for more
-              than two decades. One team handles your modular kitchen, wardrobes, and aluminium and
-              uPVC windows. We measure your site, design to your space and lifestyle, and install
-              everything ourselves with premium German and Austrian hardware. Hundreds of families
-              across North Bengal trust us for spaces that look beautiful and last for years.
+              Status Bath &amp; Kitchen has been designing and fitting homes across Siliguri and all
+              of North Bengal for more than two decades. One team handles your modular kitchen,
+              wardrobes, and aluminium and uPVC windows. We measure on site across Siliguri,
+              Jalpaiguri, Darjeeling, Kalimpong, Cooch Behar &amp; beyond, and install everything
+              ourselves with German and Austrian hardware.
             </p>
             <div className="pt-2">
               <Link
