@@ -184,8 +184,11 @@ export default function AboutPage() {
         </section>
 
         {/* 4. WHAT WE SPECIALIZE IN */}
-        <section className="py-14 sm:py-16 bg-[#fcfaf7] border-y border-stone-200/50">
-          <div className="max-w-[1440px] mx-auto px-5 sm:px-10 lg:px-20 space-y-10">
+        <section className="relative overflow-hidden py-14 sm:py-16 sbk-surface-sand border-y border-stone-200/70">
+          <div aria-hidden="true" className="pointer-events-none absolute inset-0 sbk-pattern-grid opacity-75" />
+          <div aria-hidden="true" className="pointer-events-none absolute -bottom-24 left-10 w-[400px] h-[300px] rounded-full bg-white/50 blur-3xl" />
+
+          <div className="relative z-10 max-w-[1440px] mx-auto px-5 sm:px-10 lg:px-20 space-y-10">
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
               {pillars.map((pillar, idx) => (
                 <Reveal key={pillar.title} variant="up" delay={idx * 90}>

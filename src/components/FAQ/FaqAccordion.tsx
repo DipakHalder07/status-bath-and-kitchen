@@ -15,8 +15,12 @@ export default function FaqAccordion() {
   };
 
   return (
-    <section id="faqs" className="status-section py-12 sm:py-16 lg:py-[76px] bg-[#f5f0ea]">
-      <div className="status-container max-w-[1440px] mx-auto px-5 sm:px-10 lg:px-20">
+    <section id="faqs" className="status-section relative overflow-hidden py-12 sm:py-16 lg:py-[76px] sbk-surface-sand border-t border-[#e7dfd5]">
+      {/* Architectural blueprint texture & warm studio light */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 sbk-pattern-grid opacity-80" />
+      <div aria-hidden="true" className="pointer-events-none absolute -top-24 left-1/3 w-[520px] h-[280px] rounded-full bg-white/55 blur-3xl" />
+
+      <div className="status-container relative z-10 max-w-[1440px] mx-auto px-5 sm:px-10 lg:px-20">
         {/* FAQ Section: How can we assist you? */}
         <div className="w-full">
           <Reveal variant="up">
@@ -33,7 +37,7 @@ export default function FaqAccordion() {
             </div>
           </Reveal>
 
-          <div className="w-full divide-y divide-[#dbd2c7] border-y border-[#dbd2c7]">
+          <div className="w-full bg-white/85 backdrop-blur-xs rounded-2xl border border-[#e3dad0] shadow-[0_8px_28px_-14px_rgba(51,47,44,0.08)] px-5 sm:px-8 divide-y divide-[#ebe3d9]">
             {liveFaqs.map((faq, index) => {
               const isOpen = openIndex === index;
 

@@ -262,11 +262,7 @@ export default function Navbar({
             <Link href="/" className="block">
               <div className="relative w-28 sm:w-52 h-10 sm:h-12">
                 <Image
-                  src={
-                    isHeaderSolid
-                      ? siteBrand.colorLogo
-                      : siteBrand.whiteLogo
-                  }
+                  src="/images/status-kw-logo-orange.webp"
                   alt={siteBrand.name}
                   fill
                   sizes="(max-width: 640px) 160px, 208px"

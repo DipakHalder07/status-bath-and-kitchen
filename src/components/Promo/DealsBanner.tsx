@@ -29,8 +29,12 @@ const features = [
 
 export default function DealsBanner({ onDealClick }: DealsBannerProps) {
   return (
-    <section className="status-section w-full bg-white py-12 sm:py-16 lg:py-[76px]">
-      <div className="status-container max-w-[1440px] mx-auto px-5 sm:px-10 lg:px-20">
+    <section className="status-section relative overflow-hidden w-full sbk-surface-ivory py-12 sm:py-16 lg:py-[76px]">
+      {/* Architectural sand band & soft terracotta studio glow framing cards */}
+      <div aria-hidden="true" className="hidden md:block pointer-events-none absolute inset-x-0 top-1/2 -translate-y-1/2 h-44 bg-[#f6f1ea]/85 border-y border-[#ece3d8]" />
+      <div aria-hidden="true" className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[520px] h-[260px] rounded-full bg-[#ff5d55]/[0.05] blur-3xl" />
+
+      <div className="status-container relative z-10 max-w-[1440px] mx-auto px-5 sm:px-10 lg:px-20">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
           {features.map((feature, idx) => (
             <Reveal key={feature.id} variant="up" delay={idx * 120}>

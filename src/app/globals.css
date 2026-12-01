@@ -664,3 +664,41 @@ body {
     transition: none !important;
   }
 }
+
+/* 11. ARCHITECTURAL SECTION BACKGROUNDS */
+.sbk-surface-ivory {
+  background: linear-gradient(180deg, #ffffff 0%, #fcf9f5 52%, #ffffff 100%);
+}
+
+.sbk-surface-sand {
+  background: linear-gradient(180deg, #f8f3ec 0%, #f0e8dd 55%, #f6f0e8 100%);
+}
+
+.sbk-surface-espresso {
+  background: linear-gradient(160deg, #2e2825 0%, #221d1a 55%, #2a2320 100%);
+}
+
+.sbk-pattern-grid {
+  background-image:
+    linear-gradient(to right, rgba(74, 69, 65, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(74, 69, 65, 0.05) 1px, transparent 1px);
+  background-size: 36px 36px;
+  -webkit-mask-image: radial-gradient(ellipse 85% 75% at 50% 50%, #000 35%, transparent 100%);
+  mask-image: radial-gradient(ellipse 85% 75% at 50% 50%, #000 35%, transparent 100%);
+}
+
+.sbk-pattern-grid-dark {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+  background-size: 36px 36px;
+  -webkit-mask-image: radial-gradient(ellipse 85% 80% at 50% 50%, #000 40%, transparent 100%);
+  mask-image: radial-gradient(ellipse 85% 80% at 50% 50%, #000 40%, transparent 100%);
+}
+
+.sbk-pattern-dots {
+  background-image: radial-gradient(circle, rgba(74, 69, 65, 0.11) 1px, transparent 1px);
+  background-size: 22px 22px;
+  -webkit-mask-image: radial-gradient(ellipse 85% 75% at 50% 50%, #000 35%, transparent 100%);
+  mask-image: radial-gradient(ellipse 85% 75% at 50% 50%, #000 35%, transparent 100%);
+}

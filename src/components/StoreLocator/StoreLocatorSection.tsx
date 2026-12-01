@@ -13,8 +13,12 @@ export default function StoreLocatorSection() {
     )}`;
 
   return (
-    <section id="store-locator" className="status-section status-store-locator w-full bg-[#f5f0ea] py-12 sm:py-16 lg:py-[76px]">
-      <div className="status-container max-w-[1440px] mx-auto px-5 sm:px-10 lg:px-20">
+    <section id="store-locator" className="status-section status-store-locator relative overflow-hidden w-full sbk-surface-sand border-y border-[#e7dfd5] py-12 sm:py-16 lg:py-[76px]">
+      {/* Subtle architectural dots & ambient highlight behind the studio showcase */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 sbk-pattern-dots opacity-55" />
+      <div aria-hidden="true" className="pointer-events-none absolute top-1/2 -right-20 -translate-y-1/2 w-[420px] h-[420px] rounded-full bg-[#ff5d55]/[0.06] blur-3xl" />
+
+      <div className="status-container relative z-10 max-w-[1440px] mx-auto px-5 sm:px-10 lg:px-20">
         {/* Aspect ratio only on xl: below that, min-h + aspect-ratio widens the box past the screen */}
         <Reveal variant="scale">
           <div className="group relative rounded-md sm:rounded-lg overflow-hidden shadow-sm min-h-[440px] xl:aspect-[21/9] flex items-center justify-end p-6 sm:p-12 lg:p-16">
