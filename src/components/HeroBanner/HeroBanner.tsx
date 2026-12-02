@@ -21,6 +21,23 @@ interface HeroSlide extends HeroCopy {
 
 const slides: HeroSlide[] = [
   {
+    id: "north-bengal-himalayas",
+    desktopImg: "/images/hero-himalayas.webp",
+    mobileImg: "/images/hero-himalayas-mobile.webp",
+    alt: "Himalayan peaks, tranquil turquoise lake, and scenic mountain vista representing Siliguri, North Bengal and Sikkim",
+    eyebrow: "Serving Siliguri, North Bengal & Sikkim",
+    headline: "Homes crafted for North Bengal & the Hills.",
+    subtext:
+      "Bespoke modular kitchens, wardrobes, WAW System Aluminium & Ambiiance uPVC windows installed across Siliguri, Darjeeling, Kalimpong & Sikkim.",
+    mobileCopy: {
+      eyebrow: "Siliguri, North Bengal & Sikkim",
+      headline: "Crafted for North Bengal & the Hills.",
+      subtext:
+        "Modular kitchens, WAW System Aluminium & uPVC windows engineered for hills and plains.",
+    },
+    objectPosition: "object-center",
+  },
+  {
     id: "uttorayan-kitchen",
     desktopImg: "/images/hero-uttorayan-original.jpg",
     mobileImg: "/images/hero-mobile-1-kitchen.webp",
@@ -178,7 +195,7 @@ export default function HeroBanner() {
       </div>
 
       {/* Bottom Scrim for Legible Text & CTA Contrast */}
-      <div className="absolute inset-x-0 bottom-0 h-72 sm:h-80 bg-gradient-to-t from-black/75 via-black/35 to-transparent z-15 pointer-events-none" />
+      <div className="absolute inset-x-0 bottom-0 h-72 sm:h-80 bg-gradient-to-t from-black/80 via-black/40 to-transparent z-15 pointer-events-none" />
 
       {/* Bottom Bar: Editorial Text (Left) + Primary CTA (Right) */}
       <div className="absolute inset-x-0 bottom-12 sm:bottom-14 md:bottom-16 z-20">
