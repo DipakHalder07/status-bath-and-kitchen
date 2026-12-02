@@ -418,18 +418,98 @@ body {
   animation: hotspotPulse 2s infinite ease-in-out;
 }
 
-/* Route entrance (opacity-only so fixed header/drawers never detach from viewport) */
-@keyframes sbkPageFade {
+/* Route transitions: Status Bath & Kitchen layered architectural sheet swap */
+@keyframes sbkRouteSheetOut {
   from {
-    opacity: 0.35;
+    transform: translate3d(0, 0, 0) scale(1);
   }
   to {
-    opacity: 1;
+    transform: translate3d(0, -24%, 0) scale(0.9);
   }
 }
 
-.sbk-page-enter {
-  animation: sbkPageFade 0.36s var(--ease-out-expo) both;
+@keyframes sbkRouteSheetIn {
+  from {
+    transform: translate3d(0, 100%, 0) scale(1.06);
+  }
+  to {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes sbkRouteDim {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 0.46;
+  }
+}
+
+.sbk-route-backdrop {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: #1e1b18;
+  z-index: 9980;
+  pointer-events: none;
+}
+
+.sbk-route-exit {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background-color: #ffffff;
+  z-index: 9981;
+  pointer-events: none;
+  transform-origin: center 40%;
+  animation: sbkRouteSheetOut 0.82s var(--ease-out-expo) forwards;
+  will-change: transform;
+}
+
+.sbk-route-dim {
+  position: absolute;
+  inset: 0;
+  background-color: #1e1b18;
+  z-index: 50;
+  pointer-events: none;
+  animation: sbkRouteDim 0.82s ease forwards;
+}
+
+.sbk-route-frozen-scroll {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.sbk-route-sheet--entering {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background-color: #ffffff;
+  z-index: 9982;
+  pointer-events: none;
+  transform-origin: center top;
+  box-shadow: 0 -24px 72px rgba(30, 27, 24, 0.36);
+  animation: sbkRouteSheetIn 0.82s var(--ease-out-expo) forwards;
+  will-change: transform;
+}
+
+.sbk-route-accent {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, #ff5d55 0%, #e3c19d 100%);
+  z-index: 60;
+  pointer-events: none;
 }
 
 /* Modal / Drawer / Toast / Dropdown entrance system */
@@ -648,7 +728,9 @@ body {
 
   .sbk-reveal,
   .sbk-stagger > *,
-  .sbk-page-enter,
+  .sbk-route-exit,
+  .sbk-route-dim,
+  .sbk-route-sheet--entering,
   .sbk-hero-eyebrow,
   .sbk-hero-title,
   .sbk-hero-subtext,

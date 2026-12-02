@@ -3,6 +3,7 @@ import { Outfit } from "next/font/google";
 import "./globals.css";
 import { CartProvider } from "@/context/CartContext";
 import PageScrollBar from "@/components/UI/PageScrollBar";
+import SbkPageTransition from "@/components/UI/SbkPageTransition";
 
 const outfitFont = Outfit({
   subsets: ["latin"],
@@ -212,7 +213,9 @@ export default function RootLayout({
         />
       </head>
       <body className="min-h-full flex flex-col font-sans bg-white text-[#4a4541] selection:bg-red-100 selection:text-red-900">
-        <CartProvider>{children}</CartProvider>
+        <CartProvider>
+          <SbkPageTransition>{children}</SbkPageTransition>
+        </CartProvider>
         <PageScrollBar />
       </body>
     </html>

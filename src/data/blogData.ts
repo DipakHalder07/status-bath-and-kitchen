@@ -312,7 +312,7 @@ export const blogArticles: BlogArticleFull[] = [
       },
       {
         id: "circular-lifecycle",
-        heading: "The Wecycle Circular Furniture Commitment",
+        heading: "Our Circular Materials & Recycling Commitment",
         paragraphs: [
           "True sustainability extends beyond manufacturing into end-of-life responsibility. Through our closed-loop initiative, customer furniture reaching retirement is disassembled, segregated into raw metal and timber pellets, and repurposed rather than sent to urban landfills.",
         ],
