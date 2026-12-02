@@ -14,7 +14,7 @@ const partnerBrands: BrandPartner[] = [
   {
     name: "WAW",
     logo: "/images/brands/waw.webp",
-    specialty: "Aluminium Windows",
+    specialty: "System Aluminium Windows",
   },
   {
     name: "Ambiiance",
@@ -42,9 +42,9 @@ const partnerBrands: BrandPartner[] = [
     specialty: "Kitchen Appliances",
   },
   {
-    name: "KAFF",
-    logo: "/images/brands/kaff.webp",
-    specialty: "Chimneys & Hobs",
+    name: "Greenply",
+    logo: "/images/brands/greenply.webp",
+    specialty: "Plywood & Boards",
   },
 ];
 
@@ -71,8 +71,8 @@ export default function BrandsSection() {
               </h2>
             </div>
             <p className="text-xs sm:text-sm text-[#76716d] max-w-md font-normal">
-              Precision hardware, fenestration systems, insect screens, and appliances integrated
-              into every custom home we build.
+              Moisture-resistant boards, precision hardware, fenestration systems, insect screens,
+              and appliances integrated into every custom home we build.
             </p>
           </div>
         </Reveal>

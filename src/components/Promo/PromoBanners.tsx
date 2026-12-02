@@ -46,7 +46,7 @@ export default function PromoBanners() {
           >
             <img
               src="/images/site/cat-waw-casement.jpg"
-              alt="Architectural WAW aluminium windows and slide-fold glass doors overlooking greenery"
+              alt="Architectural WAW System Aluminium windows and slide-fold glass doors overlooking greenery"
               className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
               loading="lazy"
             />

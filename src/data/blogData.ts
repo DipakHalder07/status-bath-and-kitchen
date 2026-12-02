@@ -297,7 +297,7 @@ export const blogArticles: BlogArticleFull[] = [
     tags: ["Sustainability", "Indoor Air Quality", "Green Living", "Materials"],
     keyTakeaways: [
       "Traditional particle boards emit formaldehyde gas for up to 3 years; E0 and CARB Phase 2 boards emit near-zero fumes.",
-      "Powder-coated aluminum frames and steel hardware are 100% recyclable infinitely with zero degradation.",
+      "Powder-coated System Aluminium frames and steel hardware are 100% recyclable infinitely with zero degradation.",
       "Status Bath & Kitchen products adhere to strict FSC-certified sustainable timber sourcing guidelines.",
     ],
     sections: [

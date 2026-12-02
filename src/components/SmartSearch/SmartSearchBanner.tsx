@@ -16,7 +16,7 @@ export default function SmartSearchBanner({ onFilterApply }: SmartSearchBannerPr
 
   const rooms = [
     "Modular Kitchen",
-    "WAW Aluminium Windows",
+    "WAW System Aluminium Windows",
     "Ambiiance uPVC Windows",
     "Wardrobes & Closets",
     "Glass Railings",

@@ -20,12 +20,12 @@ const highlights = [
   { value: "20+", countTo: 20, suffix: "+", label: "Years across Siliguri & North Bengal" },
   { value: "500+", countTo: 500, suffix: "+", label: "Homes completed" },
   { value: "One team", label: "From design to installation" },
-  { value: "Aluminium & uPVC", label: "Window specialists" },
+  { value: "System Aluminium & uPVC", label: "Window specialists" },
 ];
 
 const solutionAreas = [
   { name: "Modular Kitchens", href: "/products?category=Modular%20Kitchens" },
-  { name: "WAW Aluminium Windows", href: "/products?category=WAW%20Aluminium%20Windows" },
+  { name: "WAW System Aluminium Windows", href: "/products?category=WAW%20System%20Aluminium%20Windows" },
   { name: "Ambiiance uPVC Windows", href: "/products?category=Ambiiance%20uPVC%20Windows" },
   { name: "Wardrobes", href: "/products?category=Wardrobes" },
   { name: "Glass Railings", href: "/products?category=Glass%20Railings" },
@@ -42,7 +42,7 @@ const pillars = [
   {
     title: "German & Austrian hardware",
     description:
-      "We build with moisture-resistant boards, certified soft-close fittings from Hafele, precision thermal & acoustic window profiles, and appliances from Bosch, Siemens, and KAFF.",
+      "We build with moisture-resistant Greenply boards, certified soft-close fittings from Hafele, precision thermal & acoustic window profiles, and appliances from Bosch and Siemens.",
   },
   {
     title: "Built for Siliguri & North Bengal",
@@ -123,7 +123,7 @@ export default function AboutPage() {
               <p className="text-sm sm:text-[15px] text-[#76716d] leading-relaxed">
                 Status Bath &amp; Kitchen has been designing and fitting homes across full Siliguri
                 and North Bengal for more than two decades. One team handles your modular kitchen,
-                wardrobes, and aluminium and uPVC windows.
+                wardrobes, and System Aluminium and uPVC windows.
               </p>
               <p className="text-sm sm:text-[15px] text-[#76716d] leading-relaxed">
                 We measure your site, design to your space and lifestyle, and install everything
@@ -156,7 +156,7 @@ export default function AboutPage() {
             >
               <Image
                 src="/images/site/look-living.jpg"
-                alt="Architectural living space with slim-frame aluminium windows and sliding glass doors"
+                alt="Architectural living space with slim-frame System Aluminium windows and sliding glass doors"
                 fill
                 sizes="(max-width: 1024px) 100vw, 50vw"
                 className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
@@ -258,7 +258,7 @@ export default function AboutPage() {
                     Visit our Experience Studio
                   </h2>
                   <p className="text-xs sm:text-sm text-[#76716d] leading-relaxed">
-                    See our modular kitchens, wardrobes, and aluminium and uPVC windows in person at
+                    See our modular kitchens, wardrobes, and System Aluminium and uPVC windows in person at
                     Sevoke Road. Our team visits, measures, and installs across all of Siliguri,
                     Matigara, Bagdogra, Jalpaiguri, Darjeeling, Kalimpong, Kurseong &amp; Cooch Behar.
                   </p>

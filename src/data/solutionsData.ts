@@ -121,9 +121,9 @@ export const solutionSections: SolutionSection[] = [
     ],
   },
   {
-    tab: "Aluminium Windows (WAW)",
-    title: "Aluminium Windows (WAW)",
-    subtitle: "Slim-frame architectural aluminium windows and terrace doors by WAW.",
+    tab: "System Aluminium Windows (WAW)",
+    title: "System Aluminium Windows (WAW)",
+    subtitle: "Slim-frame architectural System Aluminium windows and terrace doors by WAW.",
     cards: [
       {
         id: "waw-sliding",

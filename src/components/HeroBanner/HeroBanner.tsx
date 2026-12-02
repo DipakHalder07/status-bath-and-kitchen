@@ -59,7 +59,7 @@ const slides: HeroSlide[] = [
     headline: "Serene bath spaces, fitted cleanly.",
     subtext: "Toughened glass enclosures, stone vanities & concealed fixtures planned around your space.",
     mobileCopy: {
-      eyebrow: "WAW Aluminium & Glass Railings",
+      eyebrow: "WAW System Aluminium & Glass Railings",
       headline: "Precision windows, installed by our team.",
       subtext: "Slim black sliding doors & frameless balcony railings fitted across Siliguri & North Bengal.",
     },
@@ -70,7 +70,7 @@ const slides: HeroSlide[] = [
     desktopImg: "/images/hero-studio-windows.webp",
     mobileImg: "/images/hero-mobile-4-showroom.webp",
     alt: "Status Bath and Kitchen Experience Studio serving Siliguri and North Bengal",
-    eyebrow: "WAW Aluminium & Glass Railings",
+    eyebrow: "WAW System Aluminium & Glass Railings",
     headline: "Precision windows, installed by our team.",
     subtext: "Slim black sliding doors & frameless balcony railings fitted across Siliguri & North Bengal.",
     mobileCopy: {
@@ -95,7 +95,7 @@ const slides: HeroSlide[] = [
     desktopImg: "/images/hero-windows-family.webp",
     mobileImg: "/images/hero-windows-family-mobile.webp",
     alt: "Family relaxing by sleek black sliding windows from Status Bath and Kitchen",
-    eyebrow: "WAW Aluminium & Ambiiance uPVC",
+    eyebrow: "WAW System Aluminium & Ambiiance uPVC",
     headline: "Built for brighter, quieter homes.",
     subtext: "Weatherproof sliding windows, glass railings & insect screens fitted across North Bengal.",
     objectPosition: "object-[26%_center] md:object-center",

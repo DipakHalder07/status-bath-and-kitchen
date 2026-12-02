@@ -20,16 +20,16 @@ export interface VideoTestimonial {
 export const clientVideoTestimonials: VideoTestimonial[] = [
   {
     id: "tanvi-garg-waw-windows",
-    headline: "Acoustic WAW Aluminium Windows in Uttorayon",
+    headline: "Acoustic WAW System Aluminium Windows in Uttorayon",
     clientName: "Tanvi Garg",
     roleOrLocation: "Homeowner · Uttorayon, Siliguri",
     city: "Siliguri, West Bengal",
-    solutionCategory: "WAW Aluminium Windows",
-    consultationType: "WAW Aluminium Windows",
+    solutionCategory: "WAW System Aluminium Windows",
+    consultationType: "WAW System Aluminium Windows",
     quote:
       "The experience was very smooth — our WAW windows are completely soundproof and have elevated the entire look of our house.",
     seoDescription:
-      "Client video review by Tanvi Garg in Uttorayon, Siliguri sharing her experience with acoustic WAW Aluminium Windows installed by Status Bath and Kitchen.",
+      "Client video review by Tanvi Garg in Uttorayon, Siliguri sharing her experience with acoustic WAW System Aluminium Windows installed by Status Bath and Kitchen.",
     videoSrc: "/videos/testimonials/tanvi-garg-waw-windows-siliguri.mp4",
     posterSrc: "/images/testimonials/tanvi-garg-waw-windows-siliguri.webp",
     width: 540,
@@ -45,11 +45,11 @@ export const clientVideoTestimonials: VideoTestimonial[] = [
     roleOrLocation: "Private Villa · Siliguri",
     city: "Siliguri, West Bengal",
     solutionCategory: "WAW Windows & Curtain Walls",
-    consultationType: "WAW Aluminium Windows",
+    consultationType: "WAW System Aluminium Windows",
     quote:
       "All the fittings and hardware feel so premium and luxurious — our 8 to 9 ft sliding windows and curtain wall turned out seamless.",
     seoDescription:
-      "Siliguri homeowner video testimonial reviewing oversized 8-9 ft WAW aluminium sliding windows, luxury hardware, and glass curtain wall installation by Status Bath and Kitchen.",
+      "Siliguri homeowner video testimonial reviewing oversized 8-9 ft WAW System Aluminium sliding windows, luxury hardware, and glass curtain wall installation by Status Bath and Kitchen.",
     videoSrc: "/videos/testimonials/villa-waw-windows-curtain-wall-siliguri.mp4",
     posterSrc: "/images/testimonials/villa-waw-windows-curtain-wall-siliguri.webp",
     width: 540,
@@ -85,7 +85,7 @@ export const clientVideoTestimonials: VideoTestimonial[] = [
     roleOrLocation: "Homeowner · Uttorayon, Siliguri",
     city: "Siliguri, West Bengal",
     solutionCategory: "WAW Windows, Doors & Meshworkz Screens",
-    consultationType: "WAW Aluminium Windows",
+    consultationType: "WAW System Aluminium Windows",
     quote:
       "In one word: Fantastic. Three years after replacing wooden windows across 2.5 floors, we have not had a single complaint.",
     seoDescription:

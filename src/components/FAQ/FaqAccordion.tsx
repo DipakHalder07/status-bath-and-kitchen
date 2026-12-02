@@ -37,7 +37,7 @@ export default function FaqAccordion() {
             </div>
           </Reveal>
 
-          <div className="w-full bg-white/85 backdrop-blur-xs rounded-2xl border border-[#e3dad0] shadow-[0_8px_28px_-14px_rgba(51,47,44,0.08)] px-5 sm:px-8 divide-y divide-[#ebe3d9]">
+          <div className="w-full divide-y divide-[#e3dad0]">
             {liveFaqs.map((faq, index) => {
               const isOpen = openIndex === index;
 

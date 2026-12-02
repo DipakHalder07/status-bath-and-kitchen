@@ -47,7 +47,7 @@ export default function StoreLocatorSection() {
                 Visit our Experience Studio
               </h2>
               <p className="text-xs sm:text-sm text-white/90 mt-3 sm:mt-4 leading-relaxed font-normal">
-                Explore modular kitchens, wardrobes, and aluminium and uPVC windows at our Sevoke Road studio. Our team visits, measures, and installs across all of Siliguri, Matigara, Bagdogra, Jalpaiguri, Darjeeling, Kalimpong, Kurseong &amp; Cooch Behar.
+                Explore modular kitchens, wardrobes, and System Aluminium and uPVC windows at our Sevoke Road studio. Our team visits, measures, and installs across all of Siliguri, Matigara, Bagdogra, Jalpaiguri, Darjeeling, Kalimpong, Kurseong &amp; Cooch Behar.
               </p>
 
               <div className="mt-6 sm:mt-8">
