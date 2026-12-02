@@ -38,6 +38,7 @@ body {
 
 /* Base Headings & Elements inside @layer base so utility classes always take precedence */
 @layer base {
+
   h1,
   h2,
   h3,
@@ -59,7 +60,6 @@ body {
 
 /* 1. BUTTONS & ACTIONS */
 .status-btn-primary,
-.sbk-btn-primary,
 .btn-brand-primary {
   background-color: #ff5d55;
   color: #ffffff;
@@ -73,7 +73,6 @@ body {
 }
 
 .status-btn-primary:hover,
-.sbk-btn-primary:hover,
 .btn-brand-primary:hover {
   background-color: #e5473f;
   transform: translateY(-1.5px);
@@ -81,14 +80,11 @@ body {
 }
 
 .status-btn-primary:active,
-.sbk-btn-primary:active,
 .btn-brand-primary:active {
   transform: translateY(0) scale(0.98);
 }
 
-.status-btn-outline,
-.sbk-btn-outline,
-.btn-brand-outline {
+.status-btn-outline {
   border: 1px solid #4a4541;
   color: #4a4541;
   border-radius: 20px 2px 2px 2px;
@@ -100,23 +96,18 @@ body {
   cursor: pointer;
 }
 
-.status-btn-outline:hover,
-.sbk-btn-outline:hover,
-.btn-brand-outline:hover {
+.status-btn-outline:hover {
   background-color: #4a4541;
   color: #ffffff;
   transform: translateY(-1.5px);
   box-shadow: 0 6px 16px -6px rgba(51, 47, 44, 0.25);
 }
 
-.status-btn-outline:active,
-.sbk-btn-outline:active,
-.btn-brand-outline:active {
+.status-btn-outline:active {
   transform: translateY(0) scale(0.98);
 }
 
-.status-btn-dark,
-.sbk-btn-dark {
+.status-btn-dark {
   background-color: #4a4541;
   color: #ffffff;
   border-radius: 20px 2px 2px 2px;
@@ -128,41 +119,19 @@ body {
   cursor: pointer;
 }
 
-.status-btn-dark:hover,
-.sbk-btn-dark:hover {
+.status-btn-dark:hover {
   background-color: #332f2c;
   transform: translateY(-1.5px);
   box-shadow: 0 8px 20px -6px rgba(51, 47, 44, 0.32);
 }
 
-.status-btn-dark:active,
-.sbk-btn-dark:active {
+.status-btn-dark:active {
   transform: translateY(0) scale(0.98);
-}
-
-.status-btn-white,
-.sbk-btn-white {
-  background-color: #ffffff;
-  color: #332f2c;
-  border-radius: 20px 2px 2px 2px;
-  font-weight: 500;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  transition: background-color 0.25s ease, transform 0.3s var(--ease-out-expo), box-shadow 0.3s var(--ease-out-expo);
-  cursor: pointer;
-}
-
-.status-btn-white:hover,
-.sbk-btn-white:hover {
-  background-color: #f5f0ea;
-  transform: translateY(-1.5px);
 }
 
 /* 2. CONTAINERS & LAYOUTS */
 @layer components {
-  .status-container,
-  .sbk-container {
+  .status-container {
     width: 100%;
     max-width: 1440px;
     margin-left: auto;
@@ -172,66 +141,52 @@ body {
   }
 
   @media (min-width: 640px) {
-    .status-container,
-    .sbk-container {
+    .status-container {
       padding-left: 2.5rem;
       padding-right: 2.5rem;
     }
   }
 
   @media (min-width: 1024px) {
-    .status-container,
-    .sbk-container {
+    .status-container {
       padding-left: 5rem;
       padding-right: 5rem;
     }
   }
 
-  .status-section,
-  .sbk-section {
+  .status-section {
     padding-top: 3.5rem;
     padding-bottom: 3.5rem;
   }
 
   @media (min-width: 640px) {
-    .status-section,
-    .sbk-section {
+    .status-section {
       padding-top: 5rem;
       padding-bottom: 5rem;
     }
   }
 
   /* 3. CARDS & PANELS */
-  .status-card,
-  .sbk-card {
+  .status-card {
     background-color: #ffffff;
     border: 1px solid #dcd7d0;
     transition: border-color 0.25s ease, box-shadow 0.35s var(--ease-out-expo), transform 0.35s var(--ease-out-expo);
   }
 
-  .status-card-cream,
-  .sbk-card-cream {
+  .status-card-cream {
     background-color: #fbf7f4;
     border: 1px solid #dcd7d0;
   }
 
-  .status-card-sand,
-  .sbk-card-sand {
-    background-color: #f5f0ea;
-    border: 1px solid #dcd7d0;
-  }
-
-  .status-card-hover:hover,
-  .sbk-card-hover:hover {
+  .status-card-hover:hover {
     border-color: #ff5d55;
     transform: translateY(-4px);
     box-shadow: 0 14px 30px -10px rgba(51, 47, 44, 0.12);
   }
 }
 
-/* 4. BADGES, TAGS & PILLS */
-.status-badge,
-.sbk-badge {
+/* 4. BADGES & PILLS */
+.status-badge {
   display: inline-flex;
   align-items: center;
   font-size: 11px;
@@ -241,38 +196,13 @@ body {
   padding: 0.25rem 0.75rem;
 }
 
-.status-badge-sand,
-.sbk-badge-sand {
+.status-badge-sand {
   background-color: #ede7de;
   color: #4a4541;
 }
 
-.status-badge-primary,
-.sbk-badge-primary {
-  background-color: #ff5d55;
-  color: #ffffff;
-}
-
-.status-badge-dark,
-.sbk-badge-dark {
-  background-color: #4a4541;
-  color: #ffffff;
-}
-
-.status-pill,
-.sbk-pill {
-  border-radius: 9999px;
-  padding: 0.35rem 0.85rem;
-  font-size: 12px;
-  font-weight: 500;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.375rem;
-}
-
 /* 5. FORMS & INPUTS */
-.status-input,
-.sbk-input {
+.status-input {
   width: 100%;
   border-bottom: 1px solid #dcd7d0;
   padding-top: 0.5rem;
@@ -283,13 +213,11 @@ body {
   transition: border-color 0.2s ease;
 }
 
-.status-input:focus,
-.sbk-input:focus {
+.status-input:focus {
   border-color: #ff5d55;
 }
 
-.status-textarea,
-.sbk-textarea {
+.status-textarea {
   width: 100%;
   border-bottom: 1px solid #dcd7d0;
   padding-top: 0.5rem;
@@ -301,128 +229,48 @@ body {
   transition: border-color 0.2s ease;
 }
 
-.status-textarea:focus,
-.sbk-textarea:focus {
+.status-textarea:focus {
   border-color: #ff5d55;
 }
 
-/* 6. TYPOGRAPHY & ACCENTS */
-.status-heading-hero,
-.sbk-heading-hero {
-  font-size: 2.25rem;
-  line-height: 1.15;
-  font-weight: 500;
-  letter-spacing: -0.025em;
-}
-
-@media (min-width: 640px) {
-  .status-heading-hero,
-  .sbk-heading-hero {
-    font-size: 3.5rem;
-  }
-}
-
-.status-heading-section,
-.sbk-heading-section {
-  font-size: 1.5rem;
-  line-height: 1.25;
-  font-weight: 500;
-  letter-spacing: -0.02em;
-  color: #4a4541;
-}
-
-@media (min-width: 640px) {
-  .status-heading-section,
-  .sbk-heading-section {
-    font-size: 2rem;
-  }
-}
-
-.status-subheading,
-.sbk-subheading {
-  font-size: 0.875rem;
-  color: #76716d;
-  line-height: 1.6;
-}
-
-.status-accent-text,
-.sbk-accent-text {
-  color: #ff5d55;
-}
-
-/* 7. GLASS & BACKDROP EFFECTS */
-.status-glass,
-.sbk-glass {
+/* 6. GLASS & BACKDROP EFFECTS */
+.status-glass {
   background-color: rgba(255, 255, 255, 0.85);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border: 1px solid rgba(255, 255, 255, 0.2);
 }
 
-.status-glass-dark,
-.sbk-glass-dark {
+.status-glass-dark {
   background-color: rgba(0, 0, 0, 0.45);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border: 1px solid rgba(255, 255, 255, 0.15);
 }
 
-/* 8. DIVIDER */
-.status-divider,
-.sbk-divider {
-  border-top: 1px solid #dcd7d0;
-  width: 100%;
-}
-
-/* 9. SCROLLBAR UTILITIES (Minimalist hidden scrollbar; scrolling stays active) */
+/* 7. SCROLLBAR UTILITIES (Minimalist hidden scrollbar; scrolling stays active) */
 ::-webkit-scrollbar {
   width: 0;
   height: 0;
   display: none;
 }
 
-.status-no-scrollbar::-webkit-scrollbar,
-.sbk-no-scrollbar::-webkit-scrollbar,
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }
 
-.status-no-scrollbar,
-.sbk-no-scrollbar,
 .no-scrollbar {
   -ms-overflow-style: none;
   scrollbar-width: none;
 }
 
-/* 10. ANIMATIONS & TRANSITIONS */
-@keyframes hotspotPulse {
-  0% {
-    box-shadow: 0 0 0 0 rgba(255, 93, 85, 0.7);
-    transform: scale(1);
-  }
-
-  70% {
-    box-shadow: 0 0 0 14px rgba(255, 93, 85, 0);
-    transform: scale(1.1);
-  }
-
-  100% {
-    box-shadow: 0 0 0 0 rgba(255, 93, 85, 0);
-    transform: scale(1);
-  }
-}
-
-.status-pulse,
-.sbk-pulse,
-.hotspot-pulse {
-  animation: hotspotPulse 2s infinite ease-in-out;
-}
-
+/* 8. ANIMATIONS & TRANSITIONS */
 /* Route transitions: Status Bath & Kitchen layered architectural sheet swap */
 @keyframes sbkRouteSheetOut {
   from {
     transform: translate3d(0, 0, 0) scale(1);
   }
+
   to {
     transform: translate3d(0, -24%, 0) scale(0.9);
   }
@@ -432,6 +280,7 @@ body {
   from {
     transform: translate3d(0, 100%, 0) scale(1.06);
   }
+
   to {
     transform: translate3d(0, 0, 0) scale(1);
   }
@@ -441,6 +290,7 @@ body {
   from {
     opacity: 0;
   }
+
   to {
     opacity: 0.46;
   }
@@ -516,9 +366,9 @@ body {
 @keyframes sbkEnter {
   from {
     opacity: var(--sbk-enter-opacity, 1);
-    transform: translate3d(var(--sbk-enter-x, 0px), var(--sbk-enter-y, 0px), 0)
-      scale(var(--sbk-enter-scale, 1));
+    transform: translate3d(var(--sbk-enter-x, 0px), var(--sbk-enter-y, 0px), 0) scale(var(--sbk-enter-scale, 1));
   }
+
   to {
     opacity: 1;
     transform: translate3d(0, 0, 0) scale(1);
@@ -621,25 +471,52 @@ body {
     opacity: 0;
     transform: translate3d(0, 16px, 0);
   }
+
   to {
     opacity: 1;
     transform: translate3d(0, 0, 0);
   }
 }
 
-.sbk-stagger > * {
+.sbk-stagger>* {
   animation: sbkRiseIn 0.5s var(--ease-out-expo) both;
 }
 
-.sbk-stagger > *:nth-child(1) { animation-delay: 0ms; }
-.sbk-stagger > *:nth-child(2) { animation-delay: 45ms; }
-.sbk-stagger > *:nth-child(3) { animation-delay: 90ms; }
-.sbk-stagger > *:nth-child(4) { animation-delay: 135ms; }
-.sbk-stagger > *:nth-child(5) { animation-delay: 180ms; }
-.sbk-stagger > *:nth-child(6) { animation-delay: 225ms; }
-.sbk-stagger > *:nth-child(7) { animation-delay: 270ms; }
-.sbk-stagger > *:nth-child(8) { animation-delay: 315ms; }
-.sbk-stagger > *:nth-child(n + 9) { animation-delay: 350ms; }
+.sbk-stagger>*:nth-child(1) {
+  animation-delay: 0ms;
+}
+
+.sbk-stagger>*:nth-child(2) {
+  animation-delay: 45ms;
+}
+
+.sbk-stagger>*:nth-child(3) {
+  animation-delay: 90ms;
+}
+
+.sbk-stagger>*:nth-child(4) {
+  animation-delay: 135ms;
+}
+
+.sbk-stagger>*:nth-child(5) {
+  animation-delay: 180ms;
+}
+
+.sbk-stagger>*:nth-child(6) {
+  animation-delay: 225ms;
+}
+
+.sbk-stagger>*:nth-child(7) {
+  animation-delay: 270ms;
+}
+
+.sbk-stagger>*:nth-child(8) {
+  animation-delay: 315ms;
+}
+
+.sbk-stagger>*:nth-child(n + 9) {
+  animation-delay: 350ms;
+}
 
 /* Hero staggered slide text & progress fill */
 @keyframes sbkHeroTextIn {
@@ -647,6 +524,7 @@ body {
     opacity: 0;
     transform: translate3d(0, 14px, 0);
   }
+
   to {
     opacity: 1;
     transform: translate3d(0, 0, 0);
@@ -669,6 +547,7 @@ body {
   from {
     transform: scaleX(0);
   }
+
   to {
     transform: scaleX(1);
   }
@@ -727,7 +606,7 @@ body {
   }
 
   .sbk-reveal,
-  .sbk-stagger > *,
+  .sbk-stagger>*,
   .sbk-route-exit,
   .sbk-route-dim,
   .sbk-route-sheet--entering,
@@ -820,14 +699,12 @@ body {
   inset: -1px;
   padding: 1.5px;
   border-radius: inherit;
-  background: conic-gradient(
-    from var(--sbk-border-angle),
-    rgba(255, 93, 85, 0.14) 0deg,
-    #ff5d55 68deg,
-    #e3c19d 125deg,
-    rgba(255, 93, 85, 0.12) 195deg,
-    rgba(255, 93, 85, 0.12) 360deg
-  );
+  background: conic-gradient(from var(--sbk-border-angle),
+      rgba(255, 93, 85, 0.14) 0deg,
+      #ff5d55 68deg,
+      #e3c19d 125deg,
+      rgba(255, 93, 85, 0.12) 195deg,
+      rgba(255, 93, 85, 0.12) 360deg);
   -webkit-mask:
     linear-gradient(#000 0 0) content-box,
     linear-gradient(#000 0 0);

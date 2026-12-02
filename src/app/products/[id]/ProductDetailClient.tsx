@@ -9,7 +9,6 @@ import {
   ShieldCheck,
   Wrench,
   Sparkles,
-  X,
   Store,
 } from "lucide-react";
 import Navbar from "@/components/Header/Navbar";
@@ -64,7 +63,7 @@ export default function ProductDetailClient({ product }: ProductDetailClientProp
         title: product.name,
         text: `Check out ${product.name} on Status Bath & Kitchen`,
         url: window.location.href,
-      }).catch(() => {});
+      }).catch(() => { });
     } else {
       navigator.clipboard.writeText(window.location.href);
       showToast("Product link copied to clipboard!");
@@ -151,11 +150,10 @@ export default function ProductDetailClient({ product }: ProductDetailClientProp
                       <button
                         key={idx}
                         onClick={() => setActiveImageIndex(idx)}
-                        className={`relative w-20 sm:w-auto shrink-0 sm:shrink aspect-square bg-[#f6f4f0] overflow-hidden border-2 transition-all cursor-pointer ${
-                          isSelected
+                        className={`relative w-20 sm:w-auto shrink-0 sm:shrink aspect-square bg-[#f6f4f0] overflow-hidden border-2 transition-all cursor-pointer ${isSelected
                             ? "border-[#ff5d55]"
                             : "border-transparent hover:border-[#dcd7d0] opacity-80 hover:opacity-100"
-                        }`}
+                          }`}
                       >
                         <Image
                           src={imgUrl}
@@ -226,11 +224,10 @@ export default function ProductDetailClient({ product }: ProductDetailClientProp
                         <button
                           key={idx}
                           onClick={() => setSelectedVariant(idx)}
-                          className={`relative px-5 py-2.5 text-[13px] font-medium transition-colors cursor-pointer ${
-                            isSelected
+                          className={`relative px-5 py-2.5 text-[13px] font-medium transition-colors cursor-pointer ${isSelected
                               ? "bg-white text-[#4a4541] font-semibold"
                               : "bg-[#faf8f5] text-[#76716d] hover:bg-white"
-                          }`}
+                            }`}
                         >
                           <span>{variant.label}</span>
                           {isSelected && (
@@ -309,31 +306,28 @@ export default function ProductDetailClient({ product }: ProductDetailClientProp
             <div className="flex items-center space-x-8 border-b border-[#dcd7d0] overflow-x-auto no-scrollbar -mx-5 px-5 sm:mx-0 sm:px-0 text-[15px] font-medium mb-8">
               <button
                 onClick={() => setActiveTab("overview")}
-                className={`pb-3.5 border-b-2 whitespace-nowrap transition-colors cursor-pointer ${
-                  activeTab === "overview"
+                className={`pb-3.5 border-b-2 whitespace-nowrap transition-colors cursor-pointer ${activeTab === "overview"
                     ? "border-[#ff5d55] text-[#4a4541] font-semibold"
                     : "border-transparent text-[#76716d] hover:text-[#4a4541]"
-                }`}
+                  }`}
               >
                 Overview &amp; Design
               </button>
               <button
                 onClick={() => setActiveTab("specs")}
-                className={`pb-3.5 border-b-2 whitespace-nowrap transition-colors cursor-pointer ${
-                  activeTab === "specs"
+                className={`pb-3.5 border-b-2 whitespace-nowrap transition-colors cursor-pointer ${activeTab === "specs"
                     ? "border-[#ff5d55] text-[#4a4541] font-semibold"
                     : "border-transparent text-[#76716d] hover:text-[#4a4541]"
-                }`}
+                  }`}
               >
                 Specifications &amp; Dimensions
               </button>
               <button
                 onClick={() => setActiveTab("features")}
-                className={`pb-3.5 border-b-2 whitespace-nowrap transition-colors cursor-pointer ${
-                  activeTab === "features"
+                className={`pb-3.5 border-b-2 whitespace-nowrap transition-colors cursor-pointer ${activeTab === "features"
                     ? "border-[#ff5d55] text-[#4a4541] font-semibold"
                     : "border-transparent text-[#76716d] hover:text-[#4a4541]"
-                }`}
+                  }`}
               >
                 Features &amp; Highlights
               </button>
@@ -436,11 +430,11 @@ export default function ProductDetailClient({ product }: ProductDetailClientProp
                   {(product.features && product.features.length > 0
                     ? product.features
                     : [
-                        "Anti-Fingerprint Thermal Laminate: Repels oil stains, moisture, and fingerprints.",
-                        "Laser-Bonded Seamless Edgeband: Eliminates visible glue lines and resists water penetration.",
-                        "Heavy-Duty Load Capacity: Each shelf and drawer tested for up to 60kg load.",
-                        "Bespoke Internal Modular Organizers: Cutlery inserts, spice pullouts, and waste separators.",
-                      ]
+                      "Anti-Fingerprint Thermal Laminate: Repels oil stains, moisture, and fingerprints.",
+                      "Laser-Bonded Seamless Edgeband: Eliminates visible glue lines and resists water penetration.",
+                      "Heavy-Duty Load Capacity: Each shelf and drawer tested for up to 60kg load.",
+                      "Bespoke Internal Modular Organizers: Cutlery inserts, spice pullouts, and waste separators.",
+                    ]
                   ).map((feature: string, idx: number) => (
                     <div key={idx} className="flex items-start gap-3 p-4 bg-[#faf8f5] border border-[#f0ece6]">
                       <Check className="w-5 h-5 text-[#ff5d55] shrink-0 mt-0.5" />
@@ -516,9 +510,8 @@ export default function ProductDetailClient({ product }: ProductDetailClientProp
 
       {/* 4. STICKY BOTTOM CONSULTATION BAR */}
       <div
-        className={`fixed bottom-0 left-0 w-full bg-[#f5f0ea] border-t border-[#dcd7d0] z-40 transition-transform duration-300 shadow-lg ${
-          showStickyBar ? "translate-y-0" : "translate-y-full"
-        }`}
+        className={`fixed bottom-0 left-0 w-full bg-[#f5f0ea] border-t border-[#dcd7d0] z-40 transition-transform duration-300 shadow-lg ${showStickyBar ? "translate-y-0" : "translate-y-full"
+          }`}
       >
         <div className="max-w-[1440px] mx-auto px-5 sm:px-10 lg:px-20 py-2.5 pb-[max(0.625rem,env(safe-area-inset-bottom))] flex items-center justify-between gap-4">
           {/* Left: Product title and thumbnail on larger screens */}

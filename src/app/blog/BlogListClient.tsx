@@ -3,25 +3,14 @@
 import React, { useState, useMemo } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import {
-  Search,
-  Clock,
-  ArrowRight,
-  BookOpen,
-  Sparkles,
-  Calendar,
-  User,
-  SlidersHorizontal,
-  ChevronRight,
-  CheckCircle2,
-} from "lucide-react";
+import { Search, Clock, ArrowRight, Calendar } from "lucide-react";
 import Navbar from "@/components/Header/Navbar";
 import MobileDrawer from "@/components/Header/MobileDrawer";
 import Footer from "@/components/Footer/Footer";
 import ConsultationModal from "@/components/Modals/ConsultationModal";
 import Toast from "@/components/UI/Toast";
 import { useCart } from "@/context/CartContext";
-import { blogArticles, blogCategories, BlogArticleFull } from "@/data/blogData";
+import { blogArticles, blogCategories } from "@/data/blogData";
 import { Reveal } from "@/components/UI/Reveal";
 
 export default function BlogListClient() {
@@ -115,9 +104,8 @@ export default function BlogListClient() {
                   >
                     <span>{cat}</span>
                     <span
-                      className={`absolute bottom-0 left-0 right-0 h-0.5 bg-[#ff5d55] origin-left transition-transform duration-300 ease-out ${
-                        isActive ? "scale-x-100" : "scale-x-0"
-                      }`}
+                      className={`absolute bottom-0 left-0 right-0 h-0.5 bg-[#ff5d55] origin-left transition-transform duration-300 ease-out ${isActive ? "scale-x-100" : "scale-x-0"
+                        }`}
                     />
                   </button>
                 );
@@ -146,60 +134,60 @@ export default function BlogListClient() {
                     </div>
                   </div>
 
-                <div className="lg:col-span-5 p-6 sm:p-10 lg:p-12 flex flex-col justify-between space-y-6">
-                  <div className="space-y-4">
-                    <div className="flex items-center gap-3 text-xs text-[#76716d]">
-                      <span className="font-semibold text-[#ff5d55] uppercase tracking-wider">
-                        {featuredArticle.category}
-                      </span>
-                      <span>•</span>
-                      <span className="flex items-center gap-1">
-                        <Clock className="w-3.5 h-3.5" />
-                        {featuredArticle.readTime}
-                      </span>
+                  <div className="lg:col-span-5 p-6 sm:p-10 lg:p-12 flex flex-col justify-between space-y-6">
+                    <div className="space-y-4">
+                      <div className="flex items-center gap-3 text-xs text-[#76716d]">
+                        <span className="font-semibold text-[#ff5d55] uppercase tracking-wider">
+                          {featuredArticle.category}
+                        </span>
+                        <span>•</span>
+                        <span className="flex items-center gap-1">
+                          <Clock className="w-3.5 h-3.5" />
+                          {featuredArticle.readTime}
+                        </span>
+                      </div>
+
+                      <Link href={`/blog/${featuredArticle.slug}`}>
+                        <h2 className="text-2xl sm:text-3xl font-medium text-[#4a4541] leading-snug group-hover:text-[#ff5d55] transition-colors line-clamp-3">
+                          {featuredArticle.title}
+                        </h2>
+                      </Link>
+
+                      <p className="text-[14px] sm:text-[15px] text-[#76716d] leading-relaxed line-clamp-3 font-normal">
+                        {featuredArticle.excerpt}
+                      </p>
                     </div>
 
-                    <Link href={`/blog/${featuredArticle.slug}`}>
-                      <h2 className="text-2xl sm:text-3xl font-medium text-[#4a4541] leading-snug group-hover:text-[#ff5d55] transition-colors line-clamp-3">
-                        {featuredArticle.title}
-                      </h2>
-                    </Link>
-
-                    <p className="text-[14px] sm:text-[15px] text-[#76716d] leading-relaxed line-clamp-3 font-normal">
-                      {featuredArticle.excerpt}
-                    </p>
-                  </div>
-
-                  <div className="pt-4 border-t border-[#dcd7d0] flex items-center justify-between">
-                    <div className="flex items-center gap-3">
-                      <div className="relative w-10 h-10 rounded-full overflow-hidden bg-stone-200 shrink-0">
-                        <img
-                          src={featuredArticle.author.avatar}
-                          alt={featuredArticle.author.name}
-                          className="w-full h-full object-cover"
-                        />
-                      </div>
-                      <div>
-                        <div className="text-xs font-semibold text-[#4a4541]">
-                          {featuredArticle.author.name}
+                    <div className="pt-4 border-t border-[#dcd7d0] flex items-center justify-between">
+                      <div className="flex items-center gap-3">
+                        <div className="relative w-10 h-10 rounded-full overflow-hidden bg-stone-200 shrink-0">
+                          <img
+                            src={featuredArticle.author.avatar}
+                            alt={featuredArticle.author.name}
+                            className="w-full h-full object-cover"
+                          />
                         </div>
-                        <div className="text-[11px] text-[#76716d]">
-                          {featuredArticle.author.role}
+                        <div>
+                          <div className="text-xs font-semibold text-[#4a4541]">
+                            {featuredArticle.author.name}
+                          </div>
+                          <div className="text-[11px] text-[#76716d]">
+                            {featuredArticle.author.role}
+                          </div>
                         </div>
                       </div>
+
+                      <Link
+                        href={`/blog/${featuredArticle.slug}`}
+                        className="group/link inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-[#ff5d55] hover:text-[#e5473f] transition-colors"
+                      >
+                        <span>Read Story</span>
+                        <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover/link:translate-x-1" />
+                      </Link>
                     </div>
-
-                    <Link
-                      href={`/blog/${featuredArticle.slug}`}
-                      className="group/link inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-[#ff5d55] hover:text-[#e5473f] transition-colors"
-                    >
-                      <span>Read Story</span>
-                      <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover/link:translate-x-1" />
-                    </Link>
                   </div>
                 </div>
               </div>
-            </div>
             </Reveal>
           )}
 

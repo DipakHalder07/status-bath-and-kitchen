@@ -5,16 +5,10 @@ import Image from "next/image";
 import Link from "next/link";
 import {
   Clock,
-  Calendar,
   Share2,
   Check,
-  ArrowLeft,
   ArrowRight,
-  BookOpen,
   Sparkles,
-  Bookmark,
-  Heart,
-  ChevronRight,
   MessageCircle,
   HelpCircle,
 } from "lucide-react";

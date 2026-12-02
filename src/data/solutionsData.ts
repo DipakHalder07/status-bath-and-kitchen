@@ -1,11 +1,11 @@
-export interface ShowcaseCard {
+interface ShowcaseCard {
   id: string;
   title: string;
   description?: string;
   image: string;
 }
 
-export interface SolutionSection {
+interface SolutionSection {
   tab: string;
   title: string;
   subtitle: string;

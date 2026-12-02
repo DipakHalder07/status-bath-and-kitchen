@@ -119,10 +119,6 @@ function ProductsPageContent() {
       <Navbar
         forceSolid={true}
         onMobileMenuToggle={() => setIsMobileMenuOpen(true)}
-        onCategorySelect={(cat) => {
-          setSelectedTab(resolveCategoryTab(cat));
-          setSearchQuery("");
-        }}
       />
 
       <MobileDrawer
@@ -195,17 +191,15 @@ function ProductsPageContent() {
                       setSelectedTab(tab);
                       setSearchQuery("");
                     }}
-                    className={`relative px-4 sm:px-6 py-3 text-[13px] font-medium whitespace-nowrap transition-colors duration-200 cursor-pointer ${
-                      isActive
+                    className={`relative px-4 sm:px-6 py-3 text-[13px] font-medium whitespace-nowrap transition-colors duration-200 cursor-pointer ${isActive
                         ? "bg-[#f5f0ea] text-[#4a4541] font-semibold"
                         : "bg-white text-[#76716d] hover:bg-[#faf8f5] hover:text-[#4a4541]"
-                    }`}
+                      }`}
                   >
                     <span>{tab}</span>
                     <span
-                      className={`absolute bottom-0 left-0 right-0 h-0.5 bg-[#ff5d55] origin-left transition-transform duration-300 ease-out ${
-                        isActive ? "scale-x-100" : "scale-x-0"
-                      }`}
+                      className={`absolute bottom-0 left-0 right-0 h-0.5 bg-[#ff5d55] origin-left transition-transform duration-300 ease-out ${isActive ? "scale-x-100" : "scale-x-0"
+                        }`}
                     />
                   </button>
                 );
