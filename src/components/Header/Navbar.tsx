@@ -4,6 +4,8 @@ import React, { useState, useRef, useEffect, useMemo } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
+import gsap from "gsap";
+import { useGSAP } from "@gsap/react";
 import {
   Search,
   Mic,
@@ -18,6 +20,10 @@ import {
 import { useCart } from "@/context/CartContext";
 import { siteBrand } from "@/data/statusData";
 import { searchSite, SEARCH_TYPE_LABELS, POPULAR_SEARCHES } from "@/lib/search";
+
+gsap.registerPlugin(useGSAP);
+
+const prefersReducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 // Minimal typing for the browser Web Speech API (not in every TS DOM lib)
 interface SpeechRecognitionLike {
@@ -51,13 +57,91 @@ export default function Navbar({
   const router = useRouter();
   const [searchQuery, setSearchQuery] = useState("");
   const [isSearchOpen, setIsSearchOpen] = useState(false);
+  // Keeps the panel rendered until its closing animation has finished
+  const [isSearchMounted, setIsSearchMounted] = useState(false);
+  if (isSearchOpen && !isSearchMounted) setIsSearchMounted(true);
   const [isListening, setIsListening] = useState(false);
   const [activeIndex, setActiveIndex] = useState(-1);
 
   const searchRef = useRef<HTMLDivElement>(null);
+  const searchButtonRef = useRef<HTMLButtonElement>(null);
+  const searchPanelRef = useRef<HTMLDivElement>(null);
+  const searchInputRef = useRef<HTMLInputElement>(null);
   const recognitionRef = useRef<SpeechRecognitionLike | null>(null);
 
   const liveResults = useMemo(() => searchSite(searchQuery, 8), [searchQuery]);
+  const searchView = !searchQuery.trim() ? "popular" : liveResults.length > 0 ? "results" : "empty";
+
+  // Search panel open/close + search/close icon swap.
+  // Animates opacity rather than autoAlpha: visibility:hidden would drop the input's focus.
+  useGSAP(
+    () => {
+      const panel = searchPanelRef.current;
+      if (!panel) return;
+      const reduce = prefersReducedMotion();
+
+      gsap.to("[data-search-icon='open']", {
+        opacity: isSearchOpen ? 0 : 1,
+        rotate: isSearchOpen ? 90 : 0,
+        scale: isSearchOpen ? 0.4 : 1,
+        duration: reduce ? 0 : 0.35,
+        ease: "power3.out",
+        overwrite: true,
+      });
+      gsap.to("[data-search-icon='close']", {
+        opacity: isSearchOpen ? 1 : 0,
+        rotate: isSearchOpen ? 0 : -90,
+        scale: isSearchOpen ? 1 : 0.4,
+        duration: reduce ? 0 : 0.35,
+        ease: "power3.out",
+        overwrite: true,
+      });
+
+      if (isSearchOpen) {
+        searchInputRef.current?.focus({ preventScroll: true });
+        gsap.fromTo(
+          panel,
+          { opacity: 0, y: -14, scale: 0.94, transformOrigin: "top right" },
+          { opacity: 1, y: 0, scale: 1, duration: reduce ? 0 : 0.5, ease: "expo.out", overwrite: true }
+        );
+      } else {
+        gsap.to(panel, {
+          opacity: 0,
+          y: -10,
+          scale: 0.96,
+          duration: reduce ? 0 : 0.2,
+          ease: "power2.in",
+          overwrite: true,
+          onComplete: () => setIsSearchMounted(false),
+        });
+      }
+    },
+    { dependencies: [isSearchOpen], scope: searchRef }
+  );
+
+  // Stagger the chips in when the panel opens or its view changes. The results list animates as
+  // one block, because its rows reorder while typing and would be caught mid-stagger.
+  useGSAP(
+    () => {
+      if (!isSearchOpen || !searchPanelRef.current || prefersReducedMotion()) return;
+      const items = gsap.utils.toArray<HTMLElement>("[data-search-item]", searchPanelRef.current);
+      if (!items.length) return;
+      gsap.fromTo(
+        items,
+        { opacity: 0, y: 10 },
+        {
+          opacity: 1,
+          y: 0,
+          duration: 0.4,
+          ease: "power3.out",
+          stagger: 0.03,
+          overwrite: true,
+          clearProps: "opacity,transform",
+        }
+      );
+    },
+    { dependencies: [isSearchOpen, searchView], scope: searchRef }
+  );
 
   // Scroll detection for sticky header & transparent hero overlay
   useEffect(() => {
@@ -175,6 +259,7 @@ export default function Navbar({
       setActiveIndex((i) => (liveResults.length ? (i <= 0 ? liveResults.length - 1 : i - 1) : -1));
     } else if (e.key === "Escape") {
       setIsSearchOpen(false);
+      searchButtonRef.current?.focus();
       setActiveIndex(-1);
     }
   };
@@ -278,23 +363,39 @@ export default function Navbar({
             {/* Search Icon Trigger */}
             <div className="relative" ref={searchRef}>
               <button
+                ref={searchButtonRef}
+                type="button"
                 onClick={() => setIsSearchOpen(!isSearchOpen)}
+                aria-expanded={isSearchOpen}
                 className={`p-2 rounded-full transition-all duration-200 hover:scale-105 active:scale-95 cursor-pointer ${
                   isHeaderSolid
                     ? "text-gray-700 hover:text-[#ff5d55] hover:bg-gray-100"
                     : "text-white hover:text-white hover:bg-white/15"
                 }`}
-                aria-label="Open Search"
+                aria-label={isSearchOpen ? "Close Search" : "Open Search"}
               >
-                <Search className="w-5 h-5" />
+                <span className="relative block w-5 h-5">
+                  <span data-search-icon="open" className="absolute inset-0">
+                    <Search className="w-5 h-5" />
+                  </span>
+                  <span data-search-icon="close" className="absolute inset-0 opacity-0">
+                    <X className="w-5 h-5" />
+                  </span>
+                </span>
               </button>
 
               {/* Expandable Search Overlay / Modal */}
-              {isSearchOpen && (
-                <div className="fixed inset-x-3 top-20 sm:inset-auto sm:right-0 sm:top-full sm:mt-2 w-auto sm:w-[480px] bg-white text-gray-900 rounded-2xl shadow-2xl border border-gray-100 p-4 z-50 animate-in fade-in slide-in-from-top-2 duration-200">
+              {isSearchMounted && (
+                <div
+                  ref={searchPanelRef}
+                  className={`fixed inset-x-3 top-20 sm:absolute sm:inset-auto sm:right-0 sm:top-full sm:mt-2 w-auto sm:w-[480px] bg-white text-gray-900 rounded-2xl shadow-2xl border border-gray-100 p-4 z-50 ${
+                    isSearchOpen ? "" : "pointer-events-none"
+                  }`}
+                >
                   <form onSubmit={handleSearchFormSubmit} className="relative w-full">
                     <div className="relative flex items-center">
                       <input
+                        ref={searchInputRef}
                         type="search"
                         enterKeyHint="search"
                         value={searchQuery}
@@ -309,8 +410,7 @@ export default function Navbar({
                         aria-activedescendant={activeIndex >= 0 ? `navbar-search-${activeIndex}` : undefined}
                         aria-label="Search the site"
                         placeholder="What are you looking for? (e.g. Kitchens, Wardrobes, Windows...)"
-                        autoFocus
-                        className="w-full bg-gray-50 text-gray-900 text-sm pl-10 pr-20 py-2.5 rounded-full border border-gray-200 focus:border-[#ff5d55] focus:bg-white focus:outline-hidden"
+                        className="w-full bg-gray-50 text-gray-900 text-sm pl-10 pr-20 py-2.5 rounded-full border border-gray-200 focus:border-[#ff5d55] focus:bg-white focus:outline-hidden [&::-webkit-search-cancel-button]:hidden"
                       />
                       <Search className="w-4 h-4 text-gray-400 absolute left-3.5 pointer-events-none" />
 
@@ -361,6 +461,7 @@ export default function Navbar({
                         <>
                           <ul
                             id="navbar-search-results"
+                            data-search-item
                             role="listbox"
                             className="max-h-[55vh] overflow-y-auto -mx-1"
                           >
@@ -422,6 +523,7 @@ export default function Navbar({
                             {POPULAR_SEARCHES.slice(0, 4).map((term) => (
                               <button
                                 key={term}
+                                data-search-item
                                 type="button"
                                 onClick={() => goToSearch(term)}
                                 className="px-3 py-1 bg-gray-100 hover:bg-red-50 hover:text-[#ff5d55] text-xs text-gray-700 rounded-full transition-colors capitalize cursor-pointer"
@@ -443,6 +545,7 @@ export default function Navbar({
                         {POPULAR_SEARCHES.map((term) => (
                           <button
                             key={term}
+                            data-search-item
                             type="button"
                             onClick={() => {
                               setSearchQuery(term);

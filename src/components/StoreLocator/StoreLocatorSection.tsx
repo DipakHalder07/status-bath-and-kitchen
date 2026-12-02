@@ -24,12 +24,12 @@ export default function StoreLocatorSection() {
           <div className="group relative rounded-md sm:rounded-lg overflow-hidden shadow-sm min-h-[440px] xl:aspect-[21/9] flex items-center justify-end p-6 sm:p-12 lg:p-16">
             {/* Background Image */}
             <picture className="absolute inset-0 w-full h-full">
-              <source media="(max-width: 640px)" srcSet="/images/site/studio-mobile.jpg" />
-              <source media="(min-width: 641px)" srcSet="/images/site/studio.jpg" />
+              <source media="(max-width: 640px)" srcSet="/images/site/experience-studio-mobile.webp" />
+              <source media="(min-width: 641px)" srcSet="/images/site/experience-studio.webp" />
               <img
-                src="/images/site/studio.jpg"
-                alt="Open-plan living room and kitchen with large glass doors"
-                className="w-full h-full object-cover transition-transform duration-1000 ease-out group-hover:scale-[1.03]"
+                src="/images/site/experience-studio.webp"
+                alt="Modular kitchen display at Status Bath and Kitchen Experience Studio in Siliguri"
+                className="w-full h-full object-cover object-[50%_46%] transition-transform duration-1000 ease-out group-hover:scale-[1.03]"
                 loading="lazy"
               />
             </picture>
