@@ -265,27 +265,30 @@ export default function Navbar({
 
   return (
     <header
-      className={`status-navbar fixed top-0 left-0 w-full z-50 transition-all duration-300 ${isHeaderSolid
+      className={`status-navbar fixed top-0 left-0 w-full z-50 transition-all duration-300 ${
+        isHeaderSolid
           ? "bg-white text-gray-900 shadow-md border-b border-gray-100"
           : "bg-gradient-to-b from-black/70 via-black/30 to-transparent text-white"
-        }`}
+      }`}
     >
       {/* 1. TOP UTILITY BAR (Hidden on mobile; hides cleanly on scroll) */}
       <div
         aria-hidden={isScrolled}
-        className={`hidden sm:block w-full text-xs overflow-hidden transition-[max-height,opacity,border-color] duration-300 ease-out border-b ${isScrolled
+        className={`hidden sm:block w-full text-xs overflow-hidden transition-[max-height,opacity,border-color] duration-300 ease-out border-b ${
+          isScrolled
             ? "max-h-0 opacity-0 border-transparent pointer-events-none"
             : isHeaderSolid
               ? "max-h-10 opacity-100 border-gray-100/80 bg-gray-50/80 text-gray-700"
               : "max-h-10 opacity-100 border-white/10 text-white/90"
-          }`}
+        }`}
       >
         <div className="status-container max-w-[1440px] mx-auto px-5 sm:px-10 lg:px-20 h-8 sm:h-9 flex items-center justify-between">
           {/* Left: Studio Call Number */}
           <a
             href={siteBrand.phoneHref || "tel:+919832095793"}
-            className={`flex items-center space-x-1.5 font-medium transition-colors ${isHeaderSolid ? "text-gray-700 hover:text-[#ff5d55]" : "text-white hover:text-white/90"
-              }`}
+            className={`flex items-center space-x-1.5 font-medium transition-colors ${
+              isHeaderSolid ? "text-gray-700 hover:text-[#ff5d55]" : "text-white hover:text-white/90"
+            }`}
           >
             <Phone className="w-3.5 h-3.5" />
             <span>{siteBrand.phone}</span>
@@ -296,24 +299,27 @@ export default function Navbar({
             <button
               type="button"
               onClick={() => openConsultation("Design Consultation")}
-              className={`hidden sm:flex items-center space-x-1.5 transition-colors cursor-pointer ${isHeaderSolid ? "text-gray-600 hover:text-[#ff5d55]" : "text-white/85 hover:text-white"
-                }`}
+              className={`hidden sm:flex items-center space-x-1.5 transition-colors cursor-pointer ${
+                isHeaderSolid ? "text-gray-600 hover:text-[#ff5d55]" : "text-white/85 hover:text-white"
+              }`}
             >
               <CalendarCheck className="w-3.5 h-3.5" />
               <span>Book a consultation</span>
             </button>
             <Link
               href="/contact"
-              className={`flex items-center space-x-1.5 transition-colors ${isHeaderSolid ? "text-gray-600 hover:text-[#ff5d55]" : "text-white/85 hover:text-white"
-                }`}
+              className={`flex items-center space-x-1.5 transition-colors ${
+                isHeaderSolid ? "text-gray-600 hover:text-[#ff5d55]" : "text-white/85 hover:text-white"
+              }`}
             >
               <MapPin className="w-3.5 h-3.5" />
               <span>Visit our studio</span>
             </Link>
             <Link
               href="/contact"
-              className={`hidden md:flex items-center space-x-1.5 transition-colors ${isHeaderSolid ? "text-gray-600 hover:text-[#ff5d55]" : "text-white/85 hover:text-white"
-                }`}
+              className={`hidden md:flex items-center space-x-1.5 transition-colors ${
+                isHeaderSolid ? "text-gray-600 hover:text-[#ff5d55]" : "text-white/85 hover:text-white"
+              }`}
             >
               <Phone className="w-3.5 h-3.5" />
               <span>Contact us</span>
@@ -324,16 +330,18 @@ export default function Navbar({
 
       {/* 2. MAIN LOGO & ACTIONS BAR */}
       <div
-        className={`max-w-[1440px] mx-auto px-5 sm:px-10 lg:px-20 transition-[padding] duration-300 ${isScrolled ? "pt-2.5 sm:pt-3 pb-2" : "pt-4 sm:pt-5 pb-2.5 sm:pb-3"
-          }`}
+        className={`max-w-[1440px] mx-auto px-5 sm:px-10 lg:px-20 transition-[padding] duration-300 ${
+          isScrolled ? "pt-2.5 sm:pt-3 pb-2" : "pt-4 sm:pt-5 pb-2.5 sm:pb-3"
+        }`}
       >
         <div className="flex items-center justify-between relative">
           {/* Mobile Menu Icon (Mobile Only) */}
           <div className="flex items-center">
             <button
               onClick={onMobileMenuToggle}
-              className={`lg:hidden p-1.5 rounded-md transition-colors ${isHeaderSolid ? "text-gray-800 hover:text-[#ff5d55]" : "text-white"
-                }`}
+              className={`lg:hidden p-1.5 rounded-md transition-colors ${
+                isHeaderSolid ? "text-gray-800 hover:text-[#ff5d55]" : "text-white"
+              }`}
               aria-label="Toggle Navigation"
             >
               <Menu className="w-6 h-6" />
@@ -365,10 +373,11 @@ export default function Navbar({
                 type="button"
                 onClick={() => setIsSearchOpen(!isSearchOpen)}
                 aria-expanded={isSearchOpen}
-                className={`p-2 rounded-full transition-all duration-200 hover:scale-105 active:scale-95 cursor-pointer ${isHeaderSolid
+                className={`p-2 rounded-full transition-all duration-200 hover:scale-105 active:scale-95 cursor-pointer ${
+                  isHeaderSolid
                     ? "text-gray-700 hover:text-[#ff5d55] hover:bg-gray-100"
                     : "text-white hover:text-white hover:bg-white/15"
-                  }`}
+                }`}
                 aria-label={isSearchOpen ? "Close Search" : "Open Search"}
               >
                 <span className="relative block w-5 h-5">
@@ -385,8 +394,9 @@ export default function Navbar({
               {isSearchMounted && (
                 <div
                   ref={searchPanelRef}
-                  className={`fixed inset-x-3 top-20 sm:absolute sm:inset-auto sm:right-0 sm:top-full sm:mt-2 w-auto sm:w-[480px] bg-white text-gray-900 rounded-2xl shadow-2xl border border-gray-100 p-4 z-50 ${isSearchOpen ? "" : "pointer-events-none"
-                    }`}
+                  className={`fixed inset-x-3 top-20 sm:absolute sm:inset-auto sm:right-0 sm:top-full sm:mt-2 w-auto sm:w-[480px] bg-white text-gray-900 rounded-2xl shadow-2xl border border-gray-100 p-4 z-50 ${
+                    isSearchOpen ? "" : "pointer-events-none"
+                  }`}
                 >
                   <form onSubmit={handleSearchFormSubmit} className="relative w-full">
                     <div className="relative flex items-center">
@@ -429,10 +439,11 @@ export default function Navbar({
                           onClick={handleVoiceSearch}
                           title={isListening ? "Stop listening" : "Voice Search"}
                           aria-label={isListening ? "Stop listening" : "Voice Search"}
-                          className={`p-1.5 rounded-full ${isListening
+                          className={`p-1.5 rounded-full ${
+                            isListening
                               ? "text-white bg-[#ff5d55] animate-pulse"
                               : "text-gray-500 hover:text-[#ff5d55]"
-                            }`}
+                          }`}
                         >
                           <Mic className="w-4 h-4" />
                         </button>
@@ -475,8 +486,9 @@ export default function Navbar({
                                     setSearchQuery("");
                                   }}
                                   onMouseEnter={() => setActiveIndex(i)}
-                                  className={`flex items-center gap-3 px-2 py-2 rounded-xl transition-colors ${i === activeIndex ? "bg-red-50" : "hover:bg-gray-50"
-                                    }`}
+                                  className={`flex items-center gap-3 px-2 py-2 rounded-xl transition-colors ${
+                                    i === activeIndex ? "bg-red-50" : "hover:bg-gray-50"
+                                  }`}
                                 >
                                   <div className="relative w-11 h-11 shrink-0 rounded-lg overflow-hidden bg-gray-100">
                                     {r.image ? (
@@ -562,8 +574,9 @@ export default function Navbar({
 
       {/* 3. CATEGORIES NAVIGATION BAR (Submenu) */}
       <div
-        className={`hidden lg:block w-full border-t transition-colors ${isHeaderSolid ? "border-gray-100" : "border-white/15"
-          }`}
+        className={`hidden lg:block w-full border-t transition-colors ${
+          isHeaderSolid ? "border-gray-100" : "border-white/15"
+        }`}
       >
         <div className="max-w-[1440px] mx-auto px-5 sm:px-10 lg:px-20">
           <ul className="flex items-center justify-center space-x-6 xl:space-x-8 text-[13px] font-medium py-2.5 whitespace-nowrap">
@@ -571,14 +584,15 @@ export default function Navbar({
               <Link
                 href="/"
                 data-active={pathname === "/" ? "true" : "false"}
-                className={`sbk-nav-link transition-colors py-1 cursor-pointer ${pathname === "/"
+                className={`sbk-nav-link transition-colors py-1 cursor-pointer ${
+                  pathname === "/"
                     ? isHeaderSolid
                       ? "text-[#ff5d55] font-semibold"
                       : "text-white font-semibold"
                     : isHeaderSolid
                       ? "text-gray-800 hover:text-[#ff5d55]"
                       : "text-white/90 hover:text-white"
-                  }`}
+                }`}
               >
                 Home
               </Link>
@@ -587,14 +601,15 @@ export default function Navbar({
               <Link
                 href="/products"
                 data-active={pathname === "/products" || pathname === "/all-products" ? "true" : "false"}
-                className={`sbk-nav-link transition-colors py-1 cursor-pointer ${pathname === "/products" || pathname === "/all-products"
+                className={`sbk-nav-link transition-colors py-1 cursor-pointer ${
+                  pathname === "/products" || pathname === "/all-products"
                     ? isHeaderSolid
                       ? "text-[#ff5d55] font-semibold"
                       : "text-white font-semibold"
                     : isHeaderSolid
                       ? "text-gray-800 hover:text-[#ff5d55]"
                       : "text-white/90 hover:text-white"
-                  }`}
+                }`}
               >
                 All Products
               </Link>
@@ -603,14 +618,15 @@ export default function Navbar({
               <Link
                 href="/gallery"
                 data-active={pathname === "/gallery" ? "true" : "false"}
-                className={`sbk-nav-link transition-colors py-1 cursor-pointer ${pathname === "/gallery"
+                className={`sbk-nav-link transition-colors py-1 cursor-pointer ${
+                  pathname === "/gallery"
                     ? isHeaderSolid
                       ? "text-[#ff5d55] font-semibold"
                       : "text-white font-semibold"
                     : isHeaderSolid
                       ? "text-gray-800 hover:text-[#ff5d55]"
                       : "text-white/90 hover:text-white"
-                  }`}
+                }`}
               >
                 Gallery
               </Link>
@@ -619,14 +635,15 @@ export default function Navbar({
               <Link
                 href="/about"
                 data-active={pathname === "/about" || pathname === "/about-us" ? "true" : "false"}
-                className={`sbk-nav-link transition-colors py-1 cursor-pointer ${pathname === "/about" || pathname === "/about-us"
+                className={`sbk-nav-link transition-colors py-1 cursor-pointer ${
+                  pathname === "/about" || pathname === "/about-us"
                     ? isHeaderSolid
                       ? "text-[#ff5d55] font-semibold"
                       : "text-white font-semibold"
                     : isHeaderSolid
                       ? "text-gray-800 hover:text-[#ff5d55]"
                       : "text-white/90 hover:text-white"
-                  }`}
+                }`}
               >
                 About
               </Link>

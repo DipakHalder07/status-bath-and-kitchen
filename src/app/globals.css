@@ -38,7 +38,6 @@ body {
 
 /* Base Headings & Elements inside @layer base so utility classes always take precedence */
 @layer base {
-
   h1,
   h2,
   h3,
@@ -270,7 +269,6 @@ body {
   from {
     transform: translate3d(0, 0, 0) scale(1);
   }
-
   to {
     transform: translate3d(0, -24%, 0) scale(0.9);
   }
@@ -280,7 +278,6 @@ body {
   from {
     transform: translate3d(0, 100%, 0) scale(1.06);
   }
-
   to {
     transform: translate3d(0, 0, 0) scale(1);
   }
@@ -290,7 +287,6 @@ body {
   from {
     opacity: 0;
   }
-
   to {
     opacity: 0.46;
   }
@@ -366,9 +362,9 @@ body {
 @keyframes sbkEnter {
   from {
     opacity: var(--sbk-enter-opacity, 1);
-    transform: translate3d(var(--sbk-enter-x, 0px), var(--sbk-enter-y, 0px), 0) scale(var(--sbk-enter-scale, 1));
+    transform: translate3d(var(--sbk-enter-x, 0px), var(--sbk-enter-y, 0px), 0)
+      scale(var(--sbk-enter-scale, 1));
   }
-
   to {
     opacity: 1;
     transform: translate3d(0, 0, 0) scale(1);
@@ -471,52 +467,25 @@ body {
     opacity: 0;
     transform: translate3d(0, 16px, 0);
   }
-
   to {
     opacity: 1;
     transform: translate3d(0, 0, 0);
   }
 }
 
-.sbk-stagger>* {
+.sbk-stagger > * {
   animation: sbkRiseIn 0.5s var(--ease-out-expo) both;
 }
 
-.sbk-stagger>*:nth-child(1) {
-  animation-delay: 0ms;
-}
-
-.sbk-stagger>*:nth-child(2) {
-  animation-delay: 45ms;
-}
-
-.sbk-stagger>*:nth-child(3) {
-  animation-delay: 90ms;
-}
-
-.sbk-stagger>*:nth-child(4) {
-  animation-delay: 135ms;
-}
-
-.sbk-stagger>*:nth-child(5) {
-  animation-delay: 180ms;
-}
-
-.sbk-stagger>*:nth-child(6) {
-  animation-delay: 225ms;
-}
-
-.sbk-stagger>*:nth-child(7) {
-  animation-delay: 270ms;
-}
-
-.sbk-stagger>*:nth-child(8) {
-  animation-delay: 315ms;
-}
-
-.sbk-stagger>*:nth-child(n + 9) {
-  animation-delay: 350ms;
-}
+.sbk-stagger > *:nth-child(1) { animation-delay: 0ms; }
+.sbk-stagger > *:nth-child(2) { animation-delay: 45ms; }
+.sbk-stagger > *:nth-child(3) { animation-delay: 90ms; }
+.sbk-stagger > *:nth-child(4) { animation-delay: 135ms; }
+.sbk-stagger > *:nth-child(5) { animation-delay: 180ms; }
+.sbk-stagger > *:nth-child(6) { animation-delay: 225ms; }
+.sbk-stagger > *:nth-child(7) { animation-delay: 270ms; }
+.sbk-stagger > *:nth-child(8) { animation-delay: 315ms; }
+.sbk-stagger > *:nth-child(n + 9) { animation-delay: 350ms; }
 
 /* Hero staggered slide text & progress fill */
 @keyframes sbkHeroTextIn {
@@ -524,7 +493,6 @@ body {
     opacity: 0;
     transform: translate3d(0, 14px, 0);
   }
-
   to {
     opacity: 1;
     transform: translate3d(0, 0, 0);
@@ -547,7 +515,6 @@ body {
   from {
     transform: scaleX(0);
   }
-
   to {
     transform: scaleX(1);
   }
@@ -606,7 +573,7 @@ body {
   }
 
   .sbk-reveal,
-  .sbk-stagger>*,
+  .sbk-stagger > *,
   .sbk-route-exit,
   .sbk-route-dim,
   .sbk-route-sheet--entering,
@@ -699,12 +666,14 @@ body {
   inset: -1px;
   padding: 1.5px;
   border-radius: inherit;
-  background: conic-gradient(from var(--sbk-border-angle),
-      rgba(255, 93, 85, 0.14) 0deg,
-      #ff5d55 68deg,
-      #e3c19d 125deg,
-      rgba(255, 93, 85, 0.12) 195deg,
-      rgba(255, 93, 85, 0.12) 360deg);
+  background: conic-gradient(
+    from var(--sbk-border-angle),
+    rgba(255, 93, 85, 0.14) 0deg,
+    #ff5d55 68deg,
+    #e3c19d 125deg,
+    rgba(255, 93, 85, 0.12) 195deg,
+    rgba(255, 93, 85, 0.12) 360deg
+  );
   -webkit-mask:
     linear-gradient(#000 0 0) content-box,
     linear-gradient(#000 0 0);
