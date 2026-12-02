@@ -3,12 +3,17 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { allProductsCatalog, getProductById } from "@/data/productsData";
 import ProductDetailClient from "./ProductDetailClient";
+import {
+  SITE_URL,
+  BRAND_NAME,
+  LOCAL_GEO_META,
+  buildBreadcrumbJsonLd,
+  sanitizeJsonLd,
+} from "@/lib/seo";
 
 interface PageProps {
   params: Promise<{ id: string }>;
 }
-
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://statusbathkitchen.com";
 
 export async function generateStaticParams() {
   return allProductsCatalog.map((p) => ({
@@ -33,13 +38,23 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const title = product.name;
   const description =
     product.description ||
-    `Explore ${product.name} at Status Bath & Kitchen. Custom modular craftsmanship with 10-year warranty, expert showroom consultation, and certified installation.`;
-  const canonicalUrl = `${siteUrl}/products/${product.id}`;
-  const imageUrl = product.image.startsWith("http") ? product.image : `${siteUrl}${product.image}`;
+    `Explore ${product.name} at Status Bath and Kitchen on Sevoke Road, Siliguri. Custom modular craftsmanship with expert showroom consultation and certified installation across North Bengal.`;
+  const canonicalUrl = `${SITE_URL}/products/${product.id}`;
+  const imageUrl = product.image.startsWith("http")
+    ? product.image
+    : `${SITE_URL}${product.image}`;
 
   return {
     title,
     description,
+    keywords: [
+      product.name,
+      product.category,
+      ...(product.finish ? [product.finish] : []),
+      `${product.category} Siliguri`,
+      BRAND_NAME,
+      "North Bengal",
+    ],
     alternates: {
       canonical: canonicalUrl,
     },
@@ -47,21 +62,19 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       type: "website",
       locale: "en_IN",
       url: canonicalUrl,
-      siteName: "Status Bath and Kitchen",
-      title: `${product.name} | Status Bath and Kitchen`,
+      siteName: BRAND_NAME,
+      title: `${product.name} | ${BRAND_NAME}`,
       description,
       images: [
         {
           url: imageUrl,
-          width: 1200,
-          height: 800,
           alt: product.name,
         },
       ],
     },
     twitter: {
       card: "summary_large_image",
-      title,
+      title: `${product.name} | ${BRAND_NAME}`,
       description,
       images: [imageUrl],
     },
@@ -69,6 +82,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       index: true,
       follow: true,
     },
+    other: LOCAL_GEO_META,
   };
 }
 
@@ -80,72 +94,55 @@ export default async function ProductDetailPage({ params }: PageProps) {
     notFound();
   }
 
-  const imageUrl = product.image.startsWith("http") ? product.image : `${siteUrl}${product.image}`;
-  const productUrl = `${siteUrl}/products/${product.id}`;
+  const imageUrl = product.image.startsWith("http")
+    ? product.image
+    : `${SITE_URL}${product.image}`;
+  const productUrl = `${SITE_URL}/products/${product.id}`;
 
   const jsonLdProduct = {
     "@context": "https://schema.org",
     "@type": "Product",
-    "name": product.name,
-    "image": imageUrl,
-    "description": product.description,
-    "category": product.category,
-    "brand": {
+    "@id": `${productUrl}#product`,
+    name: product.name,
+    image: imageUrl,
+    description: product.description,
+    category: product.category,
+    brand: {
       "@type": "Brand",
-      "name": "Status Bath and Kitchen",
+      name: BRAND_NAME,
     },
-    "offers": {
+    offers: {
       "@type": "Offer",
-      "url": productUrl,
-      "priceCurrency": "INR",
-      "availability": "https://schema.org/InStoreOnly",
-      "seller": {
+      url: productUrl,
+      priceCurrency: "INR",
+      availability: "https://schema.org/InStoreOnly",
+      seller: {
         "@type": "HomeGoodsStore",
-        "name": "Status Bath and Kitchen",
+        "@id": `${SITE_URL}/#store`,
+        name: BRAND_NAME,
       },
     },
   };
 
-  const jsonLdBreadcrumb = {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    "itemListElement": [
-      {
-        "@type": "ListItem",
-        "position": 1,
-        "name": "Home",
-        "item": siteUrl,
-      },
-      {
-        "@type": "ListItem",
-        "position": 2,
-        "name": "Products",
-        "item": `${siteUrl}/products`,
-      },
-      {
-        "@type": "ListItem",
-        "position": 3,
-        "name": product.category,
-        "item": `${siteUrl}/products?category=${encodeURIComponent(product.category)}`,
-      },
-      {
-        "@type": "ListItem",
-        "position": 4,
-        "name": product.name,
-        "item": productUrl,
-      },
-    ],
-  };
+  const jsonLdBreadcrumb = buildBreadcrumbJsonLd([
+    { name: "Home", item: SITE_URL },
+    { name: "Products", item: `${SITE_URL}/products` },
+    {
+      name: product.category,
+      item: `${SITE_URL}/products?category=${encodeURIComponent(product.category)}`,
+    },
+    { name: product.name, item: productUrl },
+  ]);
 
   return (
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdProduct) }}
+        dangerouslySetInnerHTML={{ __html: sanitizeJsonLd(jsonLdProduct) }}
       />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdBreadcrumb) }}
+        dangerouslySetInnerHTML={{ __html: sanitizeJsonLd(jsonLdBreadcrumb) }}
       />
       <ProductDetailClient product={product} />
     </>

@@ -1,14 +1,16 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useMemo, useState } from "react";
 import { ChevronDown } from "lucide-react";
 import { liveFaqs } from "@/data/statusData";
 import { useCart } from "@/context/CartContext";
 import { Reveal } from "@/components/UI/Reveal";
+import { buildFaqJsonLd, sanitizeJsonLd } from "@/lib/seo";
 
 export default function FaqAccordion() {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
   const { openConsultation } = useCart();
+  const faqJsonLd = useMemo(() => buildFaqJsonLd(liveFaqs), []);
 
   const toggle = (idx: number) => {
     setOpenIndex(openIndex === idx ? null : idx);
@@ -16,6 +18,10 @@ export default function FaqAccordion() {
 
   return (
     <section id="faqs" className="status-section relative overflow-hidden py-12 sm:py-16 lg:py-[76px] sbk-surface-sand border-t border-[#e7dfd5]">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: sanitizeJsonLd(faqJsonLd) }}
+      />
       {/* Architectural blueprint texture & warm studio gradient glow */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 sbk-pattern-grid opacity-85" />
       <div aria-hidden="true" className="pointer-events-none absolute -top-24 left-1/3 w-[520px] h-[280px] rounded-full bg-white/55 blur-3xl" />
