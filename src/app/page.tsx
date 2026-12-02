@@ -10,6 +10,7 @@ import DealsBanner from "@/components/Promo/DealsBanner";
 import StoreLocatorSection from "@/components/StoreLocator/StoreLocatorSection";
 import ProjectGallery from "@/components/Projects/ProjectGallery";
 import CareServices from "@/components/Services/CareServices";
+import ClientTestimonials from "@/components/Testimonials/ClientTestimonials";
 import BrandsSection from "@/components/Brands/BrandsSection";
 import FaqAccordion from "@/components/FAQ/FaqAccordion";
 import Footer from "@/components/Footer/Footer";
@@ -76,10 +77,13 @@ export default function Home() {
         {/* 8. Our services */}
         <CareServices />
 
-        {/* 9. Brands we work with */}
+        {/* 9. Verified client video testimonials */}
+        <ClientTestimonials />
+
+        {/* 10. Brands we work with */}
         <BrandsSection />
 
-        {/* 10. FAQs */}
+        {/* 11. FAQs */}
         <FaqAccordion />
       </main>
 
