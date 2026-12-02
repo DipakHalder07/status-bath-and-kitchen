@@ -2,10 +2,10 @@
   "brand": {
     "name": "Status Bath and Kitchen",
     "shortName": "Status",
-    "tagline": "Modular Kitchens • WAW Aluminium Windows • Ambiiance uPVC Windows • Wardrobes • Glass Railings • Appliances • Insect Blinds",
+    "tagline": "Modular Kitchens • WAW System Aluminium Windows • Ambiiance uPVC Windows • Wardrobes • Glass Railings • Appliances • Insect Blinds",
     "whiteLogo": "/images/status-kw-logo-white.webp",
     "colorLogo": "/images/status-kw-logo-dark.webp",
-    "favicon": "/images/status-kw-icon.png",
+    "favicon": "/images/status-kw-icon-orange.png",
     "phone": "+91 98320 95793",
     "phoneHref": "tel:+919832095793",
     "email": "contact@statusbathkitchen.com",
@@ -25,7 +25,7 @@
     {
       "id": "kitchens",
       "title": "Modular Kitchens, Made for You",
-      "subtitle": "Modular kitchens, WAW aluminium & Ambiiance uPVC windows, wardrobes, glass railings, appliances and insect blinds — designed, supplied and installed by one team",
+      "subtitle": "Modular kitchens, WAW System Aluminium & Ambiiance uPVC windows, wardrobes, glass railings, appliances and insect blinds — designed, supplied and installed by one team",
       "desktopImg": "/images/hero-kitchen-couple.webp",
       "mobileImg": "/images/hero-kitchen-couple-mobile.webp",
       "link": "#categories",
@@ -35,7 +35,7 @@
     {
       "id": "windows",
       "title": "Precision Windows for Brighter Homes",
-      "subtitle": "WAW aluminium sliding profiles and Ambiiance acoustic uPVC windows custom fitted for tropical weather resistance and effortless views",
+      "subtitle": "WAW System Aluminium sliding profiles and Ambiiance acoustic uPVC windows custom fitted for tropical weather resistance and effortless views",
       "desktopImg": "/images/hero-windows-family.webp",
       "mobileImg": "/images/hero-windows-family-mobile.webp",
       "link": "#categories",
@@ -59,7 +59,7 @@
     },
     {
       "id": "waw-windows",
-      "name": "WAW Aluminium Windows",
+      "name": "WAW System Aluminium Windows",
       "image": "/images/site/cat-waw-casement.jpg",
       "count": "6 systems",
       "featured": [
@@ -68,7 +68,7 @@
         "Slide & Fold Systems",
         "Fix & Movable Louvers",
         "Integrated Venetian Blinds",
-        "Aluminium Safety Grills"
+        "System Aluminium Safety Grills"
       ]
     },
     {
@@ -103,7 +103,7 @@
       "count": "4 systems",
       "featured": [
         "Frameless Spigot Railings",
-        "Aluminium U-Channel Railings",
+        "System Aluminium U-Channel Railings",
         "Staircase Glass Balustrades",
         "Post & Clamp Glass Railings"
       ]
@@ -208,8 +208,8 @@
       "products": [
         {
           "id": "waw-sliding-systems",
-          "name": "WAW Sliding Aluminium Systems",
-          "category": "WAW Aluminium Windows",
+          "name": "WAW System Aluminium Sliding Systems",
+          "category": "WAW System Aluminium Windows",
           "price": 0,
           "mrp": 0,
           "discount": "",
@@ -219,7 +219,7 @@
         {
           "id": "waw-casement-systems",
           "name": "WAW Casement Systems (CW-40 / CW-50)",
-          "category": "WAW Aluminium Windows",
+          "category": "WAW System Aluminium Windows",
           "price": 0,
           "mrp": 0,
           "discount": "",
@@ -229,7 +229,7 @@
         {
           "id": "waw-slide-fold-systems",
           "name": "WAW Slide & Fold Patio Systems",
-          "category": "WAW Aluminium Windows",
+          "category": "WAW System Aluminium Windows",
           "price": 0,
           "mrp": 0,
           "discount": "",
@@ -283,7 +283,7 @@
         },
         {
           "id": "rail-aluminium-u-channel",
-          "name": "Aluminium U-Channel Balustrade",
+          "name": "System Aluminium U-Channel Balustrade",
           "category": "Glass Railings",
           "price": 0,
           "mrp": 0,
@@ -531,7 +531,7 @@
         },
         {
           "id": "pr-sliding",
-          "name": "WAW Slide & Fold Aluminium Frame",
+          "name": "WAW Slide & Fold System Aluminium Frame",
           "price": 0,
           "mrp": 0,
           "x": 52,
@@ -588,7 +588,7 @@
   "promises": [
     {
       "title": "One team, start to finish",
-      "description": "Design, supply and installation for your modular kitchen, WAW aluminium & Ambiiance uPVC windows, wardrobes, glass railings, appliances and insect blinds — with one point of contact throughout."
+      "description": "Design, supply and installation for your modular kitchen, WAW System Aluminium & Ambiiance uPVC windows, wardrobes, glass railings, appliances and insect blinds — with one point of contact throughout."
     },
     {
       "title": "Designed for how you live",
@@ -653,7 +653,7 @@
       "image": "/images/site/kitchen-island.webp"
     },
     {
-      "title": "WAW Aluminium vs Ambiiance uPVC: Picking the Right Window System",
+      "title": "WAW System Aluminium vs Ambiiance uPVC: Picking the Right Window System",
       "category": "Window Guide",
       "readTime": "4 min read",
       "image": "/images/site/cat-waw-casement.jpg"
@@ -873,7 +873,7 @@
   "faqs": [
     {
       "question": "What does Status Bath and Kitchen offer?",
-      "answer": "Modular kitchens, WAW aluminium windows, Ambiiance uPVC windows, wardrobes, glass railings, kitchen appliances and Meshworkz insect blinds — designed, supplied and installed by one team."
+      "answer": "Modular kitchens, WAW System Aluminium windows, Ambiiance uPVC windows, wardrobes, glass railings, kitchen appliances and Meshworkz insect blinds — designed, supplied and installed by one team."
     },
     {
       "question": "Can I see the design before I confirm?",
@@ -923,13 +923,13 @@
       ]
     },
     {
-      "tabName": "WAW Aluminium Windows",
+      "tabName": "WAW System Aluminium Windows",
       "aliases": [
         "Windows",
         "Doors",
         "Doors & Windows",
         "WAW Windows",
-        "Aluminium Windows",
+        "System Aluminium Windows",
         "Bay & Picture Windows",
         "Arched Windows",
         "Entrance Doors",
@@ -946,7 +946,7 @@
         },
         {
           "name": "Casement Systems",
-          "subtitle": "CW-40 & CW-50 outward-opening 6063-T6 aluminium",
+          "subtitle": "CW-40 & CW-50 outward-opening 6063-T6 System Aluminium",
           "image": "/images/site/cat-waw-casement.jpg",
           "link": "#categories"
         },
@@ -969,7 +969,7 @@
           "link": "#categories"
         },
         {
-          "name": "Aluminium Safety Grills",
+          "name": "System Aluminium Safety Grills",
           "subtitle": "Fixed, removable & collapsible architectural safety grills",
           "image": "/images/site/cat-waw-grill.jpg",
           "link": "#categories"
@@ -1061,7 +1061,7 @@
           "link": "#categories"
         },
         {
-          "name": "Aluminium U-Channel Railings",
+          "name": "System Aluminium U-Channel Railings",
           "subtitle": "Heavy-duty recessed base-shoe toughened laminated balustrades",
           "image": "/images/site/cat-railing-channel.jpg",
           "link": "#categories"
@@ -1174,7 +1174,7 @@
   },
   "serviceStrip": {
     "title": "Everything for your home",
-    "subtitle": "Modular Kitchens • WAW Aluminium Windows • Ambiiance uPVC Windows • Wardrobes • Glass Railings • Appliances • Insect Blinds",
+    "subtitle": "Modular Kitchens • WAW System Aluminium Windows • Ambiiance uPVC Windows • Wardrobes • Glass Railings • Appliances • Insect Blinds",
     "items": [
       {
         "id": "kitchens",
@@ -1182,7 +1182,7 @@
       },
       {
         "id": "waw-windows",
-        "label": "WAW Aluminium Windows"
+        "label": "WAW System Aluminium Windows"
       },
       {
         "id": "upvc-windows",
@@ -1209,7 +1209,7 @@
   "liveFaqs": [
     {
       "question": "What does Status Bath and Kitchen offer?",
-      "answer": "We design, supply and install modular kitchens, WAW aluminium windows, Ambiiance uPVC windows, wardrobes, glass railings, kitchen appliances and Meshworkz insect blinds, so you can plan your whole home with one team."
+      "answer": "We design, supply and install modular kitchens, WAW System Aluminium windows, Ambiiance uPVC windows, wardrobes, glass railings, kitchen appliances and Meshworkz insect blinds, so you can plan your whole home with one team."
     },
     {
       "question": "How does a kitchen, window or railing project work?",

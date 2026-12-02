@@ -15,10 +15,10 @@ const shouldPlaySnapshot = () => document.documentElement.classList.contains(INT
 // The server always renders the loader; CSS keeps it hidden unless the class is set.
 const serverSnapshot = () => true;
 
-// Logo pieces cut from /images/status-kw-logo-dark.webp (720 × 314):
+// Logo pieces cut from /images/status-kw-logo-orange.webp (720 × 314):
 // the "S" stroke on its own (box removed) and the wordmark.
-const S_SRC = "/images/loader/status-s.webp";
-const TEXT_SRC = "/images/loader/status-text.webp";
+const S_SRC = "/images/loader/status-s-orange.webp";
+const TEXT_SRC = "/images/loader/status-text-orange.webp";
 
 // When the screen starts lifting away, and how long that takes (match the CSS).
 const INTRO_MS = 2950;

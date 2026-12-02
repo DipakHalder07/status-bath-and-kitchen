@@ -86,7 +86,7 @@ html:not(.sbk-intro-play) .sbk-intro {
 
 .sbk-intro-box path {
   fill: none;
-  stroke: #1c1c1c;
+  stroke: #ff6610;
   stroke-width: 9;
   stroke-linejoin: miter;
   stroke-linecap: butt;

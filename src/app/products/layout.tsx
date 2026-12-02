@@ -8,7 +8,7 @@ export const metadata: Metadata = {
     template: "%s | Status Bath and Kitchen",
   },
   description:
-    "Explore modular kitchen layouts, custom wardrobes, architectural doors, WAW aluminium windows, Ambiiance uPVC windows, glass railings, insect blinds, and built-in appliances in Siliguri.",
+    "Explore modular kitchen layouts, custom wardrobes, architectural doors, WAW System Aluminium windows, Ambiiance uPVC windows, glass railings, insect blinds, and built-in appliances in Siliguri.",
   alternates: {
     canonical: "/products",
   },
@@ -19,7 +19,7 @@ export const metadata: Metadata = {
     siteName: "Status Bath and Kitchen",
     title: "Designs & Solutions — Status Bath and Kitchen Siliguri",
     description:
-      "Custom designed on site and installed in Siliguri & North Bengal: modular kitchens, wardrobes, doors, WAW aluminium & Ambiiance uPVC windows, glass railings, and insect blinds.",
+      "Custom designed on site and installed in Siliguri & North Bengal: modular kitchens, wardrobes, doors, WAW System Aluminium & Ambiiance uPVC windows, glass railings, and insect blinds.",
     images: [
       {
         url: "/images/hero-kitchen.jpg",
@@ -33,7 +33,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Designs & Solutions | Status Bath and Kitchen",
     description:
-      "Modular kitchens, wardrobes, doors, WAW aluminium & Ambiiance uPVC windows, glass railings, and Meshworkz insect blinds.",
+      "Modular kitchens, wardrobes, doors, WAW System Aluminium & Ambiiance uPVC windows, glass railings, and Meshworkz insect blinds.",
     images: ["/images/hero-kitchen.jpg"],
   },
 };

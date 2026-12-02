@@ -18,7 +18,7 @@ const roomCategories = [
     id: "windows",
     title: "WAW & uPVC Windows",
     img: "/images/site/cat-waw-casement.jpg",
-    link: "/products?category=WAW+Aluminium+Windows",
+    link: "/products?category=WAW+System+Aluminium+Windows",
   },
   {
     id: "wardrobes",

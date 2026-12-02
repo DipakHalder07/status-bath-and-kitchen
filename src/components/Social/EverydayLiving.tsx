@@ -40,7 +40,7 @@ const inspirationPosts: InspirationPost[] = [
   {
     id: "idea-2",
     img: "/images/site/cat-waw-casement.jpg",
-    title: "WAW 6063-T6 slim black aluminium casement & slide-fold patio windows",
+    title: "WAW 6063-T6 slim black System Aluminium casement & slide-fold patio windows",
     room: "Windows",
   },
   {

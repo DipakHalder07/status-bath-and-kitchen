@@ -38,7 +38,7 @@ export const SEARCH_TYPE_LABELS: Record<SearchResultType, string> = {
 
 export const POPULAR_SEARCHES = [
   "modular kitchens",
-  "waw aluminium windows",
+  "waw system aluminium windows",
   "ambiiance upvc windows",
   "wardrobes",
   "glass railings",

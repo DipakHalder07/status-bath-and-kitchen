@@ -136,7 +136,7 @@ export default function Footer({ showBlogCredit }: FooterProps = {}) {
                 {[
                   { label: "All Products", href: "/products" },
                   { label: "Modular kitchens", href: "/products?category=Modular+Kitchens" },
-                  { label: "WAW Aluminium Windows", href: "/products?category=WAW+Aluminium+Windows" },
+                  { label: "WAW System Aluminium Windows", href: "/products?category=WAW+System+Aluminium+Windows" },
                   { label: "Ambiiance uPVC Windows", href: "/products?category=Ambiiance+uPVC+Windows" },
                   { label: "Wardrobes", href: "/products?category=Wardrobes" },
                   { label: "Glass Railings", href: "/products?category=Glass+Railings" },

@@ -28,11 +28,11 @@ export const metadata: Metadata = {
     template: "%s | Status Bath and Kitchen",
   },
   description:
-    "Status Bath & Kitchen designs, supplies and installs precision modular kitchens, WAW aluminium & Ambiiance uPVC windows, custom wardrobes, glass railings, kitchen appliances, and Meshworkz insect blinds.",
+    "Status Bath & Kitchen designs, supplies and installs precision modular kitchens, WAW System Aluminium & Ambiiance uPVC windows, custom wardrobes, glass railings, kitchen appliances, and Meshworkz insect blinds.",
   keywords: [
     "Status Bath and Kitchen",
     "Modular Kitchens",
-    "WAW Aluminium Windows",
+    "WAW System Aluminium Windows",
     "Ambiiance uPVC Windows",
     "Bespoke Wardrobes",
     "Glass Railings",
@@ -61,7 +61,7 @@ export const metadata: Metadata = {
     siteName: "Status Bath and Kitchen",
     title: "Status Bath and Kitchen | Modular Kitchens, Windows, Wardrobes, Railings & Insect Blinds",
     description:
-      "Explore bespoke modular kitchens, WAW aluminium & Ambiiance uPVC windows, fitted wardrobes, glass railings, appliances, and insect blinds crafted for contemporary homes.",
+      "Explore bespoke modular kitchens, WAW System Aluminium & Ambiiance uPVC windows, fitted wardrobes, glass railings, appliances, and insect blinds crafted for contemporary homes.",
     images: [
       {
         url: "/images/hero-kitchen.jpg",
@@ -76,7 +76,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Status Bath and Kitchen | Modular Kitchens, Windows, Wardrobes, Railings & Insect Blinds",
     description:
-      "Explore bespoke modular kitchens, WAW aluminium & Ambiiance uPVC windows, fitted wardrobes, glass railings, appliances, and insect blinds.",
+      "Explore bespoke modular kitchens, WAW System Aluminium & Ambiiance uPVC windows, fitted wardrobes, glass railings, appliances, and insect blinds.",
     images: ["/images/hero-kitchen.jpg"],
     creator: "@statusbathkitchen",
   },
@@ -93,13 +93,13 @@ export const metadata: Metadata = {
   },
   icons: {
     icon: [
-      { url: "/images/status-kw-icon.png" },
-      { url: "/images/status-kw-icon.png", sizes: "32x32", type: "image/png" },
+      { url: "/images/status-kw-icon-orange.png" },
+      { url: "/images/status-kw-icon-orange.png", sizes: "32x32", type: "image/png" },
     ],
     apple: [
-      { url: "/images/status-kw-apple-icon.png", sizes: "180x180", type: "image/png" },
+      { url: "/images/status-kw-apple-icon-orange.png", sizes: "180x180", type: "image/png" },
     ],
-    shortcut: ["/images/status-kw-icon.png"],
+    shortcut: ["/images/status-kw-icon-orange.png"],
   },
   category: "Home Architecture, Modular Kitchens, Windows & Railings",
 };
@@ -114,7 +114,7 @@ const jsonLdOrg = {
   "url": siteUrl,
   "logo": `${siteUrl}/images/status-kw-logo-dark.png`,
   "image": `${siteUrl}/images/hero-kitchen.jpg`,
-  "description": "Status Bath & Kitchen is a premier bespoke showroom studio for modular kitchens, WAW aluminium windows, Ambiiance uPVC windows, custom wardrobes, glass railings, appliances, and Meshworkz insect blinds.",
+  "description": "Status Bath & Kitchen is a premier bespoke showroom studio for modular kitchens, WAW System Aluminium windows, Ambiiance uPVC windows, custom wardrobes, glass railings, appliances, and Meshworkz insect blinds.",
   "telephone": "+91 98320 95793",
   "priceRange": "$$",
   "hasMap": "https://maps.app.goo.gl/dZLK9Ftxr3X9ogdX7",
@@ -161,7 +161,7 @@ const jsonLdOrg = {
       },
       {
         "@type": "OfferCatalog",
-        "name": "WAW Aluminium Windows",
+        "name": "WAW System Aluminium Windows",
       },
       {
         "@type": "OfferCatalog",
