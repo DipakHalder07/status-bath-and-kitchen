@@ -55,8 +55,8 @@ export default function BrandsSection() {
       className="status-section relative overflow-hidden py-12 sm:py-16 lg:py-[76px] sbk-surface-ivory scroll-mt-24"
     >
       {/* Subtle architectural dot texture & warm studio ambient glow */}
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 sbk-pattern-dots opacity-55" />
-      <div aria-hidden="true" className="pointer-events-none absolute -bottom-24 right-10 w-[400px] h-[400px] rounded-full bg-[#ff5d55]/[0.045] blur-3xl" />
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 sbk-pattern-dots opacity-65" />
+      <div aria-hidden="true" className="pointer-events-none absolute -bottom-24 right-10 w-[400px] h-[400px] rounded-full bg-[#ff5d55]/[0.05] blur-3xl" />
 
       <div className="status-container relative z-10 max-w-[1440px] mx-auto px-5 sm:px-10 lg:px-20">
         {/* Header */}

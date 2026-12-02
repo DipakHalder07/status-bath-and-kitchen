@@ -749,11 +749,18 @@ body {
 
 /* 11. ARCHITECTURAL SECTION BACKGROUNDS */
 .sbk-surface-ivory {
-  background: linear-gradient(180deg, #ffffff 0%, #fcf9f5 52%, #ffffff 100%);
+  background:
+    radial-gradient(ellipse 70% 55% at 15% 15%, rgba(255, 93, 85, 0.045), transparent 70%),
+    radial-gradient(ellipse 65% 55% at 85% 85%, rgba(227, 193, 157, 0.22), transparent 72%),
+    linear-gradient(180deg, #ffffff 0%, #fcf7f1 50%, #ffffff 100%);
 }
 
 .sbk-surface-sand {
-  background: linear-gradient(180deg, #f8f3ec 0%, #f0e8dd 55%, #f6f0e8 100%);
+  background:
+    radial-gradient(ellipse 75% 60% at 12% 18%, rgba(255, 255, 255, 0.55), transparent 68%),
+    radial-gradient(ellipse 60% 55% at 88% 78%, rgba(255, 93, 85, 0.06), transparent 70%),
+    radial-gradient(ellipse 70% 60% at 50% 50%, rgba(227, 193, 157, 0.24), transparent 72%),
+    linear-gradient(165deg, #fbf6ef 0%, #efe4d6 52%, #f7efe5 100%);
 }
 
 .sbk-surface-espresso {
