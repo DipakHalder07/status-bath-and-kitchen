@@ -14,6 +14,29 @@ import { useCart } from "@/context/CartContext";
 import { Reveal } from "@/components/UI/Reveal";
 
 import { ALL_TAB, solutionSections } from "@/data/solutionsData";
+import { SITE_URL, buildBreadcrumbJsonLd, sanitizeJsonLd } from "@/lib/seo";
+
+const productsCollectionJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "@id": `${SITE_URL}/products#webpage`,
+  url: `${SITE_URL}/products`,
+  name: "Designs & Solutions — Modular Kitchens, Wardrobes, Doors & Windows",
+  description:
+    "Modular kitchens, wardrobes, doors, WAW System Aluminium windows, Ambiiance uPVC windows, glass railings, insect blinds, and built-in appliances in Siliguri & North Bengal.",
+  inLanguage: "en-IN",
+  isPartOf: {
+    "@id": `${SITE_URL}/#website`,
+  },
+  about: {
+    "@id": `${SITE_URL}/#store`,
+  },
+};
+
+const productsBreadcrumbJsonLd = buildBreadcrumbJsonLd([
+  { name: "Home", item: SITE_URL },
+  { name: "All Products", item: `${SITE_URL}/products` },
+]);
 
 const categoryTabs = [ALL_TAB, ...solutionSections.map((s) => s.tab)];
 
@@ -352,14 +375,33 @@ function ProductsPageContent() {
 
 export default function ProductsPage() {
   return (
-    <Suspense
-      fallback={
-        <div className="min-h-screen flex items-center justify-center bg-white text-[#76716d]">
-          Loading solutions...
-        </div>
-      }
-    >
-      <ProductsPageContent />
-    </Suspense>
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: sanitizeJsonLd(productsCollectionJsonLd),
+        }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: sanitizeJsonLd(productsBreadcrumbJsonLd),
+        }}
+      />
+      <Suspense
+        fallback={
+          <div className="min-h-screen flex flex-col items-center justify-center bg-white px-5 text-center text-[#4a4541]">
+            <h1 className="text-3xl sm:text-5xl font-medium tracking-tight">
+              Everything for Your Home
+            </h1>
+            <p className="mt-3 text-sm sm:text-base text-[#76716d] max-w-2xl">
+              Modular kitchens, wardrobes, doors, WAW System Aluminium &amp; Ambiiance uPVC windows, glass railings, insect blinds, and built-in appliances — planned and fitted across Siliguri &amp; North Bengal.
+            </p>
+          </div>
+        }
+      >
+        <ProductsPageContent />
+      </Suspense>
+    </>
   );
 }

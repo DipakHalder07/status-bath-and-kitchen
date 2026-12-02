@@ -16,9 +16,7 @@ import {
   buildTestimonialsJsonLd,
   type VideoTestimonial,
 } from "@/data/testimonialsData";
-
-const SITE_URL =
-  process.env.NEXT_PUBLIC_SITE_URL || "https://statusbathkitchen.com";
+import { SITE_URL, sanitizeJsonLd } from "@/lib/seo";
 
 interface TestimonialCardProps {
   item: VideoTestimonial;
@@ -158,7 +156,7 @@ export default function ClientTestimonials() {
       {/* Schema.org VideoObject + Review structured data for search indexing */}
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: sanitizeJsonLd(jsonLd) }}
       />
 
       {/* Architectural blueprint texture & warm studio gradient accents */}

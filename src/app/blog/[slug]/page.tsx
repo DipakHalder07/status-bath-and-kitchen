@@ -3,12 +3,21 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { blogArticles, getBlogArticleBySlug, getRelatedArticles } from "@/data/blogData";
 import BlogDetailClient from "./BlogDetailClient";
+import {
+  SITE_URL,
+  BRAND_NAME,
+  BRAND_LOGO_URL,
+  BRAND_LOGO_WIDTH,
+  BRAND_LOGO_HEIGHT,
+  LOCAL_GEO_META,
+  buildBreadcrumbJsonLd,
+  sanitizeJsonLd,
+  toIsoDate,
+} from "@/lib/seo";
 
 interface PageProps {
   params: Promise<{ slug: string }>;
 }
-
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://statusbathkitchen.com";
 
 export async function generateStaticParams() {
   return blogArticles.map((article) => ({
@@ -31,30 +40,33 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   }
 
   const title = article.title;
-  const canonicalUrl = `${siteUrl}/blog/${article.slug}`;
-  const imageUrl = article.image.startsWith("http") ? article.image : `${siteUrl}${article.image}`;
+  const canonicalUrl = `${SITE_URL}/blog/${article.slug}`;
+  const imageUrl = article.image.startsWith("http")
+    ? article.image
+    : `${SITE_URL}${article.image}`;
+  const publishedIso = toIsoDate(article.publishedAt) ?? article.publishedAt;
 
   return {
     title,
     description: article.excerpt,
+    keywords: [...article.tags, BRAND_NAME, "Siliguri", "North Bengal"],
+    authors: [{ name: article.author.name }],
     alternates: {
       canonical: canonicalUrl,
     },
     openGraph: {
-      title,
+      title: `${title} | ${BRAND_NAME}`,
       description: article.excerpt,
       url: canonicalUrl,
-      siteName: "Status Bath and Kitchen",
+      siteName: BRAND_NAME,
       locale: "en_IN",
       type: "article",
-      publishedTime: article.publishedAt,
+      publishedTime: publishedIso,
       authors: [article.author.name],
       tags: article.tags,
       images: [
         {
           url: imageUrl,
-          width: 1200,
-          height: 630,
           alt: article.title,
         },
       ],
@@ -69,6 +81,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       index: true,
       follow: true,
     },
+    other: LOCAL_GEO_META,
   };
 }
 
@@ -81,71 +94,60 @@ export default async function BlogDetailPage({ params }: PageProps) {
   }
 
   const relatedArticles = getRelatedArticles(article.slug, 3);
-  const articleUrl = `${siteUrl}/blog/${article.slug}`;
-  const imageUrl = article.image.startsWith("http") ? article.image : `${siteUrl}${article.image}`;
+  const articleUrl = `${SITE_URL}/blog/${article.slug}`;
+  const imageUrl = article.image.startsWith("http")
+    ? article.image
+    : `${SITE_URL}${article.image}`;
+  const publishedIso = toIsoDate(article.publishedAt) ?? article.publishedAt;
 
   const jsonLdArticle = {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
-    "headline": article.title,
-    "description": article.excerpt,
-    "image": imageUrl,
-    "datePublished": article.publishedAt,
-    "dateModified": article.publishedAt,
-    "mainEntityOfPage": {
+    "@id": `${articleUrl}#article`,
+    headline: article.title,
+    description: article.excerpt,
+    image: imageUrl,
+    datePublished: publishedIso,
+    dateModified: publishedIso,
+    inLanguage: "en-IN",
+    mainEntityOfPage: {
       "@type": "WebPage",
       "@id": articleUrl,
     },
-    "author": {
+    author: {
       "@type": "Person",
-      "name": article.author.name,
-      "jobTitle": article.author.role,
+      name: article.author.name,
+      jobTitle: article.author.role,
     },
-    "publisher": {
+    publisher: {
       "@type": "Organization",
-      "name": "Status Bath and Kitchen",
-      "logo": {
+      "@id": `${SITE_URL}/#store`,
+      name: BRAND_NAME,
+      logo: {
         "@type": "ImageObject",
-        "url": `${siteUrl}/images/status-kw-logo-dark.png`,
+        url: BRAND_LOGO_URL,
+        width: BRAND_LOGO_WIDTH,
+        height: BRAND_LOGO_HEIGHT,
       },
     },
-    "keywords": article.tags.join(", "),
+    keywords: article.tags.join(", "),
   };
 
-  const jsonLdBreadcrumb = {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    "itemListElement": [
-      {
-        "@type": "ListItem",
-        "position": 1,
-        "name": "Home",
-        "item": siteUrl,
-      },
-      {
-        "@type": "ListItem",
-        "position": 2,
-        "name": "Design Ideas & Blog",
-        "item": `${siteUrl}/blog`,
-      },
-      {
-        "@type": "ListItem",
-        "position": 3,
-        "name": article.title,
-        "item": articleUrl,
-      },
-    ],
-  };
+  const jsonLdBreadcrumb = buildBreadcrumbJsonLd([
+    { name: "Home", item: SITE_URL },
+    { name: "Design Ideas & Blog", item: `${SITE_URL}/blog` },
+    { name: article.title, item: articleUrl },
+  ]);
 
   return (
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdArticle) }}
+        dangerouslySetInnerHTML={{ __html: sanitizeJsonLd(jsonLdArticle) }}
       />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdBreadcrumb) }}
+        dangerouslySetInnerHTML={{ __html: sanitizeJsonLd(jsonLdBreadcrumb) }}
       />
       <BlogDetailClient article={article} relatedArticles={relatedArticles} />
     </>

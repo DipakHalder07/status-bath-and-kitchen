@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
-
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://statusbathkitchen.com";
+import { SITE_URL, BRAND_NAME, OG_IMAGES, LOCAL_GEO_META } from "@/lib/seo";
 
 export const metadata: Metadata = {
   title: {
@@ -8,34 +7,42 @@ export const metadata: Metadata = {
     template: "%s | Status Bath and Kitchen",
   },
   description:
-    "Explore modular kitchen layouts, custom wardrobes, architectural doors, WAW System Aluminium windows, Ambiiance uPVC windows, glass railings, insect blinds, and built-in appliances in Siliguri.",
+    "Explore modular kitchen layouts, custom wardrobes, architectural doors, WAW System Aluminium windows, Ambiiance uPVC windows, glass railings, Meshworkz insect blinds, and built-in Bosch & Siemens appliances in Siliguri.",
+  keywords: [
+    "Modular Kitchen Designs Siliguri",
+    "L-Shaped U-Shaped Island Modular Kitchens",
+    "Custom Sliding Hinged Walk-in Wardrobes",
+    "WAW System Aluminium Windows & Doors",
+    "Ambiiance uPVC Windows Siliguri",
+    "Remson Glass Railings Siliguri",
+    "Meshworkz Insect Blinds Screens",
+    "Built-in Kitchen Appliances Siliguri",
+  ],
   alternates: {
     canonical: "/products",
   },
   openGraph: {
     type: "website",
     locale: "en_IN",
-    url: `${siteUrl}/products`,
-    siteName: "Status Bath and Kitchen",
+    url: `${SITE_URL}/products`,
+    siteName: BRAND_NAME,
     title: "Designs & Solutions — Status Bath and Kitchen Siliguri",
     description:
-      "Custom designed on site and installed in Siliguri & North Bengal: modular kitchens, wardrobes, doors, WAW System Aluminium & Ambiiance uPVC windows, glass railings, and insect blinds.",
-    images: [
-      {
-        url: "/images/hero-kitchen.jpg",
-        width: 1200,
-        height: 630,
-        alt: "Status Bath and Kitchen — Custom Home Solutions",
-      },
-    ],
+      "Custom designed on site and installed across Siliguri & North Bengal: modular kitchens, wardrobes, doors, WAW System Aluminium & Ambiiance uPVC windows, glass railings, and insect blinds.",
+    images: [OG_IMAGES.home],
   },
   twitter: {
     card: "summary_large_image",
     title: "Designs & Solutions | Status Bath and Kitchen",
     description:
       "Modular kitchens, wardrobes, doors, WAW System Aluminium & Ambiiance uPVC windows, glass railings, and Meshworkz insect blinds.",
-    images: ["/images/hero-kitchen.jpg"],
+    images: [OG_IMAGES.home.url],
   },
+  robots: {
+    index: true,
+    follow: true,
+  },
+  other: LOCAL_GEO_META,
 };
 
 export default function ProductsLayout({

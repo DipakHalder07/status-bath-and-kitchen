@@ -19,6 +19,7 @@ import Toast from "@/components/UI/Toast";
 import { useCart } from "@/context/CartContext";
 import { siteBrand } from "@/data/statusData";
 import { Reveal } from "@/components/UI/Reveal";
+import { buildFaqJsonLd, sanitizeJsonLd } from "@/lib/seo";
 
 const contactFaqs = [
   {
@@ -74,8 +75,16 @@ export default function ContactPage() {
     }, 1000);
   };
 
+  const contactFaqJsonLd = buildFaqJsonLd(
+    contactFaqs.map(({ q, a }) => ({ question: q, answer: a }))
+  );
+
   return (
     <div className="min-h-screen flex flex-col bg-white text-[#4a4541] font-sans">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: sanitizeJsonLd(contactFaqJsonLd) }}
+      />
       {/* Top Header */}
       <Navbar forceSolid={true} onMobileMenuToggle={() => setIsMobileMenuOpen(true)} />
 
@@ -113,9 +122,9 @@ export default function ContactPage() {
 
           <div className="max-w-[1440px] mx-auto px-5 sm:px-10 lg:px-20 h-full relative">
             <div className="absolute bottom-6 sm:bottom-10 left-5 sm:left-10 lg:left-20 sbk-hero-eyebrow">
-              <h2 className="bg-[#ff5d55] !text-white font-medium text-2xl sm:text-3xl lg:text-[42px] leading-[46.2px] px-6 sm:px-8 py-3 sm:py-3.5 shadow-md inline-block">
+              <h1 className="bg-[#ff5d55] !text-white font-medium text-2xl sm:text-3xl lg:text-[42px] leading-[46.2px] px-6 sm:px-8 py-3 sm:py-3.5 shadow-md inline-block">
                 Contact Us
-              </h2>
+              </h1>
             </div>
           </div>
         </div>
