@@ -119,10 +119,6 @@ function ProductsPageContent() {
       <Navbar
         forceSolid={true}
         onMobileMenuToggle={() => setIsMobileMenuOpen(true)}
-        onCategorySelect={(cat) => {
-          setSelectedTab(resolveCategoryTab(cat));
-          setSearchQuery("");
-        }}
       />
 
       <MobileDrawer

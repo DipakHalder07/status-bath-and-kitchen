@@ -9,7 +9,6 @@ import {
   ShieldCheck,
   Wrench,
   Sparkles,
-  X,
   Store,
 } from "lucide-react";
 import Navbar from "@/components/Header/Navbar";

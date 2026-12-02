@@ -41,7 +41,6 @@ type SpeechRecognitionCtor = new () => SpeechRecognitionLike;
 interface NavbarProps {
   onMobileMenuToggle: () => void;
   onSearchSubmit?: (query: string) => void;
-  onCategorySelect?: (categoryName: string) => void;
   forceSolid?: boolean;
 }
 

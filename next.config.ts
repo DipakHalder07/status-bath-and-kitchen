@@ -14,18 +14,6 @@ const nextConfig: NextConfig = {
     },
   },
   images: {
-    remotePatterns: [
-      {
-        protocol: "https",
-        hostname: "interio.com",
-        pathname: "/**",
-      },
-      {
-        protocol: "https",
-        hostname: "**.interio.com",
-        pathname: "/**",
-      },
-    ],
     unoptimized: true,
   },
   async redirects() {

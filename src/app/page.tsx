@@ -35,10 +35,7 @@ export default function Home() {
       <LogoLoader />
 
       {/* 1. Header Navigation (Floating transparent over hero & sticky on scroll) */}
-      <Navbar
-        onMobileMenuToggle={() => setIsMobileMenuOpen(true)}
-        onCategorySelect={handleCategorySelect}
-      />
+      <Navbar onMobileMenuToggle={() => setIsMobileMenuOpen(true)} />
 
       {/* Mobile Drawer */}
       <MobileDrawer

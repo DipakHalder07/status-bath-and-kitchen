@@ -3,25 +3,14 @@
 import React, { useState, useMemo } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import {
-  Search,
-  Clock,
-  ArrowRight,
-  BookOpen,
-  Sparkles,
-  Calendar,
-  User,
-  SlidersHorizontal,
-  ChevronRight,
-  CheckCircle2,
-} from "lucide-react";
+import { Search, Clock, ArrowRight, Calendar } from "lucide-react";
 import Navbar from "@/components/Header/Navbar";
 import MobileDrawer from "@/components/Header/MobileDrawer";
 import Footer from "@/components/Footer/Footer";
 import ConsultationModal from "@/components/Modals/ConsultationModal";
 import Toast from "@/components/UI/Toast";
 import { useCart } from "@/context/CartContext";
-import { blogArticles, blogCategories, BlogArticleFull } from "@/data/blogData";
+import { blogArticles, blogCategories } from "@/data/blogData";
 import { Reveal } from "@/components/UI/Reveal";
 
 export default function BlogListClient() {

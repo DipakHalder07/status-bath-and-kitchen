@@ -24,55 +24,6 @@ export interface Product {
   leadTime?: string;
 }
 
-export interface HeroSlide {
-  id: string;
-  title: string;
-  subtitle: string;
-  desktopImg: string;
-  mobileImg: string;
-  link: string;
-  ctaText: string;
-  tag: string;
-}
-
-export interface CategoryItem {
-  id: string;
-  name: string;
-  image: string;
-  count: string;
-  featured: string[];
-}
-
-export interface Hotspot {
-  id: string;
-  name: string;
-  price: number;
-  mrp: number;
-  x: number;
-  y: number;
-  image: string;
-}
-
-export interface CollectionSet {
-  id: string;
-  name: string;
-  subtitle: string;
-  roomImage: string;
-  hotspots: Hotspot[];
-}
-
-export interface Testimonial {
-  quote: string;
-  author: string;
-  location: string;
-  product: string;
-}
-
-export interface BrandPromise {
-  title: string;
-  description: string;
-}
-
 export interface CareService {
   id: string;
   step?: string;
@@ -94,22 +45,6 @@ export interface CategoryTab {
   }[];
 }
 
-export interface ServiceStrip {
-  title: string;
-  subtitle: string;
-  items: {
-    id: string;
-    label: string;
-  }[];
-}
-
-export interface BlogArticle {
-  title: string;
-  category: string;
-  readTime: string;
-  image: string;
-}
-
 export interface FAQItem {
   question: string;
   answer: string;
@@ -125,9 +60,4 @@ export interface MegaMenuItem {
       image: string;
     }[];
   }[];
-}
-
-export interface CartItem {
-  product: Product;
-  quantity: number;
 }

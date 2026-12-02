@@ -4,7 +4,7 @@ export interface Author {
   avatar: string;
 }
 
-export interface BlogContentSection {
+interface BlogContentSection {
   id: string;
   heading: string;
   paragraphs: string[];
