@@ -16,9 +16,10 @@ export default function FaqAccordion() {
 
   return (
     <section id="faqs" className="status-section relative overflow-hidden py-12 sm:py-16 lg:py-[76px] sbk-surface-sand border-t border-[#e7dfd5]">
-      {/* Architectural blueprint texture & warm studio light */}
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 sbk-pattern-grid opacity-80" />
+      {/* Architectural blueprint texture & warm studio gradient glow */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 sbk-pattern-grid opacity-85" />
       <div aria-hidden="true" className="pointer-events-none absolute -top-24 left-1/3 w-[520px] h-[280px] rounded-full bg-white/55 blur-3xl" />
+      <div aria-hidden="true" className="pointer-events-none absolute -bottom-20 right-10 w-[360px] h-[360px] rounded-full bg-[#ff5d55]/[0.05] blur-3xl" />
 
       <div className="status-container relative z-10 max-w-[1440px] mx-auto px-5 sm:px-10 lg:px-20">
         {/* FAQ Section: How can we assist you? */}

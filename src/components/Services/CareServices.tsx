@@ -5,6 +5,7 @@ import { ArrowRight, PencilRuler, Ruler, Wrench, LifeBuoy, type LucideIcon } fro
 import { careServicesList } from "@/data/statusData";
 import { useCart } from "@/context/CartContext";
 import { Reveal } from "@/components/UI/Reveal";
+import { SectionBackdrop } from "@/components/UI/SectionBackdrop";
 
 const icons: Record<string, LucideIcon> = {
   consultation: PencilRuler,
@@ -21,10 +22,11 @@ export default function CareServices() {
       id="care-services"
       className="status-section relative overflow-hidden py-12 sm:py-16 lg:py-[76px] sbk-surface-espresso text-white"
     >
-      {/* Architectural dark blueprint grid & warm studio ambient spotlights */}
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 sbk-pattern-grid-dark" />
-      <div aria-hidden="true" className="pointer-events-none absolute -top-28 -right-16 w-[460px] h-[460px] rounded-full bg-[#ff5d55]/[0.11] blur-3xl" />
-      <div aria-hidden="true" className="pointer-events-none absolute -bottom-28 -left-16 w-[400px] h-[400px] rounded-full bg-[#e3c19d]/[0.07] blur-3xl" />
+      {/* Dark fluted timber interior photo backdrop + blueprint grid & ambient studio lights */}
+      <SectionBackdrop imageSrc="/images/site/cur-k-dark.jpg" tone="espresso" />
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 sbk-pattern-grid-dark opacity-70" />
+      <div aria-hidden="true" className="pointer-events-none absolute -top-28 -right-16 w-[460px] h-[460px] rounded-full bg-[#ff5d55]/[0.12] blur-3xl" />
+      <div aria-hidden="true" className="pointer-events-none absolute -bottom-28 -left-16 w-[400px] h-[400px] rounded-full bg-[#e3c19d]/[0.08] blur-3xl" />
 
       <div className="status-container relative z-10 max-w-[1440px] mx-auto px-5 sm:px-10 lg:px-20">
         {/* Header */}

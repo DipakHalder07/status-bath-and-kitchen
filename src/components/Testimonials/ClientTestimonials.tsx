@@ -161,10 +161,10 @@ export default function ClientTestimonials() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
 
-      {/* Architectural blueprint texture & warm studio light accents */}
+      {/* Architectural blueprint texture & warm studio gradient accents */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 sbk-pattern-grid opacity-75"
+        className="pointer-events-none absolute inset-0 sbk-pattern-grid opacity-80"
       />
       <div
         aria-hidden="true"
