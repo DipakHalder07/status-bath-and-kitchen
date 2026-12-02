@@ -272,12 +272,15 @@ export default function Navbar({
           : "bg-gradient-to-b from-black/70 via-black/30 to-transparent text-white"
       }`}
     >
-      {/* 1. TOP UTILITY BAR (Hidden on mobile) */}
+      {/* 1. TOP UTILITY BAR (Hidden on mobile; hides cleanly on scroll) */}
       <div
-        className={`hidden sm:block w-full text-xs transition-colors border-b ${
-          isHeaderSolid
-            ? "border-gray-100/80 bg-gray-50/80 text-gray-700"
-            : "border-white/10 text-white/90"
+        aria-hidden={isScrolled}
+        className={`hidden sm:block w-full text-xs overflow-hidden transition-[max-height,opacity,border-color] duration-300 ease-out border-b ${
+          isScrolled
+            ? "max-h-0 opacity-0 border-transparent pointer-events-none"
+            : isHeaderSolid
+              ? "max-h-10 opacity-100 border-gray-100/80 bg-gray-50/80 text-gray-700"
+              : "max-h-10 opacity-100 border-white/10 text-white/90"
         }`}
       >
         <div className="status-container max-w-[1440px] mx-auto px-5 sm:px-10 lg:px-20 h-8 sm:h-9 flex items-center justify-between">
@@ -327,7 +330,11 @@ export default function Navbar({
       </div>
 
       {/* 2. MAIN LOGO & ACTIONS BAR */}
-      <div className="max-w-[1440px] mx-auto px-5 sm:px-10 lg:px-20 pt-4 sm:pt-5 pb-2.5 sm:pb-3">
+      <div
+        className={`max-w-[1440px] mx-auto px-5 sm:px-10 lg:px-20 transition-[padding] duration-300 ${
+          isScrolled ? "pt-2.5 sm:pt-3 pb-2" : "pt-4 sm:pt-5 pb-2.5 sm:pb-3"
+        }`}
+      >
         <div className="flex items-center justify-between relative">
           {/* Mobile Menu Icon (Mobile Only) */}
           <div className="flex items-center">

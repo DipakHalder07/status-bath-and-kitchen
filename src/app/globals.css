@@ -745,6 +745,10 @@ body {
   .sbk-accordion-panel {
     transition: none !important;
   }
+
+  .sbk-border-trace:hover::after {
+    animation: none !important;
+  }
 }
 
 /* 11. ARCHITECTURAL SECTION BACKGROUNDS */
@@ -790,4 +794,58 @@ body {
   background-size: 22px 22px;
   -webkit-mask-image: radial-gradient(ellipse 85% 75% at 50% 50%, #000 35%, transparent 100%);
   mask-image: radial-gradient(ellipse 85% 75% at 50% 50%, #000 35%, transparent 100%);
+}
+
+/* Hover-only animated coral border sweep (no lift, scale, or shadow jump) */
+@property --sbk-border-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@keyframes sbkBorderSweep {
+  to {
+    --sbk-border-angle: 360deg;
+  }
+}
+
+.sbk-border-trace {
+  position: relative;
+  transition: border-color 0.25s ease;
+}
+
+.sbk-border-trace::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  padding: 1.5px;
+  border-radius: inherit;
+  background: conic-gradient(
+    from var(--sbk-border-angle),
+    rgba(255, 93, 85, 0.14) 0deg,
+    #ff5d55 68deg,
+    #e3c19d 125deg,
+    rgba(255, 93, 85, 0.12) 195deg,
+    rgba(255, 93, 85, 0.12) 360deg
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+
+.sbk-border-trace:hover {
+  border-color: rgba(255, 93, 85, 0.45);
+}
+
+.sbk-border-trace:hover::after {
+  opacity: 1;
+  animation: sbkBorderSweep 1.8s linear infinite;
 }

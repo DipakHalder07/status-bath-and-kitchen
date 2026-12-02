@@ -170,7 +170,7 @@ export default function CategoryGrid({ selection }: CategoryGridProps) {
 
               {/* Clean title, red accent line, optional subtitle & studio CTA */}
               <span className="block mt-3.5 drop-shadow-[0_1px_4px_rgba(0,0,0,0.5)]">
-                <span className="block text-base font-medium text-white group-hover:text-[#ff5d55] transition-colors">
+                <span className="block text-base font-medium text-white">
                   {item.name}
                 </span>
                 <span className="block w-6 h-0.5 bg-[#ff5d55] mt-1 group-hover:w-12 transition-all duration-300" />
@@ -179,7 +179,7 @@ export default function CategoryGrid({ selection }: CategoryGridProps) {
                     {item.subtitle}
                   </span>
                 )}
-                <span className="mt-2 inline-flex items-center gap-1 text-xs text-white/85 group-hover:text-[#ff5d55] transition-colors">
+                <span className="mt-2 inline-flex items-center gap-1 text-xs text-white/85 group-hover:text-white transition-colors">
                   <span>Discuss in studio</span>
                   <ArrowRight className="w-3 h-3 transition-transform duration-200 group-hover:translate-x-1" />
                 </span>
