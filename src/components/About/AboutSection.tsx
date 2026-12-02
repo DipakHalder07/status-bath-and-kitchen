@@ -18,7 +18,7 @@ export default function AboutSection() {
   return (
     <section
       id="about-us"
-      className="status-section relative overflow-hidden py-12 sm:py-16 lg:py-[76px] sbk-surface-ivory scroll-mt-24"
+      className="status-section relative overflow-hidden py-9 sm:py-12 lg:py-14 sbk-surface-ivory scroll-mt-24"
     >
       {/* Subtle architectural background texture & warm studio light */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 sbk-pattern-dots opacity-65" />
@@ -69,18 +69,18 @@ export default function AboutSection() {
           </Reveal>
         </div>
 
-        {/* Highlights Stats Strip */}
-        <div className="mt-12 p-6 sm:p-8 rounded-xl bg-white/85 backdrop-blur-xs border border-[#e6ddd2] shadow-[0_8px_28px_-14px_rgba(51,47,44,0.08)] grid grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
+        {/* Highlights Stats Strip (matching /about clean hairline divider layout with compact spacing) */}
+        <div className="mt-8 pt-6 border-t border-[#dcd7d0] grid grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">
           {highlights.map((item, idx) => (
             <Reveal key={item.label} variant="up" delay={idx * 75} className="space-y-1">
-              <div className="text-xl sm:text-2xl font-medium text-[#332f2c] tracking-tight">
+              <div className="text-2xl sm:text-3xl font-medium text-[#ff5d55] tracking-tight">
                 {item.countTo !== undefined ? (
                   <AnimatedCounter target={item.countTo} suffix={item.suffix} />
                 ) : (
                   item.value
                 )}
               </div>
-              <div className="text-xs sm:text-sm text-[#76716d]">
+              <div className="text-xs sm:text-sm text-[#4a4541] font-medium">
                 {item.label}
               </div>
             </Reveal>

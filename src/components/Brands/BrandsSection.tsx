@@ -81,7 +81,7 @@ export default function BrandsSection() {
         <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-3 sm:gap-4">
           {partnerBrands.map((brand, idx) => (
             <Reveal key={brand.name} variant="scale" delay={idx * 55}>
-              <div className="bg-white border border-[#e6e0d8] rounded-xl shadow-[0_2px_10px_-4px_rgba(51,47,44,0.05)] hover:-translate-y-1 hover:shadow-md hover:border-[#dcd7d0] transition-all duration-300 px-4 py-4 flex flex-col items-center justify-between text-center min-h-[124px]">
+              <div className="sbk-border-trace bg-white border border-[#e6e0d8] rounded-xl shadow-[0_2px_10px_-4px_rgba(51,47,44,0.05)] px-4 py-4 flex flex-col items-center justify-between text-center min-h-[124px]">
                 <div className="relative w-full h-14 flex items-center justify-center">
                   <Image
                     src={brand.logo}

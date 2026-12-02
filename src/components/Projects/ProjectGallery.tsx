@@ -24,31 +24,31 @@ const projectImages: ProjectImageItem[] = [
     id: "villa-railings",
     image: "/images/projects/project-01-residence-railings.webp",
     alt: "Contemporary residence fitted with windows and glass balcony railings",
-    location: "Sevoke Road, Siliguri",
+    location: "Uttarayan, Siliguri",
   },
   {
     id: "pleated-screen",
     image: "/images/projects/project-03-pleated-screen.webp",
     alt: "Pleated collapsible balcony insect screen installation",
-    location: "Matigara, Siliguri",
+    location: "Uttarayan, Siliguri",
   },
   {
     id: "terrace-glazing",
     image: "/images/projects/project-02-terrace-glazing.webp",
     alt: "Terrace glass pavilion enclosure and frameless glass balcony railing installation",
-    location: "Jalpaiguri",
+    location: "Uttarayan, Siliguri",
   },
   {
     id: "heritage-windows",
     image: "/images/projects/project-04-heritage-windows.webp",
     alt: "Custom arched and casement window elevation installation",
-    location: "Darjeeling",
+    location: "Uttarayan, Siliguri",
   },
   {
     id: "estate-elevation",
     image: "/images/projects/project-06-estate-elevation.webp",
     alt: "Full residential exterior window installation across multiple floors",
-    location: "Kalimpong & Cooch Behar",
+    location: "Uttarayan, Siliguri",
   },
 ];
 
