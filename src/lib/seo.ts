@@ -1,7 +1,7 @@
 import { siteBrand } from "@/data/statusData";
 
 export const SITE_URL =
-  process.env.NEXT_PUBLIC_SITE_URL || "https://statusbathkitchen.com";
+  process.env.NEXT_PUBLIC_SITE_URL || "https://statushome.in";
 
 export const BRAND_NAME = siteBrand.name;
 export const BRAND_LOGO_URL = `${SITE_URL}/images/status-kw-logo-dark.png`;
