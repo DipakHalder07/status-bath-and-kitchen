@@ -14,8 +14,8 @@ const features = [
     eyebrow: "Modular Kitchens",
     title: "Designed around the way you cook",
     cta: "Explore kitchen ideas",
-    image: "/images/site/deal-kitchen.jpg",
-    alt: "White kitchen with a wooden island and globe pendant lights",
+    image: "/images/gallery/kitchen-04.webp",
+    alt: "Real Status Bath and Kitchen modular kitchen display with handleless taupe cabinetry, illuminated bi-fold units, and built-in chimney",
   },
   {
     id: "windows-railings",
