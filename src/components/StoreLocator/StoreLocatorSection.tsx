@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import Image from "next/image";
 import { MapPin } from "lucide-react";
 import { siteBrand } from "@/data/statusData";
 import { Reveal } from "@/components/UI/Reveal";
@@ -19,16 +20,13 @@ export default function StoreLocatorSection() {
     >
       <div className="group relative w-full min-h-[460px] sm:min-h-[520px] xl:aspect-[21/9] flex items-center overflow-hidden bg-stone-900">
         {/* Full-bleed edge-to-edge Experience Studio background image */}
-        <picture className="absolute inset-0 w-full h-full">
-          <source media="(max-width: 640px)" srcSet="/images/site/experience-studio-mobile.webp" />
-          <source media="(min-width: 641px)" srcSet="/images/site/experience-studio.webp" />
-          <img
-            src="/images/site/experience-studio.webp"
-            alt="Modular kitchen display at Status Bath and Kitchen Experience Studio in Siliguri"
-            className="w-full h-full object-cover object-[50%_46%] transition-transform duration-1000 ease-out group-hover:scale-[1.03]"
-            loading="lazy"
-          />
-        </picture>
+        <Image
+          src="/images/gallery/kitchen-03.webp"
+          alt="Real modular kitchen display with illuminated STATUS signage at Status Bath and Kitchen Experience Studio, Sevoke Road, Siliguri"
+          fill
+          sizes="100vw"
+          className="object-cover object-[50%_35%] transition-transform duration-1000 ease-out group-hover:scale-[1.03]"
+        />
 
         <div
           aria-hidden="true"

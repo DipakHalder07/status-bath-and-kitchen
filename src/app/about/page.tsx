@@ -242,11 +242,11 @@ export default function AboutPage() {
               <div className="group grid grid-cols-1 lg:grid-cols-12 rounded-xl overflow-hidden border border-[#dcd7d0] bg-[#fbf7f4]">
                 <div className="lg:col-span-6 relative min-h-[280px] sm:min-h-[340px] overflow-hidden">
                   <Image
-                    src="/images/site/experience-studio.webp"
-                    alt="Modular kitchen display at Status Bath and Kitchen Experience Studio in Siliguri"
+                    src="/images/gallery/kitchen-03.webp"
+                    alt="Modular kitchen display with illuminated STATUS sign at Status Bath and Kitchen Experience Studio in Siliguri"
                     fill
                     sizes="(max-width: 1024px) 100vw, 50vw"
-                    className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                    className="object-cover object-[50%_38%] transition-transform duration-700 ease-out group-hover:scale-[1.03]"
                   />
                 </div>
 
