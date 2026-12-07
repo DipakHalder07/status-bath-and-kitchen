@@ -10,6 +10,7 @@ import {
   X,
 } from "lucide-react";
 import { Reveal } from "@/components/UI/Reveal";
+import GoogleReviewCard from "@/components/Reviews/GoogleReviewCard";
 import { useCart } from "@/context/CartContext";
 import {
   clientVideoTestimonials,
@@ -252,6 +253,11 @@ export default function ClientTestimonials() {
             style={{ width: `${scrollProgress}%` }}
           />
         </div>
+
+        {/* Google Review QR Code & Direct Review Link */}
+        <Reveal variant="up" delay={120}>
+          <GoogleReviewCard variant="banner" />
+        </Reveal>
       </div>
     </section>
   );

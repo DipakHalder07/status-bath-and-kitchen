@@ -19,6 +19,7 @@ import Toast from "@/components/UI/Toast";
 import { useCart } from "@/context/CartContext";
 import { siteBrand } from "@/data/statusData";
 import { Reveal } from "@/components/UI/Reveal";
+import GoogleReviewCard from "@/components/Reviews/GoogleReviewCard";
 import { buildFaqJsonLd, sanitizeJsonLd } from "@/lib/seo";
 
 const contactFaqs = [
@@ -316,12 +317,21 @@ export default function ContactPage() {
 
                   <div>
                     <div className="text-[12px] text-[#76716d] mb-0.5">Call our studio:</div>
-                    <a
-                      href={siteBrand.phoneHref || "tel:+919832095793"}
-                      className="font-medium text-[#4a4541] hover:text-[#ff5d55]"
-                    >
-                      {siteBrand.phone}
-                    </a>
+                    <div className="flex flex-wrap items-center gap-x-2 gap-y-1 font-medium text-[#4a4541]">
+                      <a
+                        href={siteBrand.phoneHref || "tel:+919832095793"}
+                        className="hover:text-[#ff5d55]"
+                      >
+                        {siteBrand.phone}
+                      </a>
+                      <span aria-hidden="true" className="text-[#dcd7d0]">/</span>
+                      <a
+                        href={siteBrand.secondaryPhoneHref || "tel:+918945526470"}
+                        className="hover:text-[#ff5d55]"
+                      >
+                        {siteBrand.secondaryPhone}
+                      </a>
+                    </div>
                   </div>
 
                   <div>
@@ -400,6 +410,9 @@ export default function ContactPage() {
                   <ExternalLink className="w-3.5 h-3.5" />
                 </a>
               </div>
+
+              {/* Google Reviews QR Code & Direct Review Link */}
+              <GoogleReviewCard variant="card" />
             </Reveal>
           </div>
 

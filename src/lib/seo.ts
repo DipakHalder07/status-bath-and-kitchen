@@ -11,8 +11,8 @@ export const BRAND_LOGO_HEIGHT = 314;
 export const LOCAL_GEO_META: Record<string, string> = {
   "geo.region": "IN-WB",
   "geo.placename": "Siliguri, West Bengal",
-  "geo.position": "26.7271;88.3953",
-  ICBM: "26.7271, 88.3953",
+  "geo.position": "26.747951;88.4388578",
+  ICBM: "26.747951, 88.4388578",
 };
 
 export const OG_IMAGES = {
@@ -157,8 +157,8 @@ export function buildRootJsonLd() {
         },
         geo: {
           "@type": "GeoCoordinates",
-          latitude: 26.7271,
-          longitude: 88.3953,
+          latitude: 26.747951,
+          longitude: 88.4388578,
         },
         areaServed: SERVICE_AREAS.map((area) => ({
           "@type": "Place",
@@ -185,6 +185,14 @@ export function buildRootJsonLd() {
             telephone: siteBrand.phone,
             email: siteBrand.email,
             contactType: "customer service",
+            areaServed: "IN",
+            availableLanguage: ["English", "Hindi", "Bengali"],
+          },
+          {
+            "@type": "ContactPoint",
+            telephone: siteBrand.secondaryPhone,
+            email: siteBrand.email,
+            contactType: "sales",
             areaServed: "IN",
             availableLanguage: ["English", "Hindi", "Bengali"],
           },

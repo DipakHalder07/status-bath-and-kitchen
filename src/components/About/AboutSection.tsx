@@ -36,11 +36,13 @@ export default function AboutSection() {
               Trusted across Siliguri, North Bengal &amp; Sikkim for over 20 years
             </h2>
             <p className="text-xs sm:text-sm text-[#76716d] leading-relaxed max-w-xl font-normal">
-              Status Bath &amp; Kitchen has been designing and fitting homes across Siliguri, North
-              Bengal, and Sikkim for more than two decades. One team handles your modular kitchen,
-              wardrobes, and System Aluminium and uPVC windows. We measure on site across Siliguri,
-              Jalpaiguri, Darjeeling, Kalimpong, Cooch Behar, Sikkim &amp; beyond, and install everything
-              ourselves with German and Austrian hardware.
+              Status Bath &amp; Kitchen has been designing and fitting homes across full Siliguri,
+              North Bengal &amp; Sikkim for more than two decades. One team handles your modular
+              kitchen, wardrobes, and System Aluminium and uPVC windows. We measure your site and
+              design to your space and lifestyle across Siliguri, Jalpaiguri, Darjeeling, Kalimpong,
+              Cooch Behar, Sikkim &amp; beyond. We continue to lead the way in innovation — our
+              products match the highest quality standards to bring modern aesthetics and smart
+              functionality together.
             </p>
             <div className="pt-2">
               <Link
