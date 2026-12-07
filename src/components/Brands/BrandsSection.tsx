@@ -37,11 +37,6 @@ const partnerBrands: BrandPartner[] = [
     specialty: "Built-In Appliances",
   },
   {
-    name: "Siemens",
-    logo: "/images/brands/siemens.svg",
-    specialty: "Kitchen Appliances",
-  },
-  {
     name: "Greenply",
     logo: "/images/brands/greenply.webp",
     specialty: "Plywood & Boards",
@@ -77,8 +72,8 @@ export default function BrandsSection() {
           </div>
         </Reveal>
 
-        {/* 7 Brand Partner Logo Cards */}
-        <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-3 sm:gap-4">
+        {/* 6 Brand Partner Logo Cards */}
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 sm:gap-4">
           {partnerBrands.map((brand, idx) => (
             <Reveal key={brand.name} variant="scale" delay={idx * 55}>
               <div className="sbk-border-trace bg-white border border-[#e6e0d8] rounded-xl shadow-[0_2px_10px_-4px_rgba(51,47,44,0.05)] px-4 py-4 flex flex-col items-center justify-between text-center min-h-[124px]">

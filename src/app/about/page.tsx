@@ -42,7 +42,7 @@ const pillars = [
   {
     title: "German & Austrian hardware",
     description:
-      "We build with moisture-resistant Greenply boards, certified soft-close fittings from Hafele, precision thermal & acoustic window profiles, and appliances from Bosch and Siemens.",
+      "We build with moisture-resistant Greenply boards, certified soft-close fittings from Hafele, precision thermal & acoustic window profiles, and appliances from Bosch.",
   },
   {
     title: "Built for Siliguri, North Bengal & Sikkim",

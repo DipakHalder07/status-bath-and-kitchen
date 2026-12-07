@@ -58,7 +58,7 @@ export const metadata: Metadata = {
     "Glass Railings Siliguri & Sikkim",
     "Remson Glass Railings",
     "Built-in Kitchen Appliances",
-    "Bosch Siemens Kitchen Appliances Siliguri",
+    "Bosch Kitchen Appliances Siliguri",
     "Meshworkz Insect Blinds",
     "Pleated Insect Screens Siliguri",
     "Greenply Modular Kitchens",

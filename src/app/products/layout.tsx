@@ -7,7 +7,7 @@ export const metadata: Metadata = {
     template: "%s | Status Bath and Kitchen",
   },
   description:
-    "Explore modular kitchen layouts, custom wardrobes, architectural doors, WAW System Aluminium windows, Ambiiance uPVC windows, glass railings, Meshworkz insect blinds, and built-in Bosch & Siemens appliances across Siliguri, North Bengal & Sikkim.",
+    "Explore modular kitchen layouts, custom wardrobes, architectural doors, WAW System Aluminium windows, Ambiiance uPVC windows, glass railings, Meshworkz insect blinds, and built-in Bosch appliances across Siliguri, North Bengal & Sikkim.",
   keywords: [
     "Modular Kitchen Designs Siliguri & Sikkim",
     "L-Shaped U-Shaped Island Modular Kitchens",

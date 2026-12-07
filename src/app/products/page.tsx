@@ -327,7 +327,7 @@ function ProductsPageContent() {
               <div>
                 <h4 className="font-medium text-sm text-[#4a4541]">Backed by Brand Warranties</h4>
                 <p className="text-xs text-[#76716d] mt-0.5">
-                  Genuine systems from WAW, Ambiiance, Meshworkz, Hafele, Bosch, Siemens &amp; Greenply.
+                  Genuine systems from WAW, Ambiiance, Meshworkz, Hafele, Bosch &amp; Greenply.
                 </p>
               </div>
             </Reveal>

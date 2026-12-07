@@ -25,7 +25,7 @@ export const metadata: Metadata = {
     "WAW System Aluminium Windows Siliguri & Sikkim",
     "Ambiiance uPVC Windows North Bengal & Sikkim",
     "Greenply Modular Kitchens Siliguri",
-    "Hafele Bosch Siemens Studio Siliguri",
+    "Hafele Bosch Studio Siliguri",
   ],
   alternates: {
     canonical: "/about",

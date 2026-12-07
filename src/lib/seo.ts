@@ -208,7 +208,7 @@ export function buildRootJsonLd() {
           "Meshworkz Insect Blinds",
           "Greenply BWP Marine Core",
           "Hafele Kitchen Hardware",
-          "Bosch and Siemens Built-in Appliances",
+          "Bosch Built-in Appliances",
           "Remson Glass Railings",
         ],
         hasOfferCatalog: {
