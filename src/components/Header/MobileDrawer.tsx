@@ -181,11 +181,17 @@ export default function MobileDrawer({
 
         {/* Footer Support Info */}
         <div className="p-4 border-t border-gray-100 bg-gray-50 text-xs text-gray-600 space-y-2.5">
-          <div className="flex items-center gap-2">
-            <Phone className="w-4 h-4 text-[#ff5d55]" />
-            <Link href="/contact" onClick={onClose} className="font-semibold text-gray-800 hover:text-[#ff5d55]">
-              Contact Us: {siteBrand.phone}
-            </Link>
+          <div className="flex items-start gap-2">
+            <Phone className="w-4 h-4 text-[#ff5d55] shrink-0 mt-0.5" />
+            <div className="flex flex-wrap items-center gap-x-2 gap-y-1 font-semibold text-gray-800">
+              <a href={siteBrand.phoneHref || "tel:+919832095793"} className="hover:text-[#ff5d55]">
+                {siteBrand.phone}
+              </a>
+              <span className="text-gray-400 font-normal">/</span>
+              <a href={siteBrand.secondaryPhoneHref || "tel:+918945526470"} className="hover:text-[#ff5d55]">
+                {siteBrand.secondaryPhone}
+              </a>
+            </div>
           </div>
           <div className="flex items-center gap-2">
             <MapPin className="w-4 h-4 text-[#ff5d55]" />

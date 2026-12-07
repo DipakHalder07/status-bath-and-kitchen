@@ -5,7 +5,7 @@ export default function manifest(): MetadataRoute.Manifest {
     name: "Status Bath and Kitchen",
     short_name: "Status",
     description:
-      "Bespoke modular kitchens, WAW System Aluminium windows, Ambiiance uPVC windows, custom wardrobes, doors, glass railings, built-in appliances, and Meshworkz insect blinds in Siliguri & North Bengal.",
+      "Bespoke modular kitchens, WAW System Aluminium windows, Ambiiance uPVC windows, custom wardrobes, doors, glass railings, built-in appliances, and Meshworkz insect blinds serving Siliguri, North Bengal & Sikkim.",
     start_url: "/",
     display: "standalone",
     background_color: "#ffffff",

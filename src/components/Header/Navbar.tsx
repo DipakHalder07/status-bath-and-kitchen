@@ -283,16 +283,27 @@ export default function Navbar({
         }`}
       >
         <div className="status-container max-w-[1440px] mx-auto px-5 sm:px-10 lg:px-20 h-8 sm:h-9 flex items-center justify-between">
-          {/* Left: Studio Call Number */}
-          <a
-            href={siteBrand.phoneHref || "tel:+919832095793"}
-            className={`flex items-center space-x-1.5 font-medium transition-colors ${
-              isHeaderSolid ? "text-gray-700 hover:text-[#ff5d55]" : "text-white hover:text-white/90"
-            }`}
-          >
-            <Phone className="w-3.5 h-3.5" />
-            <span>{siteBrand.phone}</span>
-          </a>
+          {/* Left: Studio Call Numbers */}
+          <div className="flex items-center space-x-2.5 font-medium">
+            <a
+              href={siteBrand.phoneHref || "tel:+919832095793"}
+              className={`flex items-center space-x-1.5 transition-colors ${
+                isHeaderSolid ? "text-gray-700 hover:text-[#ff5d55]" : "text-white hover:text-white/90"
+              }`}
+            >
+              <Phone className="w-3.5 h-3.5" />
+              <span>{siteBrand.phone}</span>
+            </a>
+            <span aria-hidden="true" className="hidden md:inline opacity-45">/</span>
+            <a
+              href={siteBrand.secondaryPhoneHref || "tel:+918945526470"}
+              className={`hidden md:inline-flex items-center transition-colors ${
+                isHeaderSolid ? "text-gray-700 hover:text-[#ff5d55]" : "text-white hover:text-white/90"
+              }`}
+            >
+              <span>{siteBrand.secondaryPhone}</span>
+            </a>
+          </div>
 
           {/* Right Utility Links */}
           <div className="flex items-center space-x-4 sm:space-x-6 text-[11px] sm:text-xs">

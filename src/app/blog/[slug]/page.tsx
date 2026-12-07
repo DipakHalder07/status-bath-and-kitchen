@@ -49,7 +49,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   return {
     title,
     description: article.excerpt,
-    keywords: [...article.tags, BRAND_NAME, "Siliguri", "North Bengal"],
+    keywords: [...article.tags, BRAND_NAME, "Siliguri", "North Bengal", "Sikkim"],
     authors: [{ name: article.author.name }],
     alternates: {
       canonical: canonicalUrl,

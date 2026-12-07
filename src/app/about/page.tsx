@@ -17,10 +17,10 @@ import { Reveal } from "@/components/UI/Reveal";
 import { AnimatedCounter } from "@/components/UI/AnimatedCounter";
 
 const highlights = [
-  { value: "20+", countTo: 20, suffix: "+", label: "Years across Siliguri & North Bengal" },
-  { value: "500+", countTo: 500, suffix: "+", label: "Homes completed" },
+  { value: "20+", countTo: 20, suffix: "+", label: "Years across Siliguri, North Bengal & Sikkim" },
+  { value: "3000+", countTo: 3000, suffix: "+", label: "Homes completed" },
   { value: "One team", label: "From design to installation" },
-  { value: "System Aluminium & uPVC", label: "Window specialists" },
+  { value: "After-sale service", label: "Dedicated post-installation support" },
 ];
 
 const solutionAreas = [
@@ -42,12 +42,12 @@ const pillars = [
   {
     title: "German & Austrian hardware",
     description:
-      "We build with moisture-resistant Greenply boards, certified soft-close fittings from Hafele, precision thermal & acoustic window profiles, and appliances from Bosch and Siemens.",
+      "We build with moisture-resistant Greenply boards, certified soft-close fittings from Hafele, precision thermal & acoustic window profiles, and appliances from Bosch.",
   },
   {
-    title: "Built for Siliguri & North Bengal",
+    title: "Built for Siliguri, North Bengal & Sikkim",
     description:
-      "Every cabinet, facade profile, toughened glass railing, and pleated insect screen is selected to handle monsoon humidity, dust, and everyday family use.",
+      "Every cabinet, facade profile, toughened glass railing, and pleated insect screen is selected to handle mountain mist, monsoon humidity, dust, and everyday family use.",
   },
 ];
 
@@ -104,7 +104,7 @@ export default function AboutPage() {
                 About Status
               </span>
               <h1 className="sbk-hero-title text-2xl sm:text-4xl lg:text-[44px] font-medium leading-[1.15] !text-white tracking-tight">
-                Siliguri &amp; North Bengal&apos;s trusted name in modern homes for over 20 years
+                Siliguri, North Bengal &amp; Sikkim&apos;s trusted name in modern homes for over 20 years
               </h1>
             </div>
           </div>
@@ -121,14 +121,15 @@ export default function AboutPage() {
                 Crafted for your home, fitted by our own team
               </h2>
               <p className="text-sm sm:text-[15px] text-[#76716d] leading-relaxed">
-                Status Bath &amp; Kitchen has been designing and fitting homes across full Siliguri
-                and North Bengal for more than two decades. One team handles your modular kitchen,
-                wardrobes, and System Aluminium and uPVC windows.
+                Status Bath &amp; Kitchen has been designing and fitting homes across full Siliguri,
+                North Bengal, and Sikkim for more than two decades. One team handles your modular
+                kitchen, wardrobes, and System Aluminium and uPVC windows. We measure your site and
+                design to your space and lifestyle.
               </p>
               <p className="text-sm sm:text-[15px] text-[#76716d] leading-relaxed">
-                We measure your site, design to your space and lifestyle, and install everything
-                ourselves with premium German and Austrian hardware. Hundreds of families across
-                North Bengal trust us for spaces that look beautiful and last for years.
+                We continue to lead the way in innovation — our products match the highest quality
+                standards to bring modern aesthetics and smart functionality together for families
+                across Siliguri, North Bengal, and Sikkim.
               </p>
 
               <div className="pt-2 flex flex-wrap items-center gap-3">
@@ -252,7 +253,7 @@ export default function AboutPage() {
               <div className="lg:col-span-6 p-6 sm:p-10 lg:p-12 flex flex-col justify-center space-y-5">
                 <div className="space-y-2">
                   <span className="text-xs font-medium text-[#ff5d55] uppercase tracking-wider block">
-                    Serving Full Siliguri &amp; North Bengal
+                    Serving Siliguri, North Bengal &amp; Sikkim
                   </span>
                   <h2 className="text-2xl sm:text-3xl font-medium text-[#332f2c] tracking-tight">
                     Visit our Experience Studio
@@ -260,7 +261,7 @@ export default function AboutPage() {
                   <p className="text-xs sm:text-sm text-[#76716d] leading-relaxed">
                     See our modular kitchens, wardrobes, and System Aluminium and uPVC windows in person at
                     Sevoke Road. Our team visits, measures, and installs across all of Siliguri,
-                    Matigara, Bagdogra, Jalpaiguri, Darjeeling, Kalimpong, Kurseong &amp; Cooch Behar.
+                    Matigara, Bagdogra, Jalpaiguri, Darjeeling, Kalimpong, Kurseong, Cooch Behar &amp; Sikkim.
                   </p>
                 </div>
 

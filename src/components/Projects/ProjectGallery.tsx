@@ -88,7 +88,7 @@ export default function ProjectGallery() {
         <Reveal variant="up">
           <div className="flex items-center justify-between gap-4 mb-6 sm:mb-8">
             <h2 className="text-xl sm:text-2xl lg:text-[28px] font-medium text-[#332f2c] tracking-tight">
-              Recent installations in Siliguri &amp; North Bengal
+              Recent installations in Siliguri, North Bengal &amp; Sikkim
             </h2>
 
             <div className="flex items-center gap-3 shrink-0">

@@ -12,13 +12,13 @@ import {
 
 const blogTitle = "Design Ideas, Home Guides & Modular Living Blog";
 const blogDescription =
-  "Explore architectural guides, modular kitchen layouts, WAW System Aluminium vs Ambiiance uPVC window advice, wardrobe space planning, and glass railing insights for Siliguri & North Bengal homes.";
+  "Explore architectural guides, modular kitchen layouts, WAW System Aluminium vs Ambiiance uPVC window advice, wardrobe space planning, and glass railing insights for Siliguri, North Bengal & Sikkim homes.";
 
 export const metadata: Metadata = {
   title: blogTitle,
   description: blogDescription,
   keywords: [
-    "Modular Kitchen Design Ideas Siliguri",
+    "Modular Kitchen Design Ideas Siliguri & Sikkim",
     "uPVC vs System Aluminium Windows India",
     "Wardrobe Space Planning Guide",
     "Kitchen Countertop Quartz Granite Guide",
@@ -31,7 +31,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: `${blogTitle} | ${BRAND_NAME}`,
     description:
-      "Space planning tips, ergonomic modular kitchen layouts, window system comparisons, and wardrobe guides from Status Bath and Kitchen in Siliguri.",
+      "Space planning tips, ergonomic modular kitchen layouts, window system comparisons, and wardrobe guides from Status Bath and Kitchen serving Siliguri, North Bengal & Sikkim.",
     url: `${SITE_URL}/blog`,
     siteName: BRAND_NAME,
     locale: "en_IN",

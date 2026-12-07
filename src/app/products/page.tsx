@@ -23,7 +23,7 @@ const productsCollectionJsonLd = {
   url: `${SITE_URL}/products`,
   name: "Designs & Solutions — Modular Kitchens, Wardrobes, Doors & Windows",
   description:
-    "Modular kitchens, wardrobes, doors, WAW System Aluminium windows, Ambiiance uPVC windows, glass railings, insect blinds, and built-in appliances in Siliguri & North Bengal.",
+    "Modular kitchens, wardrobes, doors, WAW System Aluminium windows, Ambiiance uPVC windows, glass railings, insect blinds, and built-in appliances in Siliguri, North Bengal & Sikkim.",
   inLanguage: "en-IN",
   isPartOf: {
     "@id": `${SITE_URL}/#website`,
@@ -174,7 +174,7 @@ function ProductsPageContent() {
               <p className="mt-3 text-[14px] sm:text-[16px] text-[#76716d] leading-[24px] font-normal max-w-2xl mx-auto">
                 {activeSectionMeta
                   ? activeSectionMeta.subtitle
-                  : "Modular kitchens, wardrobes, doors, WAW System Aluminium & Ambiiance uPVC windows, glass railings, insect blinds, and built-in appliances — planned and fitted across Siliguri & North Bengal."}
+                  : "Modular kitchens, wardrobes, doors, WAW System Aluminium & Ambiiance uPVC windows, glass railings, insect blinds, and built-in appliances — planned and fitted across Siliguri, North Bengal & Sikkim."}
               </p>
             </div>
           </Reveal>
@@ -327,7 +327,7 @@ function ProductsPageContent() {
               <div>
                 <h4 className="font-medium text-sm text-[#4a4541]">Backed by Brand Warranties</h4>
                 <p className="text-xs text-[#76716d] mt-0.5">
-                  Genuine systems from WAW, Ambiiance, Meshworkz, Hafele, Bosch, Siemens &amp; Greenply.
+                  Genuine systems from WAW, Ambiiance, Meshworkz, Hafele, Bosch &amp; Greenply.
                 </p>
               </div>
             </Reveal>
@@ -345,7 +345,7 @@ function ProductsPageContent() {
               <div>
                 <h4 className="font-medium text-sm text-[#4a4541]">Measured &amp; Fitted On Site</h4>
                 <p className="text-xs text-[#76716d] mt-0.5">
-                  Handled end-to-end by our own trained installation specialists across North Bengal.
+                  Handled end-to-end by our own trained installation specialists across Siliguri, North Bengal &amp; Sikkim.
                 </p>
               </div>
             </Reveal>
@@ -391,7 +391,7 @@ export default function ProductsPage() {
               Everything for Your Home
             </h1>
             <p className="mt-3 text-sm sm:text-base text-[#76716d] max-w-2xl">
-              Modular kitchens, wardrobes, doors, WAW System Aluminium &amp; Ambiiance uPVC windows, glass railings, insect blinds, and built-in appliances — planned and fitted across Siliguri &amp; North Bengal.
+              Modular kitchens, wardrobes, doors, WAW System Aluminium &amp; Ambiiance uPVC windows, glass railings, insect blinds, and built-in appliances — planned and fitted across Siliguri, North Bengal &amp; Sikkim.
             </p>
           </div>
         }

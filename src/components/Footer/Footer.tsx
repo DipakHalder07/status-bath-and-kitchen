@@ -78,9 +78,15 @@ export default function Footer({ showBlogCredit }: FooterProps = {}) {
             <ul className="space-y-3 text-xs sm:text-sm">
               <li className="flex items-start gap-3">
                 <Phone className="w-4 h-4 mt-0.5 shrink-0 text-stone-400" />
-                <a href={siteBrand.phoneHref || "#contact"} className="hover:text-white transition-colors">
-                  {siteBrand.phone}
-                </a>
+                <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
+                  <a href={siteBrand.phoneHref || "tel:+919832095793"} className="hover:text-white transition-colors">
+                    {siteBrand.phone}
+                  </a>
+                  <span aria-hidden="true" className="text-stone-500">/</span>
+                  <a href={siteBrand.secondaryPhoneHref || "tel:+918945526470"} className="hover:text-white transition-colors">
+                    {siteBrand.secondaryPhone}
+                  </a>
+                </div>
               </li>
               <li className="flex items-start gap-3">
                 <Mail className="w-4 h-4 mt-0.5 shrink-0 text-stone-400" />
@@ -204,6 +210,16 @@ export default function Footer({ showBlogCredit }: FooterProps = {}) {
                   <Link href="/contact#faq" className="inline-block hover:text-white hover:translate-x-1 transition-all duration-200">
                     FAQ&apos;s &amp; Queries
                   </Link>
+                </li>
+                <li>
+                  <a
+                    href={siteBrand.googleReviewUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-block hover:text-white hover:translate-x-1 transition-all duration-200"
+                  >
+                    Google Reviews
+                  </a>
                 </li>
               </ul>
             </div>

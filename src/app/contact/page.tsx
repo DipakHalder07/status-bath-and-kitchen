@@ -1,10 +1,12 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import {
   ChevronDown,
+  ChevronLeft,
+  ChevronRight,
   CheckCircle2,
   ExternalLink,
   MapPin,
@@ -19,6 +21,7 @@ import Toast from "@/components/UI/Toast";
 import { useCart } from "@/context/CartContext";
 import { siteBrand } from "@/data/statusData";
 import { Reveal } from "@/components/UI/Reveal";
+import GoogleReviewCard from "@/components/Reviews/GoogleReviewCard";
 import { buildFaqJsonLd, sanitizeJsonLd } from "@/lib/seo";
 
 const contactFaqs = [
@@ -44,10 +47,49 @@ const contactFaqs = [
   },
 ];
 
+const contactHeroSlides = [
+  {
+    id: "studio-kitchen-sign",
+    src: "/images/gallery/kitchen-03.webp",
+    alt: "Status Bath and Kitchen Experience Studio showroom modular kitchen on Sevoke Road, Siliguri",
+    label: "Experience Studio · Modular Kitchens",
+    objectPos: "object-[50%_42%]",
+  },
+  {
+    id: "site-windows-living",
+    src: "/images/site/look-living.jpg",
+    alt: "Slim-frame System Aluminium sliding glass windows installed on site across Siliguri, North Bengal & Sikkim",
+    label: "Site Installation · Windows & Doors",
+    objectPos: "object-center",
+  },
+  {
+    id: "studio-display-island",
+    src: "/images/site/experience-studio.webp",
+    alt: "Showroom kitchen island and bespoke cabinetry display at Status Bath and Kitchen Siliguri",
+    label: "Experience Studio · Sevoke Road",
+    objectPos: "object-[50%_46%]",
+  },
+  {
+    id: "site-waw-casement",
+    src: "/images/site/cat-waw-casement.jpg",
+    alt: "WAW System Aluminium casement and bi-fold windows fitted on site",
+    label: "Site Installation · WAW Windows",
+    objectPos: "object-[50%_45%]",
+  },
+];
+
 export default function ContactPage() {
   const { showToast } = useCart();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [activeSlide, setActiveSlide] = useState(0);
   const [whatsappOptIn, setWhatsappOptIn] = useState(true);
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setActiveSlide((prev) => (prev + 1) % contactHeroSlides.length);
+    }, 4500);
+    return () => clearInterval(timer);
+  }, []);
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(0);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
@@ -108,23 +150,68 @@ export default function ContactPage() {
           </nav>
         </div>
 
-        {/* 2. HERO BANNER WITH CORAL RED BADGE */}
-        <div className="w-full relative h-48 sm:h-64 lg:h-80 overflow-hidden mb-10">
-          <Image
-            src="/images/status/contact_hero.png"
-            alt="Contact Us"
-            fill
-            priority
-            sizes="100vw"
-            className="object-cover object-center"
-          />
-          <div className="absolute inset-0 bg-black/10" />
+        {/* 2. SLIDING STUDIO & SITE HERO BANNER WITH CORAL RED BADGE */}
+        <div className="w-full relative h-56 sm:h-72 lg:h-[360px] overflow-hidden mb-10 bg-stone-950">
+          {contactHeroSlides.map((slide, idx) => (
+            <div
+              key={slide.id}
+              aria-hidden={idx !== activeSlide}
+              className={`absolute inset-0 transition-opacity duration-[1200ms] ease-in-out motion-reduce:transition-none ${
+                idx === activeSlide
+                  ? "opacity-100 z-10"
+                  : "opacity-0 z-0 pointer-events-none"
+              }`}
+            >
+              <Image
+                src={slide.src}
+                alt={slide.alt}
+                fill
+                priority={idx === 0}
+                sizes="100vw"
+                className={`object-cover ${slide.objectPos}`}
+              />
+            </div>
+          ))}
+          <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-black/20 to-black/10 z-20 pointer-events-none" />
 
-          <div className="max-w-[1440px] mx-auto px-5 sm:px-10 lg:px-20 h-full relative">
-            <div className="absolute bottom-6 sm:bottom-10 left-5 sm:left-10 lg:left-20 sbk-hero-eyebrow">
+          <div className="max-w-[1440px] mx-auto px-5 sm:px-10 lg:px-20 h-full relative z-30 flex items-end justify-between pb-6 sm:pb-10 gap-4">
+            <div className="sbk-hero-eyebrow">
               <h1 className="bg-[#ff5d55] !text-white font-medium text-2xl sm:text-3xl lg:text-[42px] leading-[46.2px] px-6 sm:px-8 py-3 sm:py-3.5 shadow-md inline-block">
                 Contact Us
               </h1>
+            </div>
+
+            <div className="hidden sm:flex items-center gap-2.5 bg-black/55 backdrop-blur-md border border-white/20 rounded-full pl-3.5 pr-2 py-1.5 text-white shadow-lg">
+              <span
+                key={contactHeroSlides[activeSlide].id}
+                className="text-[11px] font-medium tracking-wide text-white/95 animate-in fade-in duration-300"
+              >
+                {contactHeroSlides[activeSlide].label}
+              </span>
+              <div className="flex items-center gap-1 pl-1 border-l border-white/20">
+                <button
+                  type="button"
+                  onClick={() =>
+                    setActiveSlide(
+                      (prev) => (prev - 1 + contactHeroSlides.length) % contactHeroSlides.length
+                    )
+                  }
+                  aria-label="Previous showroom or site photo"
+                  className="w-6 h-6 rounded-full hover:bg-white/20 flex items-center justify-center transition-colors cursor-pointer"
+                >
+                  <ChevronLeft className="w-3.5 h-3.5" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() =>
+                    setActiveSlide((prev) => (prev + 1) % contactHeroSlides.length)
+                  }
+                  aria-label="Next showroom or site photo"
+                  className="w-6 h-6 rounded-full hover:bg-white/20 flex items-center justify-center transition-colors cursor-pointer"
+                >
+                  <ChevronRight className="w-3.5 h-3.5" />
+                </button>
+              </div>
             </div>
           </div>
         </div>
@@ -262,7 +349,7 @@ export default function ContactPage() {
                         type="text"
                         value={formData.city}
                         onChange={(e) => setFormData({ ...formData, city: e.target.value })}
-                        placeholder="e.g. Siliguri, Jalpaiguri, Darjeeling..."
+                        placeholder="e.g. Siliguri, Jalpaiguri, Darjeeling, Sikkim..."
                         className="status-input w-full border-b border-[#dcd7d0] py-2 text-base sm:text-[15px] text-[#4a4541] focus:border-[#ff5d55] focus:outline-hidden bg-transparent"
                       />
                     </div>
@@ -316,12 +403,21 @@ export default function ContactPage() {
 
                   <div>
                     <div className="text-[12px] text-[#76716d] mb-0.5">Call our studio:</div>
-                    <a
-                      href={siteBrand.phoneHref || "tel:+919832095793"}
-                      className="font-medium text-[#4a4541] hover:text-[#ff5d55]"
-                    >
-                      {siteBrand.phone}
-                    </a>
+                    <div className="flex flex-wrap items-center gap-x-2 gap-y-1 font-medium text-[#4a4541]">
+                      <a
+                        href={siteBrand.phoneHref || "tel:+919832095793"}
+                        className="hover:text-[#ff5d55]"
+                      >
+                        {siteBrand.phone}
+                      </a>
+                      <span aria-hidden="true" className="text-[#dcd7d0]">/</span>
+                      <a
+                        href={siteBrand.secondaryPhoneHref || "tel:+918945526470"}
+                        className="hover:text-[#ff5d55]"
+                      >
+                        {siteBrand.secondaryPhone}
+                      </a>
+                    </div>
                   </div>
 
                   <div>
@@ -373,7 +469,7 @@ export default function ContactPage() {
                 <div className="flex items-center gap-2">
                   <MapPin className="w-5 h-5 text-[#ff5d55]" />
                   <h4 className="font-medium text-[#4a4541] text-[18px]">
-                    Experience Studio (Siliguri &amp; North Bengal)
+                    Experience Studio (Siliguri, North Bengal &amp; Sikkim)
                   </h4>
                 </div>
 
@@ -382,7 +478,7 @@ export default function ContactPage() {
                 </p>
 
                 <p className="text-xs text-[#4a4541] leading-relaxed font-medium">
-                  Serving Full Siliguri, Matigara, Bagdogra, Jalpaiguri, Darjeeling, Kalimpong, Kurseong &amp; Cooch Behar.
+                  Serving Full Siliguri, Matigara, Bagdogra, Jalpaiguri, Darjeeling, Kalimpong, Kurseong, Cooch Behar &amp; Sikkim.
                 </p>
 
                 <div className="text-xs text-[#76716d] flex items-center gap-2 pt-1 border-t border-[#dcd7d0]">
@@ -400,6 +496,9 @@ export default function ContactPage() {
                   <ExternalLink className="w-3.5 h-3.5" />
                 </a>
               </div>
+
+              {/* Google Reviews QR Code & Direct Review Link */}
+              <GoogleReviewCard variant="card" />
             </Reveal>
           </div>
 

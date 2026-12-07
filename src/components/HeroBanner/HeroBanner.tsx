@@ -1,17 +1,18 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
-import { ChevronRight, ChevronLeft, Phone } from "lucide-react";
+import { ChevronRight, ChevronLeft, Phone, Sparkles } from "lucide-react";
 import { siteBrand } from "@/data/statusData";
 
 interface HeroCopy {
-  eyebrow: string;
+  eyebrow?: string;
   headline: string;
   subtext: string;
 }
 
 interface HeroSlide extends HeroCopy {
   id: string;
+  highlight?: string;
   desktopImg: string;
   mobileImg: string;
   alt: string;
@@ -22,62 +23,41 @@ interface HeroSlide extends HeroCopy {
 const slides: HeroSlide[] = [
   {
     id: "uttorayan-kitchen",
+    highlight: "Biggest Modular Kitchen Gallery in North Bengal",
     desktopImg: "/images/hero-uttorayan-original.jpg",
     mobileImg: "/images/hero-mobile-1-kitchen.webp",
-    alt: "Custom modular island kitchen installed across Siliguri and North Bengal by Status Bath and Kitchen",
-    eyebrow: "Siliguri & North Bengal · Custom Home Interiors",
-    headline: "Real kitchens built for Siliguri & North Bengal.",
-    subtext: "Custom modular island kitchens and storage crafted across Siliguri & North Bengal by our in-house team.",
+    alt: "Custom modular island kitchen installed across Siliguri, North Bengal and Sikkim by Status Bath and Kitchen",
+    headline: "Real kitchens built for Siliguri, North Bengal & Sikkim.",
+    subtext: "Custom modular island kitchens and storage crafted across Siliguri, North Bengal & Sikkim by our in-house team.",
     mobileCopy: {
-      eyebrow: "Siliguri & North Bengal · Modular Kitchens",
-      headline: "Modular kitchens for Siliguri & North Bengal.",
-      subtext: "Explore fluted islands, built-in appliances & German hardware crafted across North Bengal.",
+      headline: "Modular kitchens for Siliguri, North Bengal & Sikkim.",
+      subtext: "Explore fluted islands, built-in appliances & German hardware crafted across North Bengal & Sikkim.",
     },
     objectPosition: "object-[50%_38%] md:object-[50%_25%]",
   },
   {
     id: "studio-kitchen",
     desktopImg: "/images/hero-studio-kitchen.webp",
-    mobileImg: "/images/hero-mobile-2-bath.webp",
-    alt: "Showroom modular kitchen and serene modern bathroom space by Status Bath and Kitchen",
-    eyebrow: "Experience Studio · Siliguri & North Bengal",
+    mobileImg: "/images/hero-mobile-4-showroom.webp",
+    alt: "Showroom modular kitchen and architectural displays at Status Bath and Kitchen Experience Studio",
+    eyebrow: "Experience Studio · Siliguri, North Bengal & Sikkim",
     headline: "Modular kitchens, engineered to last.",
-    subtext: "Explore fluted islands, built-in appliances & German hardware serving all of Siliguri & North Bengal.",
+    subtext: "Explore fluted islands, built-in appliances & German hardware serving Siliguri, North Bengal & Sikkim.",
     mobileCopy: {
-      eyebrow: "Bath & Sanitaryware Concepts",
-      headline: "Serene bath spaces, fitted cleanly.",
-      subtext: "Toughened glass enclosures, stone vanities & concealed fixtures planned across North Bengal.",
-    },
-    objectPosition: "object-[50%_35%] md:object-[50%_20%]",
-  },
-  {
-    id: "studio-bath",
-    desktopImg: "/images/hero-studio-bath.webp",
-    mobileImg: "/images/hero-mobile-3-windows.webp",
-    alt: "Modern bath concepts and slim black sliding glass balcony doors by Status Bath and Kitchen",
-    eyebrow: "Bath & Sanitaryware Concepts",
-    headline: "Serene bath spaces, fitted cleanly.",
-    subtext: "Toughened glass enclosures, stone vanities & concealed fixtures planned around your space.",
-    mobileCopy: {
-      eyebrow: "WAW System Aluminium & Glass Railings",
-      headline: "Precision windows, installed by our team.",
-      subtext: "Slim black sliding doors & frameless balcony railings fitted across Siliguri & North Bengal.",
+      eyebrow: "Status Bath & Kitchen · North Bengal & Sikkim",
+      headline: "Step inside our Experience Studio.",
+      subtext: "Walk through full-size kitchens, wardrobes & window displays serving North Bengal & Sikkim.",
     },
     objectPosition: "object-[50%_35%] md:object-[50%_20%]",
   },
   {
     id: "studio-windows",
     desktopImg: "/images/hero-studio-windows.webp",
-    mobileImg: "/images/hero-mobile-4-showroom.webp",
-    alt: "Status Bath and Kitchen Experience Studio serving Siliguri and North Bengal",
+    mobileImg: "/images/hero-mobile-3-windows.webp",
+    alt: "Status Bath and Kitchen Experience Studio serving Siliguri, North Bengal and Sikkim",
     eyebrow: "WAW System Aluminium & Glass Railings",
     headline: "Precision windows, installed by our team.",
-    subtext: "Slim black sliding doors & frameless balcony railings fitted across Siliguri & North Bengal.",
-    mobileCopy: {
-      eyebrow: "Status Bath & Kitchen · Siliguri & North Bengal",
-      headline: "Step inside our Experience Studio.",
-      subtext: "Walk through full-size kitchens, wardrobes & bath displays serving all of North Bengal.",
-    },
+    subtext: "Slim black sliding doors & frameless balcony railings fitted across Siliguri, North Bengal & Sikkim.",
     objectPosition: "object-[50%_32%] md:object-[50%_20%]",
   },
   {
@@ -85,9 +65,9 @@ const slides: HeroSlide[] = [
     desktopImg: "/images/hero-kitchen-couple.webp",
     mobileImg: "/images/hero-kitchen-couple-mobile.webp",
     alt: "Couple in a custom olive-green modular kitchen by Status Bath and Kitchen",
-    eyebrow: "Status Bath & Kitchen · Siliguri & North Bengal",
+    eyebrow: "Status Bath & Kitchen · North Bengal & Sikkim",
     headline: "Kitchens designed around the way you cook.",
-    subtext: "Custom modular kitchens, wardrobes & fitted spaces crafted across Siliguri & North Bengal.",
+    subtext: "Custom modular kitchens, wardrobes & fitted spaces crafted across Siliguri, North Bengal & Sikkim.",
     objectPosition: "object-center",
   },
   {
@@ -97,17 +77,17 @@ const slides: HeroSlide[] = [
     alt: "Family relaxing by sleek black sliding windows from Status Bath and Kitchen",
     eyebrow: "WAW System Aluminium & Ambiiance uPVC",
     headline: "Built for brighter, quieter homes.",
-    subtext: "Weatherproof sliding windows, glass railings & insect screens fitted across North Bengal.",
+    subtext: "Weatherproof sliding windows, glass railings & insect screens fitted across North Bengal & Sikkim.",
     objectPosition: "object-[26%_center] md:object-center",
   },
 ];
 
 function ResponsiveSlideText({
   mobile,
-  desktop,
+  desktop = "",
 }: {
   mobile?: string;
-  desktop: string;
+  desktop?: string;
 }) {
   if (!mobile || mobile === desktop) {
     return <>{desktop}</>;
@@ -142,16 +122,17 @@ export default function HeroBanner() {
   const activeSlide = slides[currentSlide];
 
   return (
-    <section className="relative w-full h-[75svh] sm:h-screen min-h-[520px] max-h-[1080px] bg-stone-900 overflow-hidden">
+    <section className="relative w-full h-[75svh] sm:h-screen min-h-[520px] max-h-[1080px] bg-stone-950 overflow-hidden">
       {/* Background Hero Picture */}
       <div className="absolute inset-0 w-full h-full">
         {slides.map((slide, idx) => (
           <div
             key={slide.id + idx}
-            className={`absolute inset-0 w-full h-full transition-[opacity,transform] duration-[1100ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${
+            aria-hidden={idx !== currentSlide}
+            className={`absolute inset-0 w-full h-full transition-opacity duration-[1200ms] ease-in-out motion-reduce:transition-none ${
               idx === currentSlide
-                ? "opacity-100 scale-100 z-10"
-                : "opacity-0 scale-[1.04] z-0 pointer-events-none"
+                ? "opacity-100 z-10"
+                : "opacity-0 z-0 pointer-events-none"
             }`}
           >
             <picture className="w-full h-full block">
@@ -183,13 +164,21 @@ export default function HeroBanner() {
       {/* Bottom Bar: Editorial Text (Left) + Primary CTA (Right) */}
       <div className="absolute inset-x-0 bottom-12 sm:bottom-14 md:bottom-16 z-20">
         <div className="max-w-[1440px] mx-auto px-5 sm:px-10 lg:px-20 flex flex-col md:flex-row md:items-end justify-between gap-4 sm:gap-6">
-          <div key={activeSlide.id} className="max-w-md lg:max-w-lg space-y-1.5 text-white">
-            <span className="sbk-hero-eyebrow text-[11px] sm:text-xs font-medium uppercase tracking-wider !text-white/85 block">
-              <ResponsiveSlideText
-                mobile={activeSlide.mobileCopy?.eyebrow}
-                desktop={activeSlide.eyebrow}
-              />
-            </span>
+          <div key={activeSlide.id} className="max-w-lg lg:max-w-xl space-y-2 text-white">
+            {activeSlide.highlight && (
+              <div className="sbk-hero-eyebrow inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/95 text-[#332f2c] text-[11px] sm:text-xs font-semibold tracking-wide shadow-lg border border-white/60">
+                <Sparkles className="w-3.5 h-3.5 text-[#ff5247] shrink-0" />
+                <span>{activeSlide.highlight}</span>
+              </div>
+            )}
+            {(activeSlide.eyebrow || activeSlide.mobileCopy?.eyebrow) && (
+              <span className="sbk-hero-eyebrow text-[11px] sm:text-xs font-medium uppercase tracking-wider !text-white/85 block">
+                <ResponsiveSlideText
+                  mobile={activeSlide.mobileCopy?.eyebrow}
+                  desktop={activeSlide.eyebrow}
+                />
+              </span>
+            )}
             <h1 className="sbk-hero-title text-xl sm:text-3xl lg:text-[36px] font-medium !text-white leading-tight tracking-tight drop-shadow-sm">
               <ResponsiveSlideText
                 mobile={activeSlide.mobileCopy?.headline}

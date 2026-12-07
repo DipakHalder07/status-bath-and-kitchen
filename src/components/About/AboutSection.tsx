@@ -8,10 +8,10 @@ import { Reveal } from "@/components/UI/Reveal";
 import { AnimatedCounter } from "@/components/UI/AnimatedCounter";
 
 const highlights = [
-  { value: "20+", countTo: 20, suffix: "+", label: "Years across Siliguri & North Bengal" },
-  { value: "500+", countTo: 500, suffix: "+", label: "Homes completed" },
+  { value: "20+", countTo: 20, suffix: "+", label: "Years across Siliguri, North Bengal & Sikkim" },
+  { value: "3000+", countTo: 3000, suffix: "+", label: "Homes completed" },
   { value: "One team", label: "From design to installation" },
-  { value: "System Aluminium & uPVC", label: "Window specialists" },
+  { value: "After-sale service", label: "Dedicated post-installation support" },
 ];
 
 export default function AboutSection() {
@@ -33,14 +33,16 @@ export default function AboutSection() {
               About Status
             </span>
             <h2 className="text-xl sm:text-2xl lg:text-[28px] font-medium text-[#332f2c] tracking-tight leading-snug">
-              Trusted across Siliguri &amp; North Bengal for over 20 years
+              Trusted across Siliguri, North Bengal &amp; Sikkim for over 20 years
             </h2>
             <p className="text-xs sm:text-sm text-[#76716d] leading-relaxed max-w-xl font-normal">
-              Status Bath &amp; Kitchen has been designing and fitting homes across Siliguri and all
-              of North Bengal for more than two decades. One team handles your modular kitchen,
-              wardrobes, and System Aluminium and uPVC windows. We measure on site across Siliguri,
-              Jalpaiguri, Darjeeling, Kalimpong, Cooch Behar &amp; beyond, and install everything
-              ourselves with German and Austrian hardware.
+              Status Bath &amp; Kitchen has been designing and fitting homes across full Siliguri,
+              North Bengal &amp; Sikkim for more than two decades. One team handles your modular
+              kitchen, wardrobes, and System Aluminium and uPVC windows. We measure your site and
+              design to your space and lifestyle across Siliguri, Jalpaiguri, Darjeeling, Kalimpong,
+              Cooch Behar, Sikkim &amp; beyond. We continue to lead the way in innovation — our
+              products match the highest quality standards to bring modern aesthetics and smart
+              functionality together.
             </p>
             <div className="pt-2">
               <Link

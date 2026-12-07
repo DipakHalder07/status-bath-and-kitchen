@@ -182,7 +182,7 @@ export function buildTestimonialsJsonLd(siteUrl: string) {
         about: {
           "@type": "Service",
           name: item.solutionCategory,
-          areaServed: "Siliguri & North Bengal",
+          areaServed: "Siliguri, North Bengal & Sikkim",
         },
       },
       {

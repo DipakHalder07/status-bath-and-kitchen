@@ -11,8 +11,8 @@ export const BRAND_LOGO_HEIGHT = 314;
 export const LOCAL_GEO_META: Record<string, string> = {
   "geo.region": "IN-WB",
   "geo.placename": "Siliguri, West Bengal",
-  "geo.position": "26.7271;88.3953",
-  ICBM: "26.7271, 88.3953",
+  "geo.position": "26.747951;88.4388578",
+  ICBM: "26.747951, 88.4388578",
 };
 
 export const OG_IMAGES = {
@@ -61,6 +61,9 @@ export const SERVICE_AREAS = [
   "Islampur",
   "North Bengal",
   "Sikkim",
+  "Gangtok",
+  "Namchi",
+  "Pakyong",
 ];
 
 /** Escapes `<` so embedded JSON-LD cannot prematurely close `<script>` tags. */
@@ -137,7 +140,7 @@ export function buildRootJsonLd() {
           `${SITE_URL}${OG_IMAGES.gallery.url}`,
         ],
         description:
-          "Status Bath and Kitchen is an integrated showroom studio in Siliguri for modular kitchens, WAW System Aluminium windows, Ambiiance uPVC windows, custom wardrobes, architectural doors, toughened glass railings, built-in kitchen appliances, and Meshworkz insect blinds across Siliguri & North Bengal.",
+          "Status Bath and Kitchen is an integrated showroom studio in Siliguri for modular kitchens, WAW System Aluminium windows, Ambiiance uPVC windows, custom wardrobes, architectural doors, toughened glass railings, built-in kitchen appliances, and Meshworkz insect blinds across Siliguri, North Bengal & Sikkim.",
         telephone: siteBrand.phone,
         email: siteBrand.email,
         priceRange: "$$",
@@ -154,8 +157,8 @@ export function buildRootJsonLd() {
         },
         geo: {
           "@type": "GeoCoordinates",
-          latitude: 26.7271,
-          longitude: 88.3953,
+          latitude: 26.747951,
+          longitude: 88.4388578,
         },
         areaServed: SERVICE_AREAS.map((area) => ({
           "@type": "Place",
@@ -185,6 +188,14 @@ export function buildRootJsonLd() {
             areaServed: "IN",
             availableLanguage: ["English", "Hindi", "Bengali"],
           },
+          {
+            "@type": "ContactPoint",
+            telephone: siteBrand.secondaryPhone,
+            email: siteBrand.email,
+            contactType: "sales",
+            areaServed: "IN",
+            availableLanguage: ["English", "Hindi", "Bengali"],
+          },
         ],
         knowsAbout: [
           "Modular Kitchens",
@@ -197,7 +208,7 @@ export function buildRootJsonLd() {
           "Meshworkz Insect Blinds",
           "Greenply BWP Marine Core",
           "Hafele Kitchen Hardware",
-          "Bosch and Siemens Built-in Appliances",
+          "Bosch Built-in Appliances",
           "Remson Glass Railings",
         ],
         hasOfferCatalog: {
@@ -221,7 +232,7 @@ export function buildRootJsonLd() {
         url: SITE_URL,
         name: siteBrand.name,
         description:
-          "Modular kitchens, WAW System Aluminium & Ambiiance uPVC windows, wardrobes, doors, glass railings, built-in appliances, and Meshworkz insect blinds in Siliguri & North Bengal.",
+          "Modular kitchens, WAW System Aluminium & Ambiiance uPVC windows, wardrobes, doors, glass railings, built-in appliances, and Meshworkz insect blinds serving Siliguri, North Bengal & Sikkim.",
         publisher: {
           "@id": `${SITE_URL}/#store`,
         },

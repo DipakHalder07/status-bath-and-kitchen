@@ -10,6 +10,7 @@ import {
   X,
 } from "lucide-react";
 import { Reveal } from "@/components/UI/Reveal";
+import GoogleReviewCard from "@/components/Reviews/GoogleReviewCard";
 import { useCart } from "@/context/CartContext";
 import {
   clientVideoTestimonials,
@@ -179,7 +180,7 @@ export default function ClientTestimonials() {
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6 sm:mb-9">
             <div className="max-w-2xl">
               <p className="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.18em] text-[#ff5d55] mb-2">
-                Client Stories &middot; Siliguri &amp; North Bengal
+                Client Stories &middot; Siliguri, North Bengal &amp; Sikkim
               </p>
               <h2
                 id="client-testimonials-heading"
@@ -252,6 +253,11 @@ export default function ClientTestimonials() {
             style={{ width: `${scrollProgress}%` }}
           />
         </div>
+
+        {/* Google Review QR Code & Direct Review Link */}
+        <Reveal variant="up" delay={120}>
+          <GoogleReviewCard variant="banner" />
+        </Reveal>
       </div>
     </section>
   );

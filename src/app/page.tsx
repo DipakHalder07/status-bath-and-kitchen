@@ -68,7 +68,7 @@ export default function Home() {
         {/* 6. Visit our experience studio */}
         <StoreLocatorSection />
 
-        {/* 7. Project gallery / Recent installations in Siliguri & North Bengal */}
+        {/* 7. Project gallery / Recent installations in Siliguri, North Bengal & Sikkim */}
         <ProjectGallery />
 
         {/* 8. Our services */}

@@ -86,15 +86,15 @@ const STATIC_PAGES: IndexEntry[] = [
     title: "All Products & Solutions",
     subtitle: "Browse kitchens, wardrobes, doors, windows and more",
     href: "/products",
-    fields: [{ text: "all products solutions catalog catalogue shop browse range collection", weight: 2 }],
+    fields: [{ text: "all products solutions catalog catalogue shop browse range collection siliguri north bengal sikkim", weight: 2 }],
   },
   {
     id: "page-gallery",
     type: "page",
     title: "Project Gallery",
-    subtitle: "Recent installations across Siliguri & North Bengal",
+    subtitle: "Recent installations across Siliguri, North Bengal & Sikkim",
     href: "/gallery",
-    fields: [{ text: "gallery projects photos pictures images installations portfolio work inspiration", weight: 2 }],
+    fields: [{ text: "gallery projects photos pictures images installations portfolio work inspiration siliguri north bengal sikkim", weight: 2 }],
   },
   {
     id: "page-blog",
@@ -110,7 +110,7 @@ const STATIC_PAGES: IndexEntry[] = [
     title: "About Us",
     subtitle: "Our story, studio and team",
     href: "/about",
-    fields: [{ text: "about us story company team who we are brand history", weight: 2 }],
+    fields: [{ text: "about us story company team who we are brand history siliguri north bengal sikkim", weight: 2 }],
   },
   {
     id: "page-contact",
@@ -120,7 +120,7 @@ const STATIC_PAGES: IndexEntry[] = [
     href: "/contact",
     fields: [
       {
-        text: "contact phone call whatsapp email address location map directions studio showroom store visit hours timing",
+        text: "contact phone call whatsapp email address location map directions studio showroom store visit hours timing siliguri north bengal sikkim gangtok",
         weight: 2,
       },
     ],
