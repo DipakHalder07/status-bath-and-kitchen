@@ -37,7 +37,7 @@ export const metadata: Metadata = {
     siteName: BRAND_NAME,
     title: "About Status Bath and Kitchen | Siliguri, North Bengal & Sikkim",
     description:
-      "Over 20 years and 500+ homes completed across Siliguri, North Bengal & Sikkim by one dedicated design-to-installation team.",
+      "Over 20 years and 3000+ homes completed across Siliguri, North Bengal & Sikkim by one dedicated design-to-installation team.",
     images: [OG_IMAGES.studio],
   },
   twitter: {

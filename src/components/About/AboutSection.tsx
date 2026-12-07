@@ -9,9 +9,9 @@ import { AnimatedCounter } from "@/components/UI/AnimatedCounter";
 
 const highlights = [
   { value: "20+", countTo: 20, suffix: "+", label: "Years across Siliguri, North Bengal & Sikkim" },
-  { value: "500+", countTo: 500, suffix: "+", label: "Homes completed" },
+  { value: "3000+", countTo: 3000, suffix: "+", label: "Homes completed" },
   { value: "One team", label: "From design to installation" },
-  { value: "System Aluminium & uPVC", label: "Window specialists" },
+  { value: "After-sale service", label: "Dedicated post-installation support" },
 ];
 
 export default function AboutSection() {
