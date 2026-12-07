@@ -39,6 +39,26 @@ export const clientVideoTestimonials: VideoTestimonial[] = [
     uploadDate: "2026-11-15T10:00:00+05:30",
   },
   {
+    id: "darpan-88-waw-windows",
+    headline: "WAW Aluminium Windows at Darpan 88, Siliguri",
+    clientName: "Darpan 88 — Cygnus",
+    roleOrLocation: "Residential Tower · Siliguri",
+    city: "Siliguri, West Bengal",
+    solutionCategory: "WAW System Aluminium Windows",
+    consultationType: "WAW System Aluminium Windows",
+    quote:
+      "At Darpan 88, we used WAW System Aluminium windows to give every outside view a clean & minimal finish.",
+    seoDescription:
+      "Project showcase reel featuring WAW System Aluminium windows installed across the Darpan 88 residential tower in Siliguri by Status Bath and Kitchen.",
+    videoSrc: "/videos/testimonials/darpan-88-waw-windows-siliguri.mp4",
+    posterSrc: "/images/testimonials/darpan-88-waw-windows-siliguri.webp",
+    width: 540,
+    height: 960,
+    durationLabel: "0:25",
+    isoDuration: "PT25S",
+    uploadDate: "2026-12-07T16:26:00+05:30",
+  },
+  {
     id: "siliguri-villa-curtain-wall",
     headline: "8–9 ft Sliding Windows & Curtain Wall Glazing",
     clientName: "Siliguri Villa Homeowner",

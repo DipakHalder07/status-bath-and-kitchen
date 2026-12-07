@@ -189,9 +189,9 @@ export default function ClientTestimonials() {
                 Trusted by homeowners, hotels &amp; builders
               </h2>
               <p className="text-sm text-[#706a65] mt-1.5 leading-relaxed">
-                Hear directly from families in Uttorayon, Siliguri, Trinity Hotel
-                Banquet &amp; Spa, and Home Square Mall on product quality, sound
-                insulation, and after-sales support.
+                Hear directly from homeowners in Uttorayon, Siliguri and project showcases including
+                Darpan 88, Trinity Hotel Banquet &amp; Spa, and Home Square Mall on product quality,
+                acoustic glazing, and after-sales care.
               </p>
             </div>
 
