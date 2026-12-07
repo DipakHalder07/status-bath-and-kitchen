@@ -122,16 +122,17 @@ export default function HeroBanner() {
   const activeSlide = slides[currentSlide];
 
   return (
-    <section className="relative w-full h-[75svh] sm:h-screen min-h-[520px] max-h-[1080px] bg-stone-900 overflow-hidden">
+    <section className="relative w-full h-[75svh] sm:h-screen min-h-[520px] max-h-[1080px] bg-stone-950 overflow-hidden">
       {/* Background Hero Picture */}
       <div className="absolute inset-0 w-full h-full">
         {slides.map((slide, idx) => (
           <div
             key={slide.id + idx}
-            className={`absolute inset-0 w-full h-full transition-[opacity,transform] duration-[1100ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${
+            aria-hidden={idx !== currentSlide}
+            className={`absolute inset-0 w-full h-full transition-opacity duration-[1200ms] ease-in-out motion-reduce:transition-none ${
               idx === currentSlide
-                ? "opacity-100 scale-100 z-10"
-                : "opacity-0 scale-[1.04] z-0 pointer-events-none"
+                ? "opacity-100 z-10"
+                : "opacity-0 z-0 pointer-events-none"
             }`}
           >
             <picture className="w-full h-full block">

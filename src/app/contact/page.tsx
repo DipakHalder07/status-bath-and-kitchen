@@ -151,14 +151,15 @@ export default function ContactPage() {
         </div>
 
         {/* 2. SLIDING STUDIO & SITE HERO BANNER WITH CORAL RED BADGE */}
-        <div className="w-full relative h-56 sm:h-72 lg:h-[360px] overflow-hidden mb-10 bg-stone-900">
+        <div className="w-full relative h-56 sm:h-72 lg:h-[360px] overflow-hidden mb-10 bg-stone-950">
           {contactHeroSlides.map((slide, idx) => (
             <div
               key={slide.id}
-              className={`absolute inset-0 transition-[opacity,transform] duration-[900ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${
+              aria-hidden={idx !== activeSlide}
+              className={`absolute inset-0 transition-opacity duration-[1200ms] ease-in-out motion-reduce:transition-none ${
                 idx === activeSlide
-                  ? "opacity-100 scale-100 z-10"
-                  : "opacity-0 scale-[1.03] z-0 pointer-events-none"
+                  ? "opacity-100 z-10"
+                  : "opacity-0 z-0 pointer-events-none"
               }`}
             >
               <Image
@@ -171,9 +172,9 @@ export default function ContactPage() {
               />
             </div>
           ))}
-          <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-black/20 to-black/10 z-15 pointer-events-none" />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-black/20 to-black/10 z-20 pointer-events-none" />
 
-          <div className="max-w-[1440px] mx-auto px-5 sm:px-10 lg:px-20 h-full relative z-20 flex items-end justify-between pb-6 sm:pb-10 gap-4">
+          <div className="max-w-[1440px] mx-auto px-5 sm:px-10 lg:px-20 h-full relative z-30 flex items-end justify-between pb-6 sm:pb-10 gap-4">
             <div className="sbk-hero-eyebrow">
               <h1 className="bg-[#ff5d55] !text-white font-medium text-2xl sm:text-3xl lg:text-[42px] leading-[46.2px] px-6 sm:px-8 py-3 sm:py-3.5 shadow-md inline-block">
                 Contact Us
@@ -181,7 +182,10 @@ export default function ContactPage() {
             </div>
 
             <div className="hidden sm:flex items-center gap-2.5 bg-black/55 backdrop-blur-md border border-white/20 rounded-full pl-3.5 pr-2 py-1.5 text-white shadow-lg">
-              <span className="text-[11px] font-medium tracking-wide text-white/95">
+              <span
+                key={contactHeroSlides[activeSlide].id}
+                className="text-[11px] font-medium tracking-wide text-white/95 animate-in fade-in duration-300"
+              >
                 {contactHeroSlides[activeSlide].label}
               </span>
               <div className="flex items-center gap-1 pl-1 border-l border-white/20">
