@@ -24,9 +24,9 @@ export const OG_IMAGES = {
     type: "image/webp",
   },
   studio: {
-    url: "/images/site/experience-studio.webp",
-    width: 1680,
-    height: 1268,
+    url: "/images/gallery/kitchen-03.webp",
+    width: 1200,
+    height: 800,
     alt: "Status Bath and Kitchen Experience Studio — Sevoke Road, Siliguri",
     type: "image/webp",
   },

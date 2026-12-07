@@ -64,8 +64,8 @@ const contactHeroSlides = [
   },
   {
     id: "studio-display-island",
-    src: "/images/site/experience-studio.webp",
-    alt: "Showroom kitchen island and bespoke cabinetry display at Status Bath and Kitchen Siliguri",
+    src: "/images/gallery/kitchen-16.webp",
+    alt: "Anthracite shaker island showroom kitchen display at Status Bath and Kitchen Siliguri",
     label: "Experience Studio · Sevoke Road",
     objectPos: "object-[50%_46%]",
   },
