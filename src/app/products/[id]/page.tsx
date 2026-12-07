@@ -38,7 +38,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const title = product.name;
   const description =
     product.description ||
-    `Explore ${product.name} at Status Bath and Kitchen on Sevoke Road, Siliguri. Custom modular craftsmanship with expert showroom consultation and certified installation across North Bengal.`;
+    `Explore ${product.name} at Status Bath and Kitchen on Sevoke Road, Siliguri. Custom modular craftsmanship with expert showroom consultation and certified installation across Siliguri, North Bengal & Sikkim.`;
   const canonicalUrl = `${SITE_URL}/products/${product.id}`;
   const imageUrl = product.image.startsWith("http")
     ? product.image
@@ -52,8 +52,10 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       product.category,
       ...(product.finish ? [product.finish] : []),
       `${product.category} Siliguri`,
+      `${product.category} Sikkim`,
       BRAND_NAME,
       "North Bengal",
+      "Sikkim",
     ],
     alternates: {
       canonical: canonicalUrl,

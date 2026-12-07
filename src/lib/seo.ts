@@ -61,6 +61,9 @@ export const SERVICE_AREAS = [
   "Islampur",
   "North Bengal",
   "Sikkim",
+  "Gangtok",
+  "Namchi",
+  "Pakyong",
 ];
 
 /** Escapes `<` so embedded JSON-LD cannot prematurely close `<script>` tags. */
@@ -137,7 +140,7 @@ export function buildRootJsonLd() {
           `${SITE_URL}${OG_IMAGES.gallery.url}`,
         ],
         description:
-          "Status Bath and Kitchen is an integrated showroom studio in Siliguri for modular kitchens, WAW System Aluminium windows, Ambiiance uPVC windows, custom wardrobes, architectural doors, toughened glass railings, built-in kitchen appliances, and Meshworkz insect blinds across Siliguri & North Bengal.",
+          "Status Bath and Kitchen is an integrated showroom studio in Siliguri for modular kitchens, WAW System Aluminium windows, Ambiiance uPVC windows, custom wardrobes, architectural doors, toughened glass railings, built-in kitchen appliances, and Meshworkz insect blinds across Siliguri, North Bengal & Sikkim.",
         telephone: siteBrand.phone,
         email: siteBrand.email,
         priceRange: "$$",
@@ -221,7 +224,7 @@ export function buildRootJsonLd() {
         url: SITE_URL,
         name: siteBrand.name,
         description:
-          "Modular kitchens, WAW System Aluminium & Ambiiance uPVC windows, wardrobes, doors, glass railings, built-in appliances, and Meshworkz insect blinds in Siliguri & North Bengal.",
+          "Modular kitchens, WAW System Aluminium & Ambiiance uPVC windows, wardrobes, doors, glass railings, built-in appliances, and Meshworkz insect blinds serving Siliguri, North Bengal & Sikkim.",
         publisher: {
           "@id": `${SITE_URL}/#store`,
         },

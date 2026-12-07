@@ -116,7 +116,7 @@ export default function ConsultationModal() {
                   </label>
                   <input
                     type="text"
-                    placeholder="e.g. Your city"
+                    placeholder="e.g. Siliguri, Jalpaiguri, Sikkim..."
                     value={city}
                     onChange={(e) => setCity(e.target.value)}
                     className="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-base sm:text-xs text-gray-900 focus:border-[#c0262d] focus:outline-hidden"

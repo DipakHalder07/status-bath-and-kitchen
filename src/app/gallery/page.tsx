@@ -272,14 +272,14 @@ export default function GalleryPage() {
           <div className="relative z-10 max-w-[1440px] mx-auto px-5 sm:px-10 lg:px-20 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
             <Reveal variant="up" className="max-w-2xl space-y-2.5">
               <span className="text-xs font-medium text-[#ff5d55] uppercase tracking-wider block">
-                Siliguri &amp; North Bengal Installations
+                Siliguri, North Bengal &amp; Sikkim Installations
               </span>
               <h1 className="text-2xl sm:text-3xl lg:text-[38px] font-medium text-[#332f2c] tracking-tight leading-tight">
                 Project &amp; Studio Gallery
               </h1>
               <p className="text-xs sm:text-sm text-[#76716d] leading-relaxed">
                 Modular kitchens, showroom displays, bespoke finishes, and custom home installations
-                crafted across Siliguri and North Bengal.
+                crafted across Siliguri, North Bengal, and Sikkim.
               </p>
             </Reveal>
 

@@ -43,13 +43,13 @@ export default function StoreLocatorSection() {
             className="status-glass-dark status-card w-full max-w-md rounded-xl bg-black/45 backdrop-blur-md border border-white/15 p-6 sm:p-10 text-white shadow-2xl"
           >
             <span className="text-[11px] sm:text-xs font-medium uppercase tracking-wider text-[#ff5d55] block mb-2">
-              Serving Full Siliguri &amp; North Bengal
+              Serving Siliguri, North Bengal &amp; Sikkim
             </span>
             <h2 className="text-xl sm:text-2xl lg:text-[28px] font-medium !text-white tracking-tight">
               Visit our Experience Studio
             </h2>
             <p className="text-xs sm:text-sm text-white/90 mt-3 sm:mt-4 leading-relaxed font-normal">
-              Explore modular kitchens, wardrobes, and System Aluminium and uPVC windows at our Sevoke Road studio. Our team visits, measures, and installs across all of Siliguri, Matigara, Bagdogra, Jalpaiguri, Darjeeling, Kalimpong, Kurseong &amp; Cooch Behar.
+              Explore modular kitchens, wardrobes, and System Aluminium and uPVC windows at our Sevoke Road studio. Our team visits, measures, and installs across all of Siliguri, Matigara, Bagdogra, Jalpaiguri, Darjeeling, Kalimpong, Kurseong, Cooch Behar &amp; Sikkim.
             </p>
 
             <div className="mt-6 sm:mt-8">

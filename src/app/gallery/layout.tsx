@@ -10,18 +10,18 @@ import {
 
 const galleryTitle = "Project & Studio Gallery — Siliguri Home Installations";
 const galleryDescription =
-  "Browse completed modular kitchens, showroom shutter finishes, sliding doors, WAW System Aluminium windows, Ambiiance uPVC windows, and custom home installations from Status Bath and Kitchen in Siliguri.";
+  "Browse completed modular kitchens, showroom shutter finishes, sliding doors, WAW System Aluminium windows, Ambiiance uPVC windows, and custom home installations from Status Bath and Kitchen across Siliguri, North Bengal, and Sikkim.";
 
 export const metadata: Metadata = {
   title: galleryTitle,
   description: galleryDescription,
   keywords: [
-    "Modular Kitchen Gallery Siliguri",
+    "Modular Kitchen Gallery Siliguri & Sikkim",
     "Status Bath and Kitchen Projects",
     "Experience Studio Photos Sevoke Road",
     "Uttarayan Siliguri Home Installations",
-    "WAW Aluminium Window Installations",
-    "North Bengal Modular Kitchen Photos",
+    "WAW Aluminium Window Installations Sikkim",
+    "North Bengal & Sikkim Modular Kitchen Photos",
   ],
   alternates: {
     canonical: "/gallery",
@@ -33,14 +33,14 @@ export const metadata: Metadata = {
     siteName: BRAND_NAME,
     title: "Project & Studio Gallery | Status Bath and Kitchen Siliguri",
     description:
-      "Real modular kitchens, shutter finishes, partitions, and Experience Studio photos from Siliguri & North Bengal.",
+      "Real modular kitchens, shutter finishes, partitions, and Experience Studio photos from Siliguri, North Bengal & Sikkim.",
     images: [OG_IMAGES.gallery],
   },
   twitter: {
     card: "summary_large_image",
     title: "Project & Studio Gallery | Status Bath and Kitchen Siliguri",
     description:
-      "Browse completed modular kitchens, showroom finishes, and custom home installations in Siliguri & North Bengal.",
+      "Browse completed modular kitchens, showroom finishes, and custom home installations in Siliguri, North Bengal & Sikkim.",
     images: [OG_IMAGES.gallery.url],
   },
   robots: {
