@@ -1,10 +1,12 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import {
   ChevronDown,
+  ChevronLeft,
+  ChevronRight,
   CheckCircle2,
   ExternalLink,
   MapPin,
@@ -45,10 +47,49 @@ const contactFaqs = [
   },
 ];
 
+const contactHeroSlides = [
+  {
+    id: "studio-kitchen-sign",
+    src: "/images/gallery/kitchen-03.webp",
+    alt: "Status Bath and Kitchen Experience Studio showroom modular kitchen on Sevoke Road, Siliguri",
+    label: "Experience Studio · Modular Kitchens",
+    objectPos: "object-[50%_42%]",
+  },
+  {
+    id: "site-windows-living",
+    src: "/images/site/look-living.jpg",
+    alt: "Slim-frame System Aluminium sliding glass windows installed on site across Siliguri, North Bengal & Sikkim",
+    label: "Site Installation · Windows & Doors",
+    objectPos: "object-center",
+  },
+  {
+    id: "studio-display-island",
+    src: "/images/site/experience-studio.webp",
+    alt: "Showroom kitchen island and bespoke cabinetry display at Status Bath and Kitchen Siliguri",
+    label: "Experience Studio · Sevoke Road",
+    objectPos: "object-[50%_46%]",
+  },
+  {
+    id: "site-waw-casement",
+    src: "/images/site/cat-waw-casement.jpg",
+    alt: "WAW System Aluminium casement and bi-fold windows fitted on site",
+    label: "Site Installation · WAW Windows",
+    objectPos: "object-[50%_45%]",
+  },
+];
+
 export default function ContactPage() {
   const { showToast } = useCart();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [activeSlide, setActiveSlide] = useState(0);
   const [whatsappOptIn, setWhatsappOptIn] = useState(true);
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setActiveSlide((prev) => (prev + 1) % contactHeroSlides.length);
+    }, 4500);
+    return () => clearInterval(timer);
+  }, []);
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(0);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
@@ -109,23 +150,64 @@ export default function ContactPage() {
           </nav>
         </div>
 
-        {/* 2. HERO BANNER WITH CORAL RED BADGE */}
-        <div className="w-full relative h-48 sm:h-64 lg:h-80 overflow-hidden mb-10">
-          <Image
-            src="/images/status/contact_hero.png"
-            alt="Contact Us"
-            fill
-            priority
-            sizes="100vw"
-            className="object-cover object-center"
-          />
-          <div className="absolute inset-0 bg-black/10" />
+        {/* 2. SLIDING STUDIO & SITE HERO BANNER WITH CORAL RED BADGE */}
+        <div className="w-full relative h-56 sm:h-72 lg:h-[360px] overflow-hidden mb-10 bg-stone-900">
+          {contactHeroSlides.map((slide, idx) => (
+            <div
+              key={slide.id}
+              className={`absolute inset-0 transition-[opacity,transform] duration-[900ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                idx === activeSlide
+                  ? "opacity-100 scale-100 z-10"
+                  : "opacity-0 scale-[1.03] z-0 pointer-events-none"
+              }`}
+            >
+              <Image
+                src={slide.src}
+                alt={slide.alt}
+                fill
+                priority={idx === 0}
+                sizes="100vw"
+                className={`object-cover ${slide.objectPos}`}
+              />
+            </div>
+          ))}
+          <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-black/20 to-black/10 z-15 pointer-events-none" />
 
-          <div className="max-w-[1440px] mx-auto px-5 sm:px-10 lg:px-20 h-full relative">
-            <div className="absolute bottom-6 sm:bottom-10 left-5 sm:left-10 lg:left-20 sbk-hero-eyebrow">
+          <div className="max-w-[1440px] mx-auto px-5 sm:px-10 lg:px-20 h-full relative z-20 flex items-end justify-between pb-6 sm:pb-10 gap-4">
+            <div className="sbk-hero-eyebrow">
               <h1 className="bg-[#ff5d55] !text-white font-medium text-2xl sm:text-3xl lg:text-[42px] leading-[46.2px] px-6 sm:px-8 py-3 sm:py-3.5 shadow-md inline-block">
                 Contact Us
               </h1>
+            </div>
+
+            <div className="hidden sm:flex items-center gap-2.5 bg-black/55 backdrop-blur-md border border-white/20 rounded-full pl-3.5 pr-2 py-1.5 text-white shadow-lg">
+              <span className="text-[11px] font-medium tracking-wide text-white/95">
+                {contactHeroSlides[activeSlide].label}
+              </span>
+              <div className="flex items-center gap-1 pl-1 border-l border-white/20">
+                <button
+                  type="button"
+                  onClick={() =>
+                    setActiveSlide(
+                      (prev) => (prev - 1 + contactHeroSlides.length) % contactHeroSlides.length
+                    )
+                  }
+                  aria-label="Previous showroom or site photo"
+                  className="w-6 h-6 rounded-full hover:bg-white/20 flex items-center justify-center transition-colors cursor-pointer"
+                >
+                  <ChevronLeft className="w-3.5 h-3.5" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() =>
+                    setActiveSlide((prev) => (prev + 1) % contactHeroSlides.length)
+                  }
+                  aria-label="Next showroom or site photo"
+                  className="w-6 h-6 rounded-full hover:bg-white/20 flex items-center justify-center transition-colors cursor-pointer"
+                >
+                  <ChevronRight className="w-3.5 h-3.5" />
+                </button>
+              </div>
             </div>
           </div>
         </div>
