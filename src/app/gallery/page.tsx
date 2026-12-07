@@ -141,22 +141,6 @@ const galleryItems: GalleryItem[] = [
     category: "Experience Studio",
   },
   {
-    id: "kitchen-05",
-    src: "/images/gallery/kitchen-05.webp",
-    width: 1200,
-    height: 900,
-    title: "Gloss White Tall Pantry & Dark Woodgrain Island Kitchen",
-    category: "Home Installations",
-  },
-  {
-    id: "kitchen-14",
-    src: "/images/gallery/kitchen-14.webp",
-    width: 1200,
-    height: 900,
-    title: "Teak Matte Galley Kitchen behind Smoked Glass Partition",
-    category: "Experience Studio",
-  },
-  {
     id: "kitchen-24",
     src: "/images/gallery/kitchen-24.webp",
     width: 1200,
@@ -187,14 +171,6 @@ const galleryItems: GalleryItem[] = [
     height: 900,
     title: "Ivory Handleless Kitchen with Vertical Illuminated Display",
     category: "Experience Studio",
-  },
-  {
-    id: "kitchen-10",
-    src: "/images/gallery/kitchen-10.webp",
-    width: 1200,
-    height: 900,
-    title: "Wenge Woodgrain Base & Mocha Matte Modular Kitchen",
-    category: "Home Installations",
   },
   {
     id: "kitchen-18",
