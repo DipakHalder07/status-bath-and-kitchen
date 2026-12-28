@@ -78,6 +78,16 @@ const contactHeroSlides = [
   },
 ];
 
+const queryProducts = [
+  "Modular Kitchens",
+  "WAW System Aluminium Windows",
+  "Ambiiance uPVC Windows",
+  "Wardrobes",
+  "Glass Railings",
+  "Appliances",
+  "Insect Blinds",
+];
+
 export default function ContactPage() {
   const { showToast } = useCart();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -100,7 +110,16 @@ export default function ContactPage() {
     email: "",
     city: "",
     query: "",
+    products: [] as string[],
   });
+
+  const toggleProduct = (product: string) =>
+    setFormData((prev) => ({
+      ...prev,
+      products: prev.products.includes(product)
+        ? prev.products.filter((p) => p !== product)
+        : [...prev.products, product],
+    }));
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -245,7 +264,7 @@ export default function ContactPage() {
                     <div className="pt-3 flex flex-col sm:flex-row items-center justify-center gap-3">
                       <a
                         href={`https://wa.me/919832095793?text=${encodeURIComponent(
-                          `*Contact Query - Status Bath & Kitchen*\n\n*Name:* ${formData.name || "Customer"}\n*Mobile:* ${formData.mobile}\n*Email:* ${formData.email}\n*City:* ${formData.city || "Siliguri"}\n*Message:* ${formData.query}`
+                          `*Contact Query - Status Bath & Kitchen*\n\n*Name:* ${formData.name || "Customer"}\n*Mobile:* ${formData.mobile}\n*Email:* ${formData.email}\n*City:* ${formData.city || "Siliguri"}\n*Interested in:* ${formData.products.join(", ") || "Not specified"}\n*Message:* ${formData.query || "-"}`
                         )}`}
                         target="_blank"
                         rel="noopener noreferrer"
@@ -263,6 +282,7 @@ export default function ContactPage() {
                             email: "",
                             city: "",
                             query: "",
+                            products: [],
                           });
                         }}
                         className="px-6 py-2.5 bg-[#4a4541] hover:bg-[#332f2c] text-white text-xs font-medium rounded-[20px_2px_2px_2px] transition-colors cursor-pointer"
@@ -355,18 +375,38 @@ export default function ContactPage() {
                     </div>
 
                     {/* Your Query */}
-                    <div className="space-y-1">
-                      <label className="block text-[13px] font-normal text-[#76716d]">
-                        Your query *
-                      </label>
+                    <fieldset className="space-y-3">
+                      <legend className="block text-[13px] font-normal text-[#76716d]">
+                        Your query * (tick the products you are interested in)
+                      </legend>
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-1">
+                        {queryProducts.map((product) => (
+                          <label
+                            key={product}
+                            className="flex items-center gap-2.5 py-1.5 text-[14px] text-[#4a4541] cursor-pointer"
+                          >
+                            <input
+                              type="checkbox"
+                              name="products"
+                              value={product}
+                              checked={formData.products.includes(product)}
+                              onChange={() => toggleProduct(product)}
+                              className="w-4 h-4 shrink-0 rounded-xs border-[#dcd7d0] text-[#ff5d55] focus:ring-[#ff5d55] cursor-pointer"
+                            />
+                            <span>{product}</span>
+                          </label>
+                        ))}
+                      </div>
                       <textarea
                         rows={3}
-                        required
+                        aria-label="Your query"
+                        placeholder="Tell us more about what you need..."
+                        required={formData.products.length === 0}
                         value={formData.query}
                         onChange={(e) => setFormData({ ...formData, query: e.target.value })}
                         className="status-textarea w-full border-b border-[#dcd7d0] py-2 text-base sm:text-[15px] text-[#4a4541] focus:border-[#ff5d55] focus:outline-hidden bg-transparent resize-none"
                       />
-                    </div>
+                    </fieldset>
 
                     {/* Submit Button */}
                     <div className="pt-2">
