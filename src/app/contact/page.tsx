@@ -69,13 +69,6 @@ const contactHeroSlides = [
     label: "Experience Studio · Sevoke Road",
     objectPos: "object-[50%_46%]",
   },
-  {
-    id: "site-waw-casement",
-    src: "/images/site/cat-waw-casement.jpg",
-    alt: "WAW System Aluminium casement and bi-fold windows fitted on site",
-    label: "Site Installation · WAW Windows",
-    objectPos: "object-[50%_45%]",
-  },
 ];
 
 const queryProducts = [

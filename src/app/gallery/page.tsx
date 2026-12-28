@@ -337,7 +337,7 @@ export default function GalleryPage() {
               {visibleItems.map((item) => (
                 <figure
                   key={item.id}
-                  className="group m-0 flex flex-col overflow-hidden rounded-xl bg-white border border-[#eae3da] shadow-[0_2px_12px_-6px_rgba(51,47,44,0.08)] hover:border-[#dcd3c8] hover:shadow-[0_12px_28px_-14px_rgba(51,47,44,0.16)] transition-all duration-300"
+                  className="group m-0 flex flex-col"
                 >
                   <div className="relative w-full aspect-[4/3] overflow-hidden bg-[#f5f0ea]">
                     <Image
@@ -349,7 +349,7 @@ export default function GalleryPage() {
                     />
                   </div>
 
-                  <figcaption className="px-4 py-3.5 flex flex-col gap-1">
+                  <figcaption className="pt-3 flex flex-col gap-0.5">
                     <span className="text-[10px] font-medium uppercase tracking-[0.12em] text-[#ff5d55]">
                       {item.category}
                     </span>

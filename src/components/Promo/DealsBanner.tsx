@@ -22,8 +22,8 @@ const features = [
     eyebrow: "WAW System Aluminium Windows",
     title: "Slim frames, acoustic calm & clear views",
     cta: "Explore window & railing ideas",
-    image: "/images/site/cat-waw-casement.jpg",
-    alt: "Modern living room with WAW System Aluminium casement and slide-fold glass windows opening to a green garden",
+    image: "/images/site/cur-d-garden.jpg",
+    alt: "Living room with black-framed glass doors opening onto a terrace",
   },
 ];
 

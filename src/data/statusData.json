@@ -72,23 +72,23 @@
           "items": [
             {
               "name": "L-Shaped Kitchens",
-              "image": "/images/site/kitchen-l-shaped.webp"
+              "image": "/images/gallery/kitchen-08.webp"
             },
             {
               "name": "U-Shaped Kitchens",
-              "image": "/images/site/kitchen-u-shaped.webp"
+              "image": "/images/gallery/kitchen-20.webp"
             },
             {
               "name": "Island Kitchens",
-              "image": "/images/site/kitchen-island.webp"
+              "image": "/images/gallery/kitchen-16.webp"
             },
             {
               "name": "Parallel Kitchens",
-              "image": "/images/site/kitchen-parallel.webp"
+              "image": "/images/photo-coming-soon.webp"
             },
             {
               "name": "Straight Kitchens",
-              "image": "/images/site/kitchen-straight.webp"
+              "image": "/images/gallery/kitchen-15.webp"
             }
           ]
         },
@@ -280,27 +280,27 @@
       "items": [
         {
           "name": "L-Shaped Kitchens",
-          "image": "/images/site/kitchen-l-shaped.webp",
+          "image": "/images/gallery/kitchen-08.webp",
           "link": "#categories"
         },
         {
           "name": "U-Shaped Kitchens",
-          "image": "/images/site/kitchen-u-shaped.webp",
+          "image": "/images/gallery/kitchen-20.webp",
           "link": "#categories"
         },
         {
           "name": "Island Kitchens",
-          "image": "/images/site/kitchen-island.webp",
+          "image": "/images/gallery/kitchen-16.webp",
           "link": "#categories"
         },
         {
           "name": "Parallel Kitchens",
-          "image": "/images/site/kitchen-parallel.webp",
+          "image": "/images/photo-coming-soon.webp",
           "link": "#categories"
         },
         {
           "name": "Straight Kitchens",
-          "image": "/images/site/kitchen-straight.webp",
+          "image": "/images/gallery/kitchen-15.webp",
           "link": "#categories"
         }
       ]
@@ -330,7 +330,7 @@
         {
           "name": "Casement Systems",
           "subtitle": "CW-40 & CW-50 outward-opening 6063-T6 System Aluminium",
-          "image": "/images/site/cat-waw-casement.jpg",
+          "image": "/images/photo-coming-soon.webp",
           "link": "#categories"
         },
         {
@@ -342,19 +342,19 @@
         {
           "name": "Fix & Movable Louvers",
           "subtitle": "Architectural sun-shading & airflow louver blades",
-          "image": "/images/site/cat-waw-louvers.jpg",
+          "image": "/images/photo-coming-soon.webp",
           "link": "#categories"
         },
         {
           "name": "Integrated Venetian Blinds",
           "subtitle": "Sealed inside DGU glass with magnetic or motorized lift",
-          "image": "/images/site/cat-waw-blinds.jpg",
+          "image": "/images/photo-coming-soon.webp",
           "link": "#categories"
         },
         {
           "name": "System Aluminium Safety Grills",
           "subtitle": "Fixed, removable & collapsible architectural safety grills",
-          "image": "/images/site/cat-waw-grill.jpg",
+          "image": "/images/photo-coming-soon.webp",
           "link": "#categories"
         }
       ]
@@ -384,19 +384,19 @@
         {
           "name": "Tilt & Turn Windows",
           "subtitle": "Dual-action inward tilt ventilation & full-swing cleaning",
-          "image": "/images/site/cat-upvc-tilt-turn.jpg",
+          "image": "/images/photo-coming-soon.webp",
           "link": "#categories"
         },
         {
           "name": "Bay & Combination Windows",
           "subtitle": "Custom panoramic multi-panel uPVC glazing setups",
-          "image": "/images/site/cat-upvc-bay.jpg",
+          "image": "/images/photo-coming-soon.webp",
           "link": "#categories"
         },
         {
           "name": "uPVC Balcony Doors",
           "subtitle": "Low-maintenance thermal & sound-insulated patio doors",
-          "image": "/images/site/cat-upvc-door.jpg",
+          "image": "/images/photo-coming-soon.webp",
           "link": "#categories"
         }
       ]
@@ -440,19 +440,19 @@
         {
           "name": "Frameless Spigot Railings",
           "subtitle": "SS316 marine-grade spigot balcony & terrace glass railings",
-          "image": "/images/site/cat-railing-spigot.jpg",
+          "image": "/images/photo-coming-soon.webp",
           "link": "#categories"
         },
         {
           "name": "System Aluminium U-Channel Railings",
           "subtitle": "Heavy-duty recessed base-shoe toughened laminated balustrades",
-          "image": "/images/site/cat-railing-channel.jpg",
+          "image": "/images/photo-coming-soon.webp",
           "link": "#categories"
         },
         {
           "name": "Staircase Glass Balustrades",
           "subtitle": "Tempered safety glass staircase railings with sleek handrails",
-          "image": "/images/site/cat-railing-staircase.jpg",
+          "image": "/images/photo-coming-soon.webp",
           "link": "#categories"
         },
         {
@@ -520,19 +520,19 @@
         {
           "name": "Pleated Insect Screens",
           "subtitle": "Meshworkz zig-zag collapsible mesh • One-finger operation",
-          "image": "/images/site/cat-insect-pleated.jpg",
+          "image": "/images/projects/project-03-pleated-screen.webp",
           "link": "#categories"
         },
         {
           "name": "Zipline Retractable Screens",
           "subtitle": "Pet-friendly zip-track mesh for wide balconies & patios",
-          "image": "/images/site/cat-insect-zipline.jpg",
+          "image": "/images/photo-coming-soon.webp",
           "link": "#categories"
         },
         {
           "name": "Motorized Insect Screens",
           "subtitle": "Remote-controlled whisper motion & thermal protection",
-          "image": "/images/site/cat-insect-motorized.jpg",
+          "image": "/images/photo-coming-soon.webp",
           "link": "#categories"
         },
         {
