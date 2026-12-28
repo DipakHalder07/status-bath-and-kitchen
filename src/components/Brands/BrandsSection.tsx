@@ -56,19 +56,13 @@ export default function BrandsSection() {
       <div className="status-container relative z-10 max-w-[1440px] mx-auto px-5 sm:px-10 lg:px-20">
         {/* Header */}
         <Reveal variant="up">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6 sm:mb-8">
-            <div className="space-y-1.5">
-              <span className="text-xs font-medium text-[#ff5d55] uppercase tracking-wider block">
-                Authorized Partners
-              </span>
-              <h2 className="text-xl sm:text-2xl lg:text-[28px] font-medium text-[#332f2c] tracking-tight">
-                Brands we work with
-              </h2>
-            </div>
-            <p className="text-xs sm:text-sm text-[#76716d] max-w-md font-normal">
-              Moisture-resistant boards, precision hardware, fenestration systems, insect screens,
-              and appliances integrated into every custom home we build.
-            </p>
+          <div className="mb-6 sm:mb-8 space-y-1.5">
+            <span className="text-xs font-medium text-[#ff5d55] uppercase tracking-wider block">
+              Authorized Partners
+            </span>
+            <h2 className="text-xl sm:text-2xl lg:text-[28px] font-medium text-[#332f2c] tracking-tight">
+              Brands we work with
+            </h2>
           </div>
         </Reveal>
 
