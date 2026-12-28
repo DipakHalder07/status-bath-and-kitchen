@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, MapPin, Clock, Check, ExternalLink } from "lucide-react";
+import { ArrowRight, MapPin, Clock, ExternalLink } from "lucide-react";
 import Navbar from "@/components/Header/Navbar";
 import MobileDrawer from "@/components/Header/MobileDrawer";
 import Footer from "@/components/Footer/Footer";
@@ -118,7 +118,7 @@ export default function AboutPage() {
                 Who we are
               </span>
               <h2 className="text-2xl sm:text-3xl font-medium text-[#332f2c] tracking-tight leading-snug">
-                Crafted for your home, fitted by our own team
+                Homes designed around the way you live
               </h2>
               <p className="text-sm sm:text-[15px] text-[#76716d] leading-relaxed">
                 Status Bath &amp; Kitchen has been designing and fitting homes across full Siliguri,
@@ -156,8 +156,8 @@ export default function AboutPage() {
               className="lg:col-span-6 relative aspect-[16/10] rounded-md overflow-hidden bg-stone-100 shadow-xs group"
             >
               <Image
-                src="/images/site/look-living.jpg"
-                alt="Architectural living space with slim-frame System Aluminium windows and sliding glass doors"
+                src="/images/gallery/kitchen-12.webp"
+                alt="Olive sage handleless modular kitchen with built-in oven, installed by Status Bath & Kitchen"
                 fill
                 sizes="(max-width: 1024px) 100vw, 50vw"
                 className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
@@ -205,22 +205,16 @@ export default function AboutPage() {
 
             {/* 7 Complete Home Categories */}
             <Reveal variant="up" delay={120} className="pt-4">
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-4">
-                <h3 className="text-lg sm:text-xl font-medium text-[#332f2c]">
-                  Complete solutions under one roof
-                </h3>
-                <span className="text-xs text-[#76716d]">
-                  Custom measured &amp; planned in-studio — not sold online
-                </span>
-              </div>
+              <h3 className="text-lg sm:text-xl font-medium text-[#332f2c] mb-4">
+                Complete solutions under one roof
+              </h3>
               <div className="flex flex-wrap gap-2.5">
                 {solutionAreas.map((area) => (
                   <Link
                     key={area.name}
                     href={area.href}
-                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white border border-[#dcd7d0] hover:border-[#ff5d55] hover:-translate-y-0.5 text-xs sm:text-sm text-[#4a4541] hover:text-[#ff5d55] transition-all duration-200"
+                    className="inline-flex items-center px-4 py-2 rounded-full bg-white border border-[#dcd7d0] hover:border-[#ff5d55] hover:-translate-y-0.5 text-xs sm:text-sm text-[#4a4541] hover:text-[#ff5d55] transition-all duration-200"
                   >
-                    <Check className="w-3.5 h-3.5 text-[#ff5d55]" />
                     <span>{area.name}</span>
                   </Link>
                 ))}
@@ -261,7 +255,7 @@ export default function AboutPage() {
                   <p className="text-xs sm:text-sm text-[#76716d] leading-relaxed">
                     See our modular kitchens, wardrobes, and System Aluminium and uPVC windows in person at
                     Sevoke Road. Our team visits, measures, and installs across all of Siliguri,
-                    Matigara, Bagdogra, Jalpaiguri, Darjeeling, Kalimpong, Kurseong, Cooch Behar &amp; Sikkim.
+                    Matigara, Bagdogra, Jalpaiguri, Darjeeling, Kalimpong, Kurseong, Cooch Behar, Sikkim and more.
                   </p>
                 </div>
 

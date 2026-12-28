@@ -25,6 +25,7 @@ interface GalleryItem {
   height: number;
   title: string;
   category: Exclude<GalleryCategory, "All Photos">;
+  objectPosition?: string;
 }
 
 const galleryItems: GalleryItem[] = [
@@ -51,6 +52,7 @@ const galleryItems: GalleryItem[] = [
     height: 1200,
     title: "Sage Green & Walnut Kitchen under Timber Planks & Globes",
     category: "Home Installations",
+    objectPosition: "object-[50%_45%]",
   },
   {
     id: "kitchen-01",
@@ -83,6 +85,7 @@ const galleryItems: GalleryItem[] = [
     height: 1200,
     title: "Fluted Wood Breakfast Island & Amber Globe Bar Unit",
     category: "Home Installations",
+    objectPosition: "object-[50%_58%]",
   },
   {
     id: "kitchen-02",
@@ -282,70 +285,79 @@ export default function GalleryPage() {
           </div>
         </section>
 
-        {/* Filter Bar + Pure Image Masonry Grid (no videos, zero duplicates, non-clickable) */}
-        <section className="relative overflow-hidden w-full sbk-surface-ivory py-12 sm:py-16">
+        {/* Filter Bar + Symmetrical 3-Column Architectural Grid */}
+        <section className="relative overflow-hidden w-full sbk-surface-ivory py-12 sm:py-16 lg:py-20">
           <div aria-hidden="true" className="pointer-events-none absolute inset-0 sbk-pattern-dots opacity-45" />
 
           <div className="relative z-10 max-w-[1440px] mx-auto px-5 sm:px-10 lg:px-20">
             {/* Photo Filter Tabs */}
             <Reveal variant="fade">
-              <div className="flex flex-wrap items-center justify-between gap-4 mb-8 pb-4 border-b border-[#ece7e1]">
-                <div className="flex flex-wrap items-center gap-2">
+              <div className="flex flex-wrap items-center justify-between gap-4 mb-10 pb-5 border-b border-[#e7dfd6]">
+                <div className="flex flex-wrap items-center gap-2.5">
                   {filterTabs.map((tab) => {
                     const isActive = activeFilter === tab;
+                    const count =
+                      tab === "All Photos"
+                        ? galleryItems.length
+                        : galleryItems.filter((item) => item.category === tab).length;
                     return (
                       <button
                         key={tab}
                         type="button"
                         onClick={() => setActiveFilter(tab)}
-                        className={`px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition-all duration-200 active:scale-95 cursor-pointer ${
+                        className={`inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition-all duration-200 active:scale-95 cursor-pointer ${
                           isActive
                             ? "bg-[#332f2c] text-white shadow-xs"
                             : "bg-[#f5f0ea] text-[#4a4541] hover:bg-[#ebe3d8]"
                         }`}
                       >
-                        {tab}
+                        <span>{tab}</span>
+                        <span
+                          className={`text-[11px] tabular-nums ${
+                            isActive ? "text-white/75" : "text-[#76716d]"
+                          }`}
+                        >
+                          {count}
+                        </span>
                       </button>
                     );
                   })}
                 </div>
-                <span className="text-xs text-[#76716d]">
-                  {visibleItems.length} photos
+                <span className="text-xs text-[#76716d] tabular-nums">
+                  Showing {visibleItems.length} of {galleryItems.length} photos
                 </span>
               </div>
             </Reveal>
 
-            {/* Masonry Layout (natural image heights, non-clickable cards, staggered filter reveal) */}
+            {/* Symmetrical 3-Column Grid (uniform 4:3 framing, aligned rows & breathing space) */}
             <div
               key={activeFilter}
-              className="sbk-stagger columns-1 sm:columns-2 md:columns-3 xl:columns-4 gap-4 sm:gap-5 space-y-4 sm:space-y-5"
+              className="sbk-stagger grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-7"
             >
               {visibleItems.map((item) => (
-                <div
+                <figure
                   key={item.id}
-                  className="group relative block w-full break-inside-avoid overflow-hidden rounded-lg bg-[#f6f4f0] border border-[#ece7e1] shadow-2xs hover:shadow-md transition-shadow duration-300"
+                  className="group m-0 flex flex-col"
                 >
-                  <Image
-                    src={item.src}
-                    alt={item.title}
-                    width={item.width}
-                    height={item.height}
-                    sizes="(max-width: 640px) 100vw, (max-width: 768px) 50vw, (max-width: 1280px) 33vw, 25vw"
-                    className="w-full h-auto block object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
-                  />
-
-                  {/* Minimalist caption overlay on hover (non-clickable) */}
-                  <div className="pointer-events-none absolute inset-0 bg-linear-to-t from-black/70 via-black/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-250 flex items-end p-3.5 text-white">
-                    <div className="min-w-0">
-                      <span className="text-[10px] uppercase tracking-wider text-white/80 block">
-                        {item.category}
-                      </span>
-                      <p className="text-xs font-medium text-white line-clamp-2 leading-snug mt-0.5">
-                        {item.title}
-                      </p>
-                    </div>
+                  <div className="relative w-full aspect-[4/3] overflow-hidden bg-[#f5f0ea]">
+                    <Image
+                      src={item.src}
+                      alt={item.title}
+                      fill
+                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                      className={`object-cover ${item.objectPosition ?? "object-center"} transition-transform duration-700 ease-out group-hover:scale-[1.03]`}
+                    />
                   </div>
-                </div>
+
+                  <figcaption className="pt-3 flex flex-col gap-0.5">
+                    <span className="text-[10px] font-medium uppercase tracking-[0.12em] text-[#ff5d55]">
+                      {item.category}
+                    </span>
+                    <p className="text-xs sm:text-[13px] font-medium text-[#332f2c] leading-snug line-clamp-1">
+                      {item.title}
+                    </p>
+                  </figcaption>
+                </figure>
               ))}
             </div>
           </div>

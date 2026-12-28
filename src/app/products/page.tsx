@@ -23,7 +23,7 @@ const productsCollectionJsonLd = {
   url: `${SITE_URL}/products`,
   name: "Designs & Solutions — Modular Kitchens, Wardrobes, Doors & Windows",
   description:
-    "Modular kitchens, wardrobes, doors, WAW System Aluminium windows, Ambiiance uPVC windows, glass railings, insect blinds, and built-in appliances in Siliguri, North Bengal & Sikkim.",
+    "Modular kitchens, wardrobes, WAW System Aluminium doors & windows, Ambiiance uPVC windows, glass railings, insect blinds, and built-in appliances in Siliguri, North Bengal & Sikkim.",
   inLanguage: "en-IN",
   isPartOf: {
     "@id": `${SITE_URL}/#website`,
@@ -54,10 +54,15 @@ function resolveCategoryTab(rawParam: string): string {
   if (q.includes("upvc") || q.includes("ambiiance") || q.includes("ambiance")) {
     return "uPVC Windows (Ambiiance)";
   }
-  if (q.includes("waw") || q.includes("aluminium") || q === "windows" || q.includes("window")) {
-    return "System Aluminium Windows (WAW)";
+  if (
+    q.includes("waw") ||
+    q.includes("aluminium") ||
+    q.includes("window") ||
+    q.includes("door") ||
+    q.includes("lock")
+  ) {
+    return "System Aluminium Doors & Windows (WAW)";
   }
-  if (q.includes("door") || q.includes("lock")) return "Doors";
   if (q.includes("railing")) return "Glass Railings";
   if (q.includes("insect") || q.includes("blind") || q.includes("mesh")) return "Insect Blinds";
   if (
@@ -174,7 +179,7 @@ function ProductsPageContent() {
               <p className="mt-3 text-[14px] sm:text-[16px] text-[#76716d] leading-[24px] font-normal max-w-2xl mx-auto">
                 {activeSectionMeta
                   ? activeSectionMeta.subtitle
-                  : "Modular kitchens, wardrobes, doors, WAW System Aluminium & Ambiiance uPVC windows, glass railings, insect blinds, and built-in appliances — planned and fitted across Siliguri, North Bengal & Sikkim."}
+                  : "Modular kitchens, wardrobes, WAW System Aluminium doors & windows, Ambiiance uPVC windows, glass railings, insect blinds, and built-in appliances — planned and fitted across Siliguri, North Bengal & Sikkim."}
               </p>
             </div>
           </Reveal>
@@ -391,7 +396,7 @@ export default function ProductsPage() {
               Everything for Your Home
             </h1>
             <p className="mt-3 text-sm sm:text-base text-[#76716d] max-w-2xl">
-              Modular kitchens, wardrobes, doors, WAW System Aluminium &amp; Ambiiance uPVC windows, glass railings, insect blinds, and built-in appliances — planned and fitted across Siliguri, North Bengal &amp; Sikkim.
+              Modular kitchens, wardrobes, WAW System Aluminium doors &amp; windows, Ambiiance uPVC windows, glass railings, insect blinds, and built-in appliances — planned and fitted across Siliguri, North Bengal &amp; Sikkim.
             </p>
           </div>
         }
