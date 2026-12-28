@@ -90,40 +90,9 @@ export const solutionSections: SolutionSection[] = [
     ],
   },
   {
-    tab: "Doors",
-    title: "Doors",
-    subtitle: "Engineered doors for entrances, rooms, balconies, and bathrooms.",
-    cards: [
-      {
-        id: "d-entrance",
-        title: "Main entrance doors",
-        description: "Solid architectural entrances built for security and welcome.",
-        image: "/images/site/cat-door-entrance.jpg",
-      },
-      {
-        id: "d-bedroom",
-        title: "Room / bedroom doors",
-        description: "Flush and panelled bedroom doors with acoustic seals.",
-        image: "/images/site/cat-door-interior.jpg",
-      },
-      {
-        id: "d-sliding",
-        title: "Sliding & pocket doors",
-        description: "Space-saving glazed and partitioned doorway systems.",
-        image: "/images/site/cat-door-sliding.jpg",
-      },
-      {
-        id: "d-bathroom",
-        title: "Bathroom doors",
-        description: "Moisture-resistant WPC and glass-insert doors for wet areas.",
-        image: "/images/site/cur-b-bright.jpg",
-      },
-    ],
-  },
-  {
-    tab: "System Aluminium Windows (WAW)",
-    title: "System Aluminium Windows (WAW)",
-    subtitle: "Slim-frame architectural System Aluminium windows and terrace doors by WAW.",
+    tab: "System Aluminium Doors & Windows (WAW)",
+    title: "System Aluminium Doors & Windows (WAW)",
+    subtitle: "Slim-frame architectural System Aluminium doors and windows by WAW.",
     cards: [
       {
         id: "waw-sliding",
@@ -144,9 +113,15 @@ export const solutionSections: SolutionSection[] = [
         image: "/images/site/cur-d-facade.jpg",
       },
       {
+        id: "waw-sliding-doors",
+        title: "Sliding doors",
+        description: "Space-saving glazed doors for balconies and living areas.",
+        image: "/images/site/cat-door-sliding.jpg",
+      },
+      {
         id: "waw-slide-fold",
-        title: "Slide & fold / sliding doors",
-        description: "For balconies and terraces.",
+        title: "Slide & fold doors",
+        description: "Fold back to open up balconies and terraces.",
         image: "/images/site/cur-d-garden.jpg",
       },
       {
@@ -254,7 +229,7 @@ export const solutionSections: SolutionSection[] = [
     tab: "Appliances & Accessories",
     title: "Appliances & Accessories",
     subtitle:
-      "Appliances & accessories: chimneys, hobs, built-in ovens, tandem drawers, corner units, tall pull-outs.",
+      "Appliances & accessories: chimneys, hobs, built-in ovens, dishwashers.",
     cards: [
       {
         id: "aa-chimneys",
@@ -275,16 +250,10 @@ export const solutionSections: SolutionSection[] = [
         image: "/images/site/cat-app-oven.jpg",
       },
       {
-        id: "aa-tandem",
-        title: "Tandem drawers & organizers",
-        description: "Soft-close cutlery trays, under-sink units, and organizer drawers.",
-        image: "/images/site/cat-acc-spice.jpg",
-      },
-      {
-        id: "aa-corners-pullouts",
-        title: "Corner units & tall pull-outs",
-        description: "Heavy-duty larder pull-outs and full-swing blind corner baskets.",
-        image: "/images/site/cat-acc-pantry.jpg",
+        id: "aa-dishwashers",
+        title: "Dishwashers",
+        description: "Built-in dishwashers fitted neatly into your kitchen cabinetry.",
+        image: "/images/site/cat-app-dishwasher.jpg",
       },
     ],
   },
